@@ -1,0 +1,21 @@
+{
+  "title": "Dr. Dan's Interactive Syllabi",
+  "author": "Dr. Dan (ItsDrDan)",
+  "course": "CHEM 3A (Spring 2027)",
+  "description": "Interactive course syllabus pages. chem3a/: CHEM 3A Spring 2027, built from Dr. Dan's Fall 2026 Simple Syllabus policies on the SCCCD Spring 2027 calendar, laid out like Prof. Gilley's CHEM 3A syllabus (FCC-Chem/tools gilley/syllabus) in the ItsDrDan game look. One part at a time from a sticky bubble menu with 'I read this' check-offs and a progress bar (party effect + link to the College Playbook Syllabus Hunt when all are read), countdown chips, tap-a-slice grade donut, grade calculator with 'exam average needed', Mastery Skill Check replacement tryout, late-work 'what happens if' scenarios, AI OK/not-OK sorter, lab gear checklist, safety-rule accordions, filterable week-by-week calendar (cards on phones) with an .ics download. Yellow .tbd boxes mark details to confirm each term; ?final hides the draft note.",
+  "status": "working",
+  "display": false,
+  "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
+  "provides": [
+    {
+      "what": "Interactive syllabus template (bubble menu, read check-offs + progress, countdowns, grade donut, grade calculator, Mastery tryout, filterable calendar with .ics)",
+      "where": "chem3a/index.html (WEEKS, KEY_DATES, CATS, SCEN, SORT, GEAR)",
+      "use": "Copy chem3a/ for another course or term; edit the data arrays at the top of the script and the .tbd boxes"
+    },
+    {
+      "what": "Tap-a-slice SVG donut chart with legend and detail panel",
+      "where": "chem3a/index.html (arc, donut)",
+      "use": "Any grade-weight or percentage breakdown"
+    }
+  ]
+}

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEM 3A Syllabus · Spring 2027 · Dr. Dan</title>
+<meta name="description" content="Interactive syllabus for CHEM 3A Introductory General Chemistry, Spring 2027, Fresno City College, Dr. Dan (Daniel Kwasniewski, Ph.D.).">
+<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
+<style>
+:root{--ink:#263840;--muted:#5d6b75;--coral:#e0675a;--blue:#2f8fd0;--teal:#43b6a8;--gold:#f2b84b;--lav:#8f7ad8;--pink:#e57fa8;--green:#3aa76d;
+ --line:#dde7ef;--card:#fff;--r:22px}
+*{box-sizing:border-box}
+html{touch-action:manipulation;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.5;min-height:100vh;
+ background:radial-gradient(circle at 8% -5%,#dff0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#ffe6df 0,transparent 34%),linear-gradient(120deg,#f3faff,#fffaf2 50%,#fff3f1);background-attachment:fixed;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+a{color:#1f6fae}
+.hidden{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* floating bubbles */
+.bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bubbles span{position:absolute;bottom:-80px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffffffd9,#ffffff40 40%,transparent 70%);border:2px solid #9fd3ff55;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) translateX(30px)}}
+main,header,.sticky,footer{position:relative;z-index:1}
+
+/* draft note for Dr. Dan */
+.draftnote{margin:14px 0 0;background:#fff7dc;border:2px dashed #e5c35c;border-radius:16px;padding:10px 14px;font-size:14px}
+.tbd{background:#fff3c4;border:1.5px dashed #d9b44a;border-radius:8px;padding:0 6px;font-size:.92em;color:#6d5300;white-space:nowrap}
+
+/* hero */
+.hero{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 26px;border-radius:26px;border:1px solid #d9e6f1;background:linear-gradient(115deg,#fff,#f0f8ff 55%,#fff1ee);box-shadow:0 12px 30px #2a5a7a14;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,#e0675a,#f2b84b,#43b6a8,#2f8fd0,#8f7ad8,#e57fa8)}
+.badge{display:inline-block;background:#fff;border:1px solid #e3dccd;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
+.hero h1{margin:8px 0 4px;font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+.hero h1 .a{color:var(--coral)}.hero h1 .b{background:linear-gradient(90deg,#2f8fd0,#43b6a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{margin:0;color:var(--muted);font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pills span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}
+.logo{flex:none;width:150px;height:150px}
+.logo .bub{animation:bob 3s ease-in-out infinite}
+.logo .bub:nth-child(2){animation-delay:.6s}.logo .bub:nth-child(3){animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:640px){.logo{width:92px;height:92px;position:absolute;right:8px;top:14px;opacity:.9}.hero{padding:18px 16px}.hero h1{padding-right:84px}.hero .badge{margin-right:92px}}
+
+.welcome{margin:14px 0 0;padding:14px 18px;border-radius:18px;background:linear-gradient(120deg,#fff0ec,#eef8ff);border:2px solid #f6c9bf;font-size:15.5px}
+.welcome b{color:var(--coral)}
+
+/* countdown chips */
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:6px 12px;font-size:13px;box-shadow:0 3px 8px #2634400a}
+.chip .num{font-size:20px;font-weight:900;color:var(--blue)}
+.chip.soon{border-color:#f3a99f;background:#fff5f3}.chip.soon .num{color:var(--coral)}
+
+/* sticky nav */
+.sticky{position:sticky;top:0;z-index:20;background:#f7fbffe8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:12px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}
+.nav button{flex:none;position:relative;border:2px solid var(--ma,#cfdbe6);border-bottom-width:4px;background:linear-gradient(145deg,#fff,var(--mb,#f4f8fb));border-radius:999px;min-height:44px;padding:6px 14px;font-weight:800;font-size:14px;cursor:pointer;transition:transform .12s}
+.nav button:hover{transform:translateY(-2px)}
+.nav button.sel{background:var(--ma);color:#fff}
+.nav button.read:after{content:"✓";position:absolute;top:-6px;right:-4px;width:19px;height:19px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center;border:2px solid #fff}
+.prog{display:flex;align-items:center;gap:10px;padding:0 2px 10px;font-size:13px;font-weight:700;color:var(--muted)}
+.pbar{flex:1;height:10px;background:#e6eef5;border-radius:99px;overflow:hidden}
+#pfill{height:100%;width:0;background:linear-gradient(90deg,#e0675a,#f2b84b,#43b6a8,#2f8fd0);border-radius:99px;transition:width .4s}
+
+/* sections + cards */
+section{padding:22px 0 8px}
+section.off{display:none}
+.shead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.shead .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:var(--ma);box-shadow:0 6px 14px #26344018;flex:none}
+.shead h2{margin:0;font-size:clamp(23px,3.4vw,30px);font-weight:900;letter-spacing:-.01em}
+.shead small{display:block;color:var(--muted);font-weight:600;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:0 8px 22px #2a5a7a0f}
+.card h3{margin:0 0 8px;font-size:18.5px}
+.card p{margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.tip{border-left:6px solid var(--teal);background:#eefaf7;border-radius:0 16px 16px 0;padding:10px 14px;margin:12px 0}
+.warn{border-left:6px solid var(--coral);background:#fff3f1;border-radius:0 16px 16px 0;padding:10px 14px;margin:12px 0}
+.gold{border-left:6px solid var(--gold);background:#fff8e6;border-radius:0 16px 16px 0;padding:10px 14px;margin:12px 0}
+ul.dots{padding-left:20px;margin:6px 0}ul.dots li{margin:4px 0}
+ol.steps{list-style:none;padding:0;margin:8px 0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:7px 0 7px 46px;min-height:38px}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2f8fd0,#43b6a8);color:#fff;font-weight:900;display:grid;place-items:center}
+.readbtn{display:flex;align-items:center;gap:10px;width:100%;margin:18px 0 6px;padding:12px 16px;min-height:52px;border:2.5px dashed #b9cbd9;border-radius:18px;background:#fff;font-weight:800;font-size:15px;cursor:pointer;text-align:left}
+.readbtn .bx{width:26px;height:26px;border-radius:8px;border:3px solid var(--coral);display:grid;place-items:center;color:#fff;flex:none}
+.readbtn.on{border-style:solid;border-color:var(--green);background:#ecf9f1;color:#1f7a4b}.readbtn.on .bx{background:var(--green);border-color:var(--green)}
+.btn{min-height:46px;padding:8px 16px;border-radius:14px;border:2px solid #2a6fb0;border-bottom-width:5px;background:linear-gradient(#4aa3e6,#2f8fd0);color:#fff;font-weight:800;cursor:pointer}
+.btn.soft{background:#fff;color:var(--ink);border-color:#cfdbe6}
+.btn.yellow{background:linear-gradient(#ffe08a,#f2b84b);color:#4a3600;border-color:#d39a22}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+
+/* tables */
+.tablewrap{overflow-x:auto;border-radius:16px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14.5px}
+th{background:linear-gradient(90deg,#2f8fd0,#43b6a8);color:#fff;text-align:left;padding:9px 12px;font-size:13.5px}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr.now td{background:#fff4d6!important}
+tr.now td:first-child{box-shadow:inset 6px 0 0 var(--gold)}
+tr.brk td{background:#f3f0ff;color:#5b4aa8;font-weight:700;text-align:center}
+tr.dim{opacity:.28}
+@media(max-width:640px){
+ .wk thead{display:none}.wk table,.wk tbody,.wk tr,.wk td{display:block;width:100%}
+ .wk tr{border-top:1px solid var(--line);padding:8px 12px}
+ .wk td{border:0;padding:2px 0}
+ .wk td[data-l]:before{content:attr(data-l);display:inline-block;min-width:62px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase}
+ .wk td.wkh{font-size:16px}
+ .wk .tag{white-space:normal}
+ tr.now td:first-child{box-shadow:none}.wk tr.now{box-shadow:inset 6px 0 0 var(--gold)}}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:800;margin:2px 3px 2px 0;white-space:nowrap}
+.t-sc{background:#e6f2ff;color:#1f5e95}.t-ms{background:#efe9ff;color:#5b4aa8}.t-ex{background:#ffe7e2;color:#b2412f}.t-off{background:#eee;color:#555}.t-lab{background:#e3f7ef;color:#1f7a4b}.t-fin{background:#fff0c9;color:#7a5600}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.filters button{min-height:40px;border-radius:999px;border:2px solid #cfdbe6;background:#fff;padding:4px 14px;font-weight:800;cursor:pointer}
+.filters button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* donut */
+.donutwrap{display:grid;grid-template-columns:minmax(240px,330px) 1fr;gap:20px;align-items:center}
+@media(max-width:760px){.donutwrap{grid-template-columns:1fr}}
+#donut{width:100%;max-width:330px;margin:0 auto;display:block}
+#donut path{cursor:pointer;transition:transform .18s;transform-origin:160px 160px}
+#donut path:hover,#donut path.sel{transform:scale(1.05)}
+.legend{display:grid;gap:6px;margin-top:10px}
+.legend button{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:6px 10px;cursor:pointer;min-height:44px;font-weight:700}
+.legend button.sel{border-color:var(--ink)}
+.legend i{width:16px;height:16px;border-radius:5px;flex:none}
+.legend b{margin-left:auto}
+.scale{display:flex;border-radius:14px;overflow:hidden;font-weight:900;text-align:center;font-size:14px;margin:10px 0}
+.scale div{padding:9px 2px}
+
+/* calculator */
+.calc{display:grid;gap:10px}
+.calc label{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:center;font-weight:700;font-size:14.5px}
+.calc label small{display:block;font-weight:600;color:var(--muted)}
+.calc input{width:100%;min-height:44px;border:2px solid #cfdbe6;border-radius:12px;padding:6px 10px;text-align:center;font-weight:800}
+.result{margin-top:12px;border-radius:18px;padding:14px 16px;background:linear-gradient(120deg,#eef8ff,#f3fff9);border:2px solid #bfe0d6;font-size:15.5px}
+.result .big{font-size:34px;font-weight:900;color:var(--blue)}
+
+/* mastery sim */
+.scrow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.scbox{display:grid;gap:4px;text-align:center;font-weight:800;font-size:13px}
+.scbox input{width:68px;min-height:46px;border:2px solid #cfdbe6;border-radius:12px;text-align:center;font-weight:900;font-size:16px}
+.scbox.low input{border-color:var(--coral);background:#fff3f1}
+.scbox.swap input{border-color:var(--green);background:#ecf9f1}
+.scbox.m input{border-color:var(--lav);background:#f5f1ff}
+
+/* sorter + flip */
+.sort{display:grid;gap:10px}
+.sitem{border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:#fff}
+.sitem .q{font-weight:700}
+.sitem .ans{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sitem .ans button{min-height:42px;border-radius:12px;border:2px solid #cfdbe6;background:#fff;font-weight:800;padding:4px 14px;cursor:pointer}
+.sitem.ok{border-color:#9fd9b8;background:#f1fbf5}.sitem.no{border-color:#f3a99f;background:#fff6f4}
+.fb{margin-top:6px;font-size:14px}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.scen button{text-align:left;border:2px solid #cfdbe6;border-bottom-width:5px;border-radius:16px;background:#fff;padding:10px 12px;cursor:pointer;font-weight:700;min-height:60px}
+.scen button.sel{border-color:var(--blue);background:#eef7ff}
+#scenOut{margin-top:10px}
+
+/* checklist */
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;margin:8px 0;min-height:52px;width:100%;text-align:left;font-size:15px}
+.check .bx{width:26px;height:26px;border-radius:8px;border:3px solid var(--teal);flex:none;display:grid;place-items:center;color:#fff;font-weight:900}
+.check.on{background:#ecf9f1;border-color:#9fd9b8}.check.on .bx{background:var(--green);border-color:var(--green)}
+
+details.acc{background:#fff;border:1px solid var(--line);border-radius:16px;margin:8px 0;padding:0 16px}
+details.acc>summary{cursor:pointer;list-style:none;font-weight:800;padding:13px 0;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary:after{content:"+";font-size:22px;color:var(--coral);font-weight:900}
+details.acc[open]>summary:after{content:"–"}
+details.acc .body{padding:0 0 14px;font-size:14.5px}
+
+.support{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.support a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:12px 14px;transition:transform .12s}
+.support a:hover{transform:translateY(-2px)}
+.support b{display:block;font-size:16px}
+.support span{font-size:13.5px;color:var(--muted)}
+
+.finish{text-align:center;padding:22px;border-radius:24px;background:linear-gradient(120deg,#fff0ec,#eef8ff,#f1fff7);border:2px solid #cfe3f0;margin:20px 0}
+.finish .big{font-size:26px;font-weight:900}
+footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);font-size:13.5px}
+@media print{.bubbles,.sticky,.counts,.readbtn,.draftnote{display:none!important}section.off{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+<header class="wrap">
+  <div class="draftnote" id="draftnote">✏️ <b>Draft for Dr. Dan.</b> Every <span class="tbd">yellow box</span> is something to confirm for Spring 2027 (section numbers, times, rooms, office hours, drop dates, final exam time). Everything else comes from your Fall 2026 syllabus. Add <code>?final</code> to the address to hide this note.</div>
+  <div class="hero">
+    <div>
+      <span class="badge">🧪 Spring 2027 • ItsDrDan • Fresno City College</span>
+      <h1><span class="a">CHEM 3A</span> <span class="b">Syllabus</span></h1>
+      <p class="subtitle">Introductory General Chemistry · 4 units · Dr. Dan (Daniel Kwasniewski, Ph.D.)</p>
+      <div class="pills">
+        <span>📅 Jan 11 – May 21, 2027</span>
+        <span>🎤 Lecture: <span class="tbd">Mon &amp; Wed, time + room</span></span>
+        <span>🧪 Lab: <span class="tbd">day/time by section · NS-339?</span></span>
+        <span>🔢 Sections: <span class="tbd">#####, #####</span></span>
+      </div>
+    </div>
+    <svg class="logo" viewBox="0 0 160 160" aria-hidden="true">
+      <circle cx="80" cy="84" r="70" fill="#fff" stroke="#d9e6f1" stroke-width="3"/>
+      <circle class="bub" cx="64" cy="30" r="7" fill="#bfe6ff" stroke="#2f8fd0" stroke-width="2.5"/>
+      <circle class="bub" cx="86" cy="20" r="5" fill="#ffd9d3" stroke="#e0675a" stroke-width="2.5"/>
+      <circle class="bub" cx="98" cy="38" r="8.5" fill="#d8f3ec" stroke="#43b6a8" stroke-width="2.5"/>
+      <path d="M66 52h28M70 52v26l-26 44a10 10 0 0 0 9 15h54a10 10 0 0 0 9-15L90 78V52" fill="#fff" stroke="#263840" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M53 112q14-10 27 0t27 0l8 14a6 6 0 0 1-5 9H50a6 6 0 0 1-5-9z" fill="url(#liq)"/>
+      <circle cx="70" cy="122" r="4" fill="#fff" opacity=".85"/><circle cx="92" cy="126" r="3" fill="#fff" opacity=".85"/><circle cx="82" cy="115" r="2.5" fill="#fff" opacity=".85"/>
+      <defs><linearGradient id="liq" x1="0" x2="1"><stop offset="0" stop-color="#e0675a"/><stop offset=".5" stop-color="#f2b84b"/><stop offset="1" stop-color="#43b6a8"/></linearGradient></defs>
+    </svg>
+  </div>
+  <div class="welcome"><b>Welcome to Chemistry 3A!</b> Chemistry is everywhere, from the medicine you'll give patients to the coffee in your hand. This page <i>is</i> the syllabus. Tap a bubble below to open one part at a time, and tap <b>"I read this"</b> at the bottom of each part. Never be afraid to ask a question or give a wrong answer: it helps you <i>and</i> the person next to you. <b>You can do this!</b></div>
+  <div class="counts" id="counts"></div>
+</header>
+
+<div class="sticky"><div class="wrap">
+  <nav class="nav" id="nav" aria-label="Syllabus parts"></nav>
+  <div class="prog"><span id="progLabel">0 of 11 read</span><div class="pbar"><div id="pfill"></div></div></div>
+</div></div>
+
+<main class="wrap" id="main">
+
+<!-- 1 WELCOME -->
+<section id="start" data-ic="👋" data-name="Start Here" data-ma="#e0675a" data-mb="#ffeee9">
+  <div class="shead"><div class="ic">👋</div><div><h2>Start Here</h2><small>How a week in CHEM 3A works</small></div></div>
+  <div class="card">
+    <h3>Your week, on repeat</h3>
+    <div class="grid3">
+      <div class="tip" style="margin:0"><b>📺 Sunday</b><br>New mini-lecture videos post on Canvas, with questions inside. Finish them by the end of the week.</div>
+      <div class="gold" style="margin:0"><b>🎤 Mon &amp; Wed</b><br>Lecture in person. All new material is taught here. We solve problems on the board together (I won't single you out).</div>
+      <div class="warn" style="margin:0"><b>🧪 Lab day</b><br>Pre-lab done before you walk in, goggles on, and most weeks a 15-minute <b>Skill Check</b>.</div>
+    </div>
+    <p style="margin-top:12px">CHEM 3A is <b>4 units</b>, so plan <b>8–12 hours a week outside class</b> for videos, reading, homework and studying. Chemistry builds on itself, so stay on top of each week, and work ahead when you can.</p>
+  </div>
+  <div class="card">
+    <h3>Your first week, step by step</h3>
+    <ol class="steps">
+      <li>Finish the <b>first-week check-in assignments</b> on Canvas. <b>If you don't, you'll be dropped</b> and your seat goes to a student on the waitlist.</li>
+      <li>Take the <b>Syllabus Quiz</b> on Canvas, then sign the <b>Lab Safety Contract</b> (link in that assignment). No contract, no experiments.</li>
+      <li>Get your <b>lab coat, splash goggles and scientific calculator</b> before Week 2 (see 🎒 Materials).</li>
+      <li>Turn on Canvas notifications and join the <b>class Discord</b>.</li>
+      <li>Put every Skill Check and exam in your phone. The 🗓️ Calendar part can download them for you.</li>
+    </ol>
+  </div>
+  <div class="tip">💡 <b>How to learn chemistry:</b> learning takes many cycles of practice and feedback. Watch the mini-lectures and pause to try each example yourself, skim the free textbook, then start the homework even before you finish every video. You may find you can already do some of it.</div>
+</section>
+
+<!-- 2 GRADE MAP -->
+<section id="grades" data-ic="🥧" data-name="Grade Map" data-ma="#2f8fd0" data-mb="#e6f2ff">
+  <div class="shead"><div class="ic">🥧</div><div><h2>Grade Map</h2><small>Tap a slice to see what it is and how to ace it</small></div></div>
+  <div class="card">
+    <div class="donutwrap">
+      <svg id="donut" viewBox="0 0 320 320" role="img" aria-label="Grade breakdown chart"></svg>
+      <div>
+        <div id="sliceInfo" class="result" style="margin-top:0"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Letter grades</h3>
+    <div class="scale"><div style="background:#d6f2e2;flex:10">A<br><small>90–100%</small></div><div style="background:#dbeeff;flex:10">B<br><small>80–89%</small></div><div style="background:#fff0c9;flex:10">C<br><small>70–79%</small></div><div style="background:#ffe2d6;flex:10">D<br><small>60–69%</small></div><div style="background:#f6d4d4;flex:12">F<br><small>0–59%</small></div></div>
+    <div class="warn">🧪 <b>The lab rule:</b> if you complete fewer than <b>70% of the lab assignments</b>, the highest course grade you can earn is a <b>D</b>, whatever your percent. More than <b>three missed experiments</b> means an F in lab or a drop.</div>
+    <p>Any assignment you don't turn in scores 0. Check your Canvas grades often, and tell me right away if a score looks wrong or a rubric item is missing.</p>
+  </div>
+  <div class="card">
+    <h3>🧮 What's my grade right now?</h3>
+    <p style="color:var(--muted);margin-top:0">Type your percent in each category (from Canvas). Leave a box empty to skip it. Nothing you type leaves this page.</p>
+    <div class="calc" id="calc"></div>
+    <div class="result" id="calcOut"></div>
+  </div>
+</section>
+
+<!-- 3 SKILL CHECKS -->
+<section id="checks" data-ic="✏️" data-name="Skill Checks & Exams" data-ma="#8f7ad8" data-mb="#efe9ff">
+  <div class="shead"><div class="ic">✏️</div><div><h2>Skill Checks &amp; Exams</h2><small>Small, weekly, low stress, with second chances built in</small></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>✏️ Skill Checks (9 + 2 Mastery)</h3>
+      <ul class="dots">
+        <li>A <b>15-minute quiz</b> on one key topic that past classes found hard.</li>
+        <li>Every week I post a <b>study guide</b> with practice problems like the real ones, one week ahead.</li>
+        <li>When I started giving weekly quizzes, the nerves went down and grades went up. More A's!</li>
+        <li><b>Team Assessments</b> are open-note partner exercises after each exam: lab stations plus multiple choice, to fill in what you missed on exam day.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📝 Exams (2 + the ACS Final)</h3>
+      <ul class="dots">
+        <li>In person, timed, closed-note, closed-book. You may get a reference sheet.</li>
+        <li>Questions ask you to <b>apply</b> what you know to new situations, not to recite definitions.</li>
+        <li>Bring a pencil and your scientific calculator. Phones and watches go <b>in your bag</b>. A device on you during an exam counts as cheating.</li>
+        <li>The <b>Final</b> is the American Chemical Society (ACS) exam: <b>50 multiple-choice questions in 60 minutes</b>, covering the whole semester. It checks that you're ready for CHEM 1A and your program.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🔁 Try it: how a Mastery Skill Check helps</h3>
+    <p style="margin-top:0">Mastery Skill Check #1 can replace your <b>lowest</b> score from Skill Checks #1–5. Mastery #2 does the same for #6–9. If you do <b>worse</b> on the Mastery, nothing changes: it was free practice. Change the scores below and watch.</p>
+    <div class="scrow" id="sim"></div>
+    <div class="result" id="simOut"></div>
+  </div>
+  <div class="card">
+    <h3>🎟️ Exam retake and make-ups</h3>
+    <ul class="dots">
+      <li>You can earn <b>one exam retake</b> at the end of the semester (not the Final). If you miss an exam, that retake is your make-up.</li>
+      <li><b>Know you'll miss an exam?</b> Tell me <b>ahead of time</b> and you can take it in office hours the week before or after.</li>
+      <li>No make-up exams or experiments without permission ahead of time. But emergencies happen: reach out and we'll talk.</li>
+      <li>Missing work? Contact me as soon as you can and we'll make a plan to catch you up.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 LATE WORK -->
+<section id="late" data-ic="⏰" data-name="Late Work" data-ma="#f2b84b" data-mb="#fff6dc">
+  <div class="shead"><div class="ic">⏰</div><div><h2>Late Work &amp; Extensions</h2><small>I'm extremely flexible <i>if you talk to me first</i></small></div></div>
+  <div class="card">
+    <div class="grid3">
+      <div class="tip" style="margin:0"><b>🙋 Extension</b><br>Message or email me <b>before</b> the due date and you can turn it in late with <b>no penalty</b>.</div>
+      <div class="gold" style="margin:0"><b>🎫 LatePass</b><br>MyOpenMath LatePasses add <b>168 hours (1 week)</b> to weekly homework. You get a limited number (the most the program allows), so save them.</div>
+      <div class="warn" style="margin:0"><b>📉 After grading</b><br>Up to about a week late usually still earns full credit. Once it's graded, late work loses <b>10% per week</b>.</div>
+    </div>
+    <p style="margin-top:12px">Work isn't accepted <b>after the exam</b> that covers it (unless I said OK ahead of time). Due dates live in the Canvas To-Do list. Finding a tech problem 5 minutes before the deadline doesn't excuse lateness, so start early.</p>
+  </div>
+  <div class="card">
+    <h3>🤔 What happens if…?</h3>
+    <p style="margin-top:0;color:var(--muted)">Tap a situation.</p>
+    <div class="scen" id="scen"></div>
+    <div id="scenOut"></div>
+  </div>
+</section>
+
+<!-- 5 LAB -->
+<section id="lab" data-ic="🧪" data-name="Lab" data-ma="#43b6a8" data-mb="#e3f7ef">
+  <div class="shead"><div class="ic">🧪</div><div><h2>Laboratory</h2><small>Safety is a safety code, not a dress code</small></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>⏱️ Be on time</h3>
+      <p>To count as present you arrive on time, take part, and stay the whole period. <b>Arrive after the safety talk and you can't do the lab that day.</b> Running a few minutes late? Get my OK <b>24 hours ahead</b>.</p>
+      <p>More than <b>three missed experiments</b> = an F in lab or a drop.</p>
+    </div>
+    <div class="card">
+      <h3>👖 Dress for lab</h3>
+      <p>Long pants, closed-toe shoes, lab coat and splash goggles. Without them you can't do the experiment, and that lab report is a 0. You can borrow a coat or goggles <b>twice</b> a semester.</p>
+    </div>
+    <div class="card">
+      <h3>🤝 Partners + lab patrol</h3>
+      <p>You'll work with a lab partner and split the work evenly. Each lab, every pair does <b>"lab patrol"</b> cleanup of one area (hoods, balances, benches). Skip patrol and lose <b>25% on the lab practical</b>.</p>
+    </div>
+    <div class="card">
+      <h3>📋 Reports + practical</h3>
+      <p>Lab reports are in MyOpenMath (20%, lowest dropped). Pre-labs are due before lab starts. Your report must show your own work. The <b>Lab Practical</b> (5%) is a solo, hands-on exam graded on accuracy and precision.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🛡️ Lab safety rules</h3>
+    <p style="margin-top:0">You'll sign the Lab Safety Contract on Canvas before your first experiment. Break the rules and you'll be asked to leave, and you may be dropped.</p>
+    <details class="acc"><summary>🥽 Personal protection</summary><div class="body"><ul class="dots">
+      <li>Splash goggles on <b>the whole time</b> experiments are going, until I say so. Buy a pair you can wear for 3 hours.</li>
+      <li>Lab coat on at all times while experiments are going.</li>
+      <li>Body covered (no shorts or skirts that show thighs); feet covered (no open toes or heels).</li>
+      <li>Hair past your shoulders tied back. No dangling jewelry, scarves or baggy clothes.</li>
+      <li>No phones or earbuds during lab.</li></ul></div></details>
+    <details class="acc"><summary>🚫 Lab conduct</summary><div class="body"><ul class="dots">
+      <li><b>No eating, drinking (even water), chewing or makeup</b> in lab. Step outside for a drink, and never leave an experiment unattended.</li>
+      <li>Wash your hands before touching food or your face.</li>
+      <li>Know where the extinguishers, fire blanket, alarm, safety shower, eyewash and first-aid kit are.</li>
+      <li>Keep aisles clear of backpacks and chairs. Do only the assigned experiment.</li>
+      <li>Clean your bench and shared areas. Waste goes in the right waste container, never the sink.</li>
+      <li>Never walk away from a reaction.</li></ul></div></details>
+    <details class="acc"><summary>🧫 Glassware and heating</summary><div class="body"><ul class="dots">
+      <li>Broken glass goes in the broken-glass box, swept up with a brush and dustpan (never your hand).</li>
+      <li>Never use chipped, cracked or dirty glassware.</li>
+      <li>Hot glass looks like cold glass! Use tongs or a hot pad.</li>
+      <li>Never point a heated test tube at anyone. Flammables go on a hot plate in the fume hood, never near a flame.</li></ul></div></details>
+    <details class="acc"><summary>⚗️ Handling chemicals</summary><div class="body"><ul class="dots">
+      <li>Treat every chemical as dangerous. Look up SDS Sections 2 and 4 before lab.</li>
+      <li>Never taste anything. Smell only when told to, by <b>wafting</b> the vapor toward you.</li>
+      <li>No pipetting by mouth. Never put extra back in the stock bottle. Label everything.</li>
+      <li><b>Add acid to water</b>, slowly, with swirling.</li>
+      <li>Never take chemicals out of the lab.</li></ul></div></details>
+    <details class="acc"><summary>🚨 Spills, fire and injuries</summary><div class="body"><ul class="dots">
+      <li>Clean spills right away. Neutralize acids with sodium bicarbonate and bases with citric acid.</li>
+      <li>Chemical in your eyes or on your skin: flush with water for <b>at least 15 minutes</b>, then tell me.</li>
+      <li>Clothes on fire: stop, drop and roll. Small chemical fire: cover it, or use the extinguisher or blanket. Big fire: get out.</li>
+      <li>Report every accident or injury to me right away.</li>
+      <li>Have a medical condition, or pregnant? Talk to your doctor, and bring me written directions if you need an accommodation.</li></ul></div></details>
+  </div>
+</section>
+
+<!-- 6 MATERIALS -->
+<section id="materials" data-ic="🎒" data-name="Materials" data-ma="#e57fa8" data-mb="#fdeef4">
+  <div class="shead"><div class="ic">🎒</div><div><h2>Materials</h2><small>A low-cost class: the textbook is free</small></div></div>
+  <div class="card">
+    <h3>Get ready before Week 2 (tap each one when you have it)</h3>
+    <div id="gear"></div>
+  </div>
+  <div class="card">
+    <h3>📚 Optional</h3>
+    <p><i>Everything You Need to Ace Chemistry in One Big Fat Notebook</i> (Jennifer Swanson, Workman Publishing). A whole class in one little book with cute pictures and simple examples. A student showed it to me and I love it.</p>
+  </div>
+</section>
+
+<!-- 7 CALENDAR -->
+<section id="calendar" data-ic="🗓️" data-name="Calendar" data-ma="#2f8fd0" data-mb="#e6f2ff">
+  <div class="shead"><div class="ic">🗓️</div><div><h2>Spring 2027 Calendar</h2><small>Tentative: changes are announced in lecture or lab</small></div></div>
+  <div class="card">
+    <div class="filters" id="filters"></div>
+    <div class="tablewrap wk"><table><thead><tr><th>Wk</th><th>Week of</th><th>Lecture</th><th>Lab</th><th>Skill Check / Exam</th></tr></thead><tbody id="weeks"></tbody></table></div>
+    <div class="btnrow"><button class="btn" id="icsBtn">📲 Add the key dates to my calendar</button></div>
+    <p style="font-size:13.5px;color:var(--muted)">The download is a calendar file (.ics) made on your device. Open it to add the dates to your phone or Google Calendar. Skill Check topics after #5 depend on our pace; I'll always post the study guide a week ahead. The Final covers everything.</p>
+  </div>
+  <div class="card">
+    <h3>📌 Important dates</h3>
+    <div class="tablewrap"><table><tbody id="keydates"></tbody></table></div>
+  </div>
+</section>
+
+<!-- 8 AI + HONESTY -->
+<section id="honesty" data-ic="🤖" data-name="AI & Honesty" data-ma="#e0675a" data-mb="#ffeee9">
+  <div class="shead"><div class="ic">🤖</div><div><h2>AI &amp; Academic Honesty</h2><small>Use AI to help you learn, not to do the learning for you</small></div></div>
+  <div class="card">
+    <p style="margin-top:0">My grade-school teachers told me I wouldn't always have a calculator in my pocket… and now we have phones with AI on top. Jobs hire for <b>your</b> skills and knowledge, not just a grade. AI is a fine study tool, but it gets chemistry <b>wrong a lot</b>. If an assignment meant to take 3 hours is done in 20 minutes, we'll talk, and AI-copied work earns a 0.</p>
+    <h3>✅ or ❌? Sort these</h3>
+    <div class="sort" id="sort"></div>
+  </div>
+  <details class="acc"><summary>📜 The full honesty policy</summary><div class="body">
+    <p><b>Cheating</b> includes copying, sharing your work for someone to copy, using notes or devices not allowed on an exam, having someone else stand in for you, and posting graded work to answer sites (Chegg, Course Hero, ChatGPT and similar).</p>
+    <p><b>AI during exams, Skill Checks, reports or assignments</b> on a laptop, phone, smartwatch or smart glasses can fail you for the assignment <i>and</i> the course.</p>
+    <p><b>Plagiarism</b> is using someone else's words or ideas without credit. You may work together on labs, but your own work must show. Don't let others copy you.</p>
+    <p><b>Course materials</b> (videos, quizzes, assignments, posts) belong to their creators: don't share or post them. MyOpenMath values are randomized for each student, so a shared answer can be traced back.</p>
+    <p><b>Penalties:</b> an Infraction Form is filed for each case. Results range from a conversation or point deduction to a 0 (or negative credit, which can't be dropped) or an F in the course, and a referral to the Dean (Cal. Ed. Code 66300, AR/BP 5500).</p>
+  </div></details>
+</section>
+
+<!-- 9 CLASS LIFE -->
+<section id="norms" data-ic="🤝" data-name="Class Life" data-ma="#43b6a8" data-mb="#e3f7ef">
+  <div class="shead"><div class="ic">🤝</div><div><h2>Class Life</h2><small>Attendance, devices, and how we treat each other</small></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>🙋 Attendance</h3>
+      <ul class="dots">
+        <li>I track attendance by your weekly homework and by being in class.</li>
+        <li>You may be dropped for missing <b>2–3 weekly homeworks in a row</b>, <b>3 lectures in a row</b>, more than <b>30% of lectures</b>, or 2 weeks in a row of lecture videos or lab work.</li>
+        <li>Missing the <b>first-week check-in</b> = dropped.</li>
+        <li>Life happens, and an absence now and then is OK, but you're responsible for what you missed.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📵 Devices</h3>
+      <ul class="dots">
+        <li>Silence your phone and keep it in your bag. It's distracting to you <i>and</i> the people around you.</li>
+        <li>Slides are on Canvas before lecture. Print them or use a tablet app like GoodNotes or Notability. You'll be drawing structures and equations, so paper or a stylus works best.</li>
+        <li>No recording or photos in class unless it's a DSP&amp;S accommodation.</li>
+        <li>Only enrolled students may be in lecture and lab.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip">💼 <b>Think of college like a job.</b> Your instructors can be your professional references for programs and careers. How you show up says more about you than the grade does.</div>
+  <div class="card">
+    <h3>🚩 Starfish Early Alerts</h3>
+    <p>You may get a Starfish email at your SCCCD address: a <b>Kudo</b> 🎉 for great work, or a <b>Flag</b> 🚩 if something could get in your way. If you get a flag, follow the steps in the email quickly: contact me or a counselor.</p>
+  </div>
+</section>
+
+<!-- 10 SUPPORT -->
+<section id="support" data-ic="💗" data-name="Help & Support" data-ma="#e57fa8" data-mb="#fdeef4">
+  <div class="shead"><div class="ic">💗</div><div><h2>Help &amp; Support</h2><small>If you have a question, 3–5 other students have it too</small></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>📬 Reach Dr. Dan</h3>
+      <ul class="dots">
+        <li>✉️ <a href="mailto:daniel.kwasniewski@fresnocitycollege.edu">daniel.kwasniewski@fresnocitycollege.edu</a>. Put <b>your class and section number</b> in the subject line.</li>
+        <li>💬 Canvas Inbox, or the class <b>Discord</b> (Homework Help channel or DM).</li>
+        <li>☎️ Extension 6529 · 🏢 Office NS-303</li>
+        <li>⏳ I reply <b>within 24 hours</b>. On weekends, by <b>Monday afternoon</b>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🚪 Office hours</h3>
+      <p><span class="tbd">Spring 2027 days, times and rooms</span></p>
+      <p style="font-size:14px;color:var(--muted)">Fall 2026 was Mon &amp; Wed 2:00–3:50 PM (NS-101), Fri 12–2 PM (NS-127), plus an open door on lab days.</p>
+      <p><b>Open door:</b> if my door is open, come in and ask. If I'm busy, I'll ask you to come back. I'm also usually around right after lab.</p>
+      <p>☕ <b>Coffee &amp; Chemists</b>: free coffee + questions, when we can get a room. Watch for announcements.</p>
+    </div>
+  </div>
+  <div class="support">
+    <a href="https://www.fresnocitycollege.edu/academics/tutoring/index.html" target="_blank" rel="noopener"><b>📍 Tutorial Center</b><span>Free drop-in tutoring, in person or online. Bring one specific problem.</span></a>
+    <a href="https://itsdrdan.github.io/games/" target="_blank" rel="noopener"><b>🎮 Dr. Dan's Study Hub</b><span>Free chemistry games for every chapter, with hints and videos.</span></a>
+    <a href="https://www.fresnocitycollege.edu/student-services/disabled-students-program-and-services/index.html" target="_blank" rel="noopener"><b>♿ DSP&amp;S</b><span>Accommodations. (559) 442-8237, Building A. Book DSP&amp;S tests at least 3 business days ahead.</span></a>
+    <a href="https://www.fresnocitycollege.edu/campus-life/health-and-wellness/health-services/index.html" target="_blank" rel="noopener"><b>🩺 Health Services</b><span>Care on campus.</span></a>
+    <a href="https://www.fresnocitycollege.edu/campus-life/health-and-wellness/psychological-services/index.html" target="_blank" rel="noopener"><b>🧠 Psychological Services</b><span>Free counseling when life gets heavy.</span></a>
+    <a href="https://www.fresnocitycollege.edu/campus-life/ram-pantry/index.html" target="_blank" rel="noopener"><b>🥫 Ram Pantry</b><span>Free food for students.</span></a>
+    <a href="https://www.fresnocitycollege.edu/student-services/basic-needs/index.html" target="_blank" rel="noopener"><b>🏠 Basic Needs</b><span>Housing, transportation and emergency help.</span></a>
+    <a href="https://www.fresnocitycollege.edu/academics/library/index.html" target="_blank" rel="noopener"><b>📚 Library</b><span>Free calculator and laptop loans.</span></a>
+    <a href="https://www.fresnocitycollege.edu/academics/counseling/counseling/index.html" target="_blank" rel="noopener"><b>🧭 Counseling</b><span>Education plans, adds and drops, transfer.</span></a>
+  </div>
+  <div class="tip" style="margin-top:14px">🌐 <b>NetTutor</b> (inside Canvas) connects you with a chemistry tutor online, 24/7. Hotlines: National Human Trafficking 1-888-373-7888; Suicide &amp; Crisis Lifeline <b>988</b>.</div>
+  <div class="card">
+    <h3>♿ Accommodations</h3>
+    <p>I want everyone to have what they need. Register with DSP&amp;S and your counselor will send me your Faculty Notification Letter. If you test at DSP&amp;S, book it at least <b>3 business days</b> before the in-class test and let me know.</p>
+  </div>
+</section>
+
+<!-- 11 COURSE INFO -->
+<section id="course" data-ic="📜" data-name="Course Info" data-ma="#8f7ad8" data-mb="#efe9ff">
+  <div class="shead"><div class="ic">📜</div><div><h2>Course Info &amp; Policies</h2><small>The official bits</small></div></div>
+  <details class="acc" open><summary>📖 Course description</summary><div class="body">
+    <p>Chemistry for applied science and non-science majors: the scientific method, chemical computations, composition of matter, energy, physical and chemical changes, fundamental laws, atomic and molecular structure, bonding, inorganic nomenclature, kinetic molecular theory, gas laws, solutions, acids and bases, oxidation-reduction, equilibrium, nuclear chemistry, and qualitative and quantitative techniques.</p>
+    <p><b>Prerequisite:</b> MATH 3A or MATH 103 (MATH 103 recommended for allied health and nursing; MATH 3A for STEM).</p></div></details>
+  <details class="acc"><summary>🎯 Student Learning Outcomes</summary><div class="body"><ol>
+    <li>Apply appropriate theories and techniques to solve quantitative problems.</li>
+    <li>Apply appropriate theories and techniques to solve qualitative problems.</li>
+    <li>Collect, record, organize, and analyze experimental data, and recognize the limitations of measurements.</li></ol></div></details>
+  <details class="acc"><summary>🧭 Course objectives</summary><div class="body"><ol>
+    <li>Identify and apply the steps of the scientific method.</li>
+    <li>Use and estimate the magnitude of units in the metric system.</li>
+    <li>Perform chemical computations and apply dimensional analysis.</li>
+    <li>Use and interpret the periodic table.</li>
+    <li>Apply nomenclature to naming and writing formulas of common ions and compounds.</li>
+    <li>Classify elements, common ions, and compounds from the name or formula.</li>
+    <li>Classify and construct balanced chemical equations.</li>
+    <li>Use fundamental laws, principles, and theories to predict and evaluate the structure and properties of elements and compounds.</li></ol></div></details>
+  <details class="acc"><summary>📅 Add and drop deadlines</summary><div class="body">
+    <p>Last day to add: <span class="tbd">~Jan 31, 2027?</span> · Last day to drop with no W: <span class="tbd">~Jan 31, 2027?</span> · Last day to drop with a W: <span class="tbd">~Mar 12, 2027?</span></p>
+    <p>Check your dates in Self-Service. Talk to me (and Financial Aid) before you drop: there's often a plan.</p></div></details>
+  <details class="acc"><summary>🧾 Record keeping</summary><div class="body"><p>Check your Canvas grades regularly. If a rubric item is missing or a score doesn't match the graded work, tell me as soon as possible.</p></div></details>
+</section>
+
+<div class="finish hidden" id="finish">
+  <div class="big">🎉 You read the whole syllabus!</div>
+  <p>Now prove it: take the <b>🔎 Syllabus Hunt</b> in the College Playbook for your completion code, then the Syllabus Quiz on Canvas.</p>
+  <div class="btnrow" style="justify-content:center"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://itsdrdan.github.io/collegeplaybook/" target="_blank" rel="noopener">🔎 Open the Syllabus Hunt</a></div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">Made with 💙 by Dr. Dan for CHEM 3A · Fresno City College · Spring 2027<br>The schedule is tentative. Changes are announced in lecture or lab. Layout inspired by Prof. Gilley's CHEM 3A syllabus.</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var KEY='dd-syllabus-3A-SP27';
+var store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+store.read=store.read||{};store.gear=store.gear||{};
+
+if(/[?&]final\b/.test(location.search)){$('draftnote').classList.add('hidden')}
+
+/* bubbles */
+(function(){var b=$('bubbles');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(var i=0;i<14;i++){var s=document.createElement('span');var d=10+Math.random()*34;s.style.width=s.style.height=d+'px';s.style.left=Math.random()*100+'%';
+  s.style.animationDuration=(14+Math.random()*16)+'s';s.style.animationDelay=(-Math.random()*25)+'s';b.appendChild(s)}})();
+
+/* ---------- dates ---------- */
+function D(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+var WEEKS=[
+ {w:1,d:'2027-01-10',lec:'Ch 1–2: How scientists communicate, sig figs, rounding, scientific notation',lab:'Intro to Lab · Getting Ready for CHEM 3A (EXP 0A)',ev:[],note:'Mon Jan 11: first day!'},
+ {w:2,d:'2027-01-17',lec:'Ch 2: Dimensional analysis and atoms',lab:'EXP 1A · Math Review Workshop',ev:[['sc','Skill Check #1: Measurements & sig figs']],off:'Mon Jan 18: no class (MLK Day)'},
+ {w:3,d:'2027-01-24',lec:'Ch 3: Matter, energy, and atoms',lab:'EXP 3z · Found or Forgery: A Case Study',ev:[['sc','Skill Check #2: Dimensional analysis']]},
+ {w:4,d:'2027-01-31',lec:'Ch 4: Electrons, bonding, compounds, and molecules',lab:'EXP 4b · Rolling for Compound Initiative',ev:[['sc','Skill Check #3: Atoms, elements & isotopes']]},
+ {w:5,d:'2027-02-07',lec:'Ch 5: Moles and matter (moles, as in the animal?)',lab:'Exam week',ev:[['ex','Exam #1 + Team Assessment #1']],off:'Fri Feb 12: no class (Lincoln Day)'},
+ {w:6,d:'2027-02-14',lec:'Ch 6: Naming and molecular shape',lab:'EXP 5a · Empirical Formulas',ev:[['sc','Skill Check #4: Mole calculations']],off:'Mon Feb 15: no class (Washington Day)'},
+ {w:7,d:'2027-02-21',lec:'Ch 6–7: Electronegativity, polarity, IMFs',lab:'EXP 6a · Molecular Modeling',ev:[['sc','Skill Check #5: Naming ionic & covalent compounds']]},
+ {w:8,d:'2027-02-28',lec:'Ch 10: Balancing and predicting reactions',lab:'EXP 7a · Calorimetry',ev:[['ms','Mastery Skill Check #1 (replaces lowest of #1–5)']]},
+ {w:9,d:'2027-03-07',lec:'Ch 9: Aqueous reactions and solubility',lab:'EXP 10a · Types of Reactions',ev:[['sc','Skill Check #6: topic TBA']]},
+ {w:10,d:'2027-03-14',lec:'Ch 8: Gases',lab:'Exam week',ev:[['ex','Exam #2 + Team Assessment #2']]},
+ {brk:true,d:'2027-03-21',txt:'🌴 Spring recess, Mar 22–26: no classes. Rest up!'},
+ {w:11,d:'2027-03-28',lec:'Ch 9: Solutions and molarity',lab:'EXP 8a · Determine the Gas Constant R',ev:[['sc','Skill Check #7: topic TBA']]},
+ {w:12,d:'2027-04-04',lec:'Ch 11: Stoichiometry',lab:'EXP 9a · Solutions and Dilutions',ev:[['sc','Skill Check #8: topic TBA']]},
+ {w:13,d:'2027-04-11',lec:'Ch 11: Stoichiometry and limiting reactants',lab:'EXP 12a · Determination of Citric Acid',ev:[['sc','Skill Check #9: topic TBA']]},
+ {w:14,d:'2027-04-18',lec:'Ch 12: Acids and bases',lab:'EXP 12b · pH of Household Chemicals',ev:[['ms','Mastery Skill Check #2 (replaces lowest of #6–9)']]},
+ {w:15,d:'2027-04-25',lec:'Ch 13: Equilibrium',lab:'🧪 Lab Practical',ev:[['lab','Lab Practical (in your lab)']]},
+ {w:16,d:'2027-05-02',lec:'Ch 14: Nuclear and electrochemistry',lab:'Study Hall',ev:[]},
+ {w:17,d:'2027-05-09',lec:'Catch-up week',lab:'Mock Final + ACS study week',ev:[['fin','Mock Final Exam']]},
+ {w:18,d:'2027-05-16',lec:'Finals week',lab:'—',ev:[['fin','🏁 ACS Final Exam (time TBA)']],note:'Semester ends Fri May 21'}
+];
+var KEY_DATES=[
+ ['2027-01-11','🚀 First day of instruction'],
+ ['2027-01-18','🚫 Martin Luther King Jr. Day (no class)'],
+ ['2027-02-12','🚫 Lincoln Day (no class)'],
+ ['2027-02-15','🚫 Washington Day (no class)'],
+ ['2027-03-22','🌴 Spring recess Mar 22–26 (classes resume Mar 29)'],
+ ['2027-05-17','🏁 Finals week: ACS Final (exact day/time TBA)'],
+ ['2027-05-21','🎓 End of semester and commencement']
+];
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmt(d){return MON[d.getMonth()]+' '+d.getDate()}
+var today=new Date();today.setHours(0,0,0,0);
+function daysTo(d){return Math.round((d-today)/864e5)}
+
+/* countdown chips */
+(function(){var out=[];var start=D('2027-01-11');
+ if(daysTo(start)>0)out.push(['🚀',daysTo(start),'days until the first day']);
+ var nextSC=null,nextEx=null;
+ WEEKS.forEach(function(w){if(w.brk)return;var d=D(w.d);var mon=new Date(d.getTime()+864e5);
+  w.ev.forEach(function(e){if(daysTo(mon)+6<0)return;if((e[0]==='sc'||e[0]==='ms')&&!nextSC)nextSC=[mon,e[1]];if(e[0]==='ex'&&!nextEx)nextEx=[mon,e[1]];})});
+ if(nextSC)out.push(['✏️',Math.max(0,daysTo(nextSC[0])),'days to the week of '+nextSC[1].split(':')[0]]);
+ if(nextEx)out.push(['📝',Math.max(0,daysTo(nextEx[0])),'days to '+nextEx[1].split(' +')[0]+' week']);
+ var fin=D('2027-05-17');if(daysTo(fin)>=0)out.push(['🏁',daysTo(fin),'days to finals week']);
+ $('counts').innerHTML=out.map(function(c){return '<div class="chip'+(c[1]<=7?' soon':'')+'"><span style="font-size:20px">'+c[0]+'</span><span class="num">'+c[1]+'</span><span>'+c[2]+'</span></div>'}).join('');})();
+
+/* ---------- nav + read tracking ---------- */
+var secs=[].slice.call(document.querySelectorAll('main section'));
+secs.forEach(function(s){s.querySelector('.shead .ic').style.background=s.dataset.mb;
+ var b=document.createElement('button');b.className='readbtn';b.type='button';b.dataset.id=s.id;
+ b.innerHTML='<span class="bx">✓</span><span class="lbl"></span>';s.appendChild(b);
+ b.onclick=function(){store.read[s.id]=!store.read[s.id];save();paint();
+  if(store.read[s.id]){var i=secs.indexOf(s);var nx=secs.slice(i+1).concat(secs.slice(0,i)).filter(function(x){return !store.read[x.id]})[0];if(nx&&cur!=='ALL')setTimeout(function(){show(nx.id)},450)}}});
+var nav=$('nav');
+nav.innerHTML=secs.map(function(s){return '<button type="button" data-id="'+s.id+'" style="--ma:'+s.dataset.ma+';--mb:'+s.dataset.mb+'">'+s.dataset.ic+' '+s.dataset.name+'</button>'}).join('')+
+ '<button type="button" data-id="ALL" style="--ma:#263840;--mb:#f4f8fb">📖 Whole syllabus</button>';
+var cur='start';
+function show(id,noScroll){cur=id;secs.forEach(function(s){s.classList.toggle('off',id!=='ALL'&&s.id!==id)});
+ [].forEach.call(nav.children,function(b){b.classList.toggle('sel',b.dataset.id===id)});
+ var sel=nav.querySelector('.sel');if(sel&&sel.scrollIntoView&&!noScroll){var r=sel.getBoundingClientRect(),nr=nav.getBoundingClientRect();nav.scrollLeft+=r.left-nr.left-nr.width/2+r.width/2}
+ if(!noScroll){var top=$('main').getBoundingClientRect().top+window.pageYOffset-nav.parentNode.parentNode.offsetHeight-6;if(window.pageYOffset>top-40||id!=='start')window.scrollTo({top:Math.max(0,top),behavior:'smooth'})}
+ try{history.replaceState(null,'',id==='start'?location.pathname+location.search:'#'+id)}catch(e){}}
+nav.onclick=function(e){var b=e.target.closest('button');if(b)show(b.dataset.id)};
+var celebrated=false;
+function paint(){var n=0;secs.forEach(function(s){var on=!!store.read[s.id];if(on)n++;
+  var b=s.querySelector('.readbtn');b.classList.toggle('on',on);b.querySelector('.lbl').textContent=on?'Read ✓ (tap to undo)':'I read this part';
+  var nb=nav.querySelector('[data-id="'+s.id+'"]');if(nb)nb.classList.toggle('read',on)});
+ $('progLabel').textContent=n+' of '+secs.length+' read';$('pfill').style.width=(100*n/secs.length)+'%';
+ var done=n===secs.length;$('finish').classList.toggle('hidden',!done);
+ if(done&&!celebrated){celebrated=true;if(store.cheered){return}store.cheered=1;save();try{window.ddParty&&ddParty.celebrate({big:true})}catch(e){}}
+ if(!done)celebrated=false}
+var h=(location.hash||'').slice(1);show(secs.some(function(s){return s.id===h})||h==='ALL'?h:'start',true);paint();
+
+/* ---------- grade map ---------- */
+var CATS=[
+ {k:'ex',n:'Exams (2 + ACS Final)',p:40,c:'#e0675a',t:'Two in-person exams plus the cumulative ACS Final. You can earn one exam retake at the end of the semester (not the Final).',how:'Do every Skill Check study guide and Team Assessment: they are exam practice.'},
+ {k:'lab',n:'Lab reports',p:20,c:'#43b6a8',t:'MyOpenMath lab reports. Your lowest lab report is dropped. Pre-labs are due before lab.',how:'Come on time in full lab gear, and finish the report while the data are fresh.'},
+ {k:'sc',n:'Skill Checks + Team Assessments',p:15,c:'#8f7ad8',t:'9 Skill Checks, 2 Mastery Skill Checks that can replace your lowest, and open-note Team Assessments.',how:'Work the study guide posted a week before each Skill Check.'},
+ {k:'hw',n:'Homework, worksheets & workshops',p:15,c:'#2f8fd0',t:'MyOpenMath homework (always at least a week to do it). Your 2 lowest scores are dropped.',how:'Start early. Stuck on a step? Bring that exact step to office hours.'},
+ {k:'pr',n:'Lab Practical',p:5,c:'#f2b84b',t:'A solo, hands-on lab exam graded on accuracy and precision. Skipping lab patrol costs 25% here.',how:'Pay attention to technique every week, and do your lab patrol.'},
+ {k:'ml',n:'Mini-lectures + notes',p:5,c:'#e57fa8',t:'Weekly videos with questions inside (retake as many times as you like), plus your notes, graded mostly on completion.',how:'Easy points that are also great studying. Never skip them.'}
+];
+var sel=0;
+function arc(cx,cy,r0,r1,a0,a1){function P(r,a){return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}var L=a1-a0>Math.PI?1:0,p=P(r1,a0),q=P(r1,a1),s=P(r0,a1),t=P(r0,a0);
+ return 'M'+p+' A'+r1+' '+r1+' 0 '+L+' 1 '+q+' L'+s+' A'+r0+' '+r0+' 0 '+L+' 0 '+t+'Z'}
+function donut(){var a=-Math.PI/2,h='';CATS.forEach(function(c,i){var b=a+2*Math.PI*c.p/100;var mid=(a+b)/2;
+  h+='<path d="'+arc(160,160,78,150,a+.01,b-.01)+'" fill="'+c.c+'" class="'+(i===sel?'sel':'')+'" data-i="'+i+'"><title>'+c.n+' '+c.p+'%</title></path>';
+  if(c.p>=10)h+='<text x="'+(160+114*Math.cos(mid))+'" y="'+(166+114*Math.sin(mid))+'" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" pointer-events="none">'+c.p+'%</text>';a=b});
+ h+='<text x="160" y="152" text-anchor="middle" font-size="15" font-weight="800" fill="#5d6b75">Your grade</text><text x="160" y="182" text-anchor="middle" font-size="30" font-weight="900" fill="#263840">100%</text>';
+ $('donut').innerHTML=h;
+ $('legend').innerHTML=CATS.map(function(c,i){return '<button type="button" data-i="'+i+'" class="'+(i===sel?'sel':'')+'"><i style="background:'+c.c+'"></i>'+c.n+'<b>'+c.p+'%</b></button>'}).join('');
+ var c=CATS[sel];$('sliceInfo').innerHTML='<div style="font-weight:900;font-size:19px;color:'+c.c+'">'+c.n+' · '+c.p+'%</div><p style="margin:6px 0">'+c.t+'</p><p style="margin:0">💡 <b>How to ace it:</b> '+c.how+'</p>'}
+$('donut').onclick=function(e){var p=e.target.closest('path');if(p){sel=+p.dataset.i;donut()}};
+$('legend').onclick=function(e){var b=e.target.closest('button');if(b){sel=+b.dataset.i;donut()}};
+donut();
+
+/* calculator */
+$('calc').innerHTML=CATS.map(function(c){return '<label>'+c.n+' <small>'+c.p+'% of your grade</small><input inputmode="decimal" placeholder="—" data-k="'+c.k+'" aria-label="'+c.n+' percent"></label>'}).join('');
+function letter(p){return p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F'}
+function calc(){var tw=0,ts=0,vals={},miss=[];[].forEach.call($('calc').querySelectorAll('input'),function(inp){var v=parseFloat(inp.value);var c=CATS.filter(function(x){return x.k===inp.dataset.k})[0];
+  if(isFinite(v)){v=Math.max(0,Math.min(110,v));tw+=c.p;ts+=c.p*v;vals[c.k]=v}else miss.push(c)});
+ var o=$('calcOut');if(!tw){o.innerHTML='Type at least one category to see your grade.';return}
+ var g=ts/tw;var h='<div>Your grade so far: <span class="big">'+g.toFixed(1)+'%</span> <b style="font-size:24px">('+letter(g)+')</b></div>';
+ if('lab' in vals&&vals.lab<70)h+='<div class="warn" style="margin:8px 0 0">🧪 Heads up: under 70% on lab assignments caps your grade at a <b>D</b>. Talk to Dr. Dan about catching up on lab work.</div>';
+ if(tw<100)h+='<p style="margin:6px 0 0;font-size:14px;color:var(--muted)">Based on the '+tw+'% of your grade you typed in.</p>';
+ if(miss.length===1&&miss[0].k==='ex'){var need=function(t){return (t*100-ts)/40};var rows=[[90,'A'],[80,'B'],[70,'C']].map(function(r){var n=need(r[0]);return '<li>For '+r[1]+': '+(n<=0?'already safe 🎉':n>100?'out of reach on exams alone':'an exam average of <b>'+Math.ceil(n)+'%</b>')+'</li>'}).join('');
+  h+='<p style="margin:8px 0 0"><b>🎯 What exam average do I need?</b></p><ul class="dots">'+rows+'</ul>'}
+ else if(!('ex' in vals)||miss.length)h+='<p style="margin:8px 0 0;font-size:14px">💡 Fill in everything <i>except</i> Exams to see the exam average you need for an A, B or C.</p>';
+ o.innerHTML=h}
+$('calc').addEventListener('input',calc);calc();
+
+/* mastery simulator */
+var simV=[85,62,90,78,88,80];
+function sim(){var h='';for(var i=0;i<5;i++)h+='<div class="scbox" id="sb'+i+'">SC #'+(i+1)+'<input inputmode="numeric" value="'+simV[i]+'" data-i="'+i+'" aria-label="Skill Check '+(i+1)+' score"></div>';
+ h+='<div style="font-size:26px;padding:0 4px 8px">➜</div><div class="scbox m" id="sb5">Mastery #1<input inputmode="numeric" value="'+simV[5]+'" data-i="5" aria-label="Mastery Skill Check score"></div>';$('sim').innerHTML=h;simPaint()}
+function simPaint(){var v=simV.slice(0,5).map(Number),m=+simV[5];var lo=0;v.forEach(function(x,i){if(x<v[lo])lo=i});
+ for(var i=0;i<5;i++){var b=$('sb'+i);b.classList.remove('low','swap');if(i===lo)b.classList.add(m>v[lo]?'swap':'low')}
+ var before=v.reduce(function(a,b){return a+b},0)/5,after=before;if(m>v[lo])after=(before*5-v[lo]+m)/5;
+ $('simOut').innerHTML=m>v[lo]?'✅ Your Mastery score ('+m+') beats your lowest, SC #'+(lo+1)+' ('+v[lo]+'), so it <b>replaces</b> it. Your Skill Check average goes from <b>'+before.toFixed(1)+'%</b> to <b>'+after.toFixed(1)+'%</b>. 🎉'
+  :'🛟 Your Mastery score ('+m+') isn\'t higher than your lowest, SC #'+(lo+1)+' ('+v[lo]+'), so <b>nothing changes</b>. Your average stays <b>'+before.toFixed(1)+'%</b>. It was free practice!'}
+$('sim').addEventListener('input',function(e){var i=+e.target.dataset.i;var x=parseFloat(e.target.value);simV[i]=isFinite(x)?Math.max(0,Math.min(100,x)):0;simPaint()});
+sim();
+
+/* late-work scenarios */
+var SCEN=[
+ ['🗓️ My homework is due Friday and I know I can\'t finish.','Message Dr. Dan <b>before Friday</b>. With an extension, you turn it in late with <b>no penalty</b>. Or use a MyOpenMath <b>LatePass</b> for one more week.'],
+ ['😬 I forgot, and it\'s 3 days past the due date.','Turn it in now! Work that\'s about a week late usually still gets <b>full credit</b> while it\'s waiting to be graded.'],
+ ['📉 It\'s been graded, and I still want to turn it in.','You can, for <b>10% off per week</b> late. Partial credit beats a 0.'],
+ ['📝 The exam on that chapter already happened.','Late work isn\'t accepted after the exam on that material, unless you got Dr. Dan\'s OK ahead of time. Ask!'],
+ ['💻 My Wi-Fi died 5 minutes before the deadline.','A tech problem at the last minute isn\'t enough to excuse lateness. Start early, and if something breaks, message right away.'],
+ ['🤒 I\'ll miss an exam next week.','Tell Dr. Dan <b>ahead of time</b> and you can take it in office hours the week before or after. A missed exam can also become your one end-of-semester retake.']
+];
+$('scen').innerHTML=SCEN.map(function(s,i){return '<button type="button" data-i="'+i+'">'+s[0]+'</button>'}).join('');
+$('scen').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call($('scen').children,function(x){x.classList.toggle('sel',x===b)});
+ $('scenOut').innerHTML='<div class="tip">'+SCEN[+b.dataset.i][1]+'</div>'};
+
+/* AI sorter */
+var SORT=[
+ ['Asking AI to explain what a mole is in a different way',1,'Using AI to <b>learn</b> a concept is OK. Then check it against the textbook: AI gets chemistry wrong a lot.'],
+ ['Pasting AI answers into MyOpenMath homework',0,'That\'s doing the work <i>for</i> you. It earns a 0, and you won\'t have the skill on the exam.'],
+ ['Having AI make extra practice problems before a Skill Check',1,'Great use! Extra practice is exactly what AI is good for.'],
+ ['Checking a smartwatch during a Skill Check',0,'Any device on you during a Skill Check or exam counts as cheating and can fail you for the course.'],
+ ['Having AI write the discussion for your lab report',0,'Your report has to be your own work.'],
+ ['Posting a graded quiz to Chegg or Course Hero',0,'Sharing graded work is cheating, and course materials belong to their creators.']
+];
+$('sort').innerHTML=SORT.map(function(s,i){return '<div class="sitem" id="si'+i+'"><div class="q">'+s[0]+'</div><div class="ans"><button type="button" data-i="'+i+'" data-a="1">✅ OK</button><button type="button" data-i="'+i+'" data-a="0">❌ Not OK</button></div><div class="fb"></div></div>'}).join('');
+var sorted={};
+$('sort').onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i,a=+b.dataset.a,s=SORT[i],box=$('si'+i);var right=a===s[1];
+ box.className='sitem '+(s[1]?'ok':'no');box.querySelector('.fb').innerHTML=(right?'🎉 <b>Yes!</b> ':'🤔 <b>Not quite.</b> ')+s[2];sorted[i]=right;
+ if(Object.keys(sorted).length===SORT.length&&SORT.every(function(x,j){return sorted[j]})){try{window.ddParty&&ddParty.celebrate({effect:'sparkles'})}catch(err){}}};
+
+/* gear checklist */
+var GEAR=[
+ ['book','📘 Textbook: <b>Introductory Chemistry, Atoms First for FCC</b>. Free, online and in Canvas. <a href="https://chem.libretexts.org/Courses/Fresno_City_College/Introductory_Chemistry%2C_Atoms_First_for_FCC" target="_blank" rel="noopener">Open it</a>. A print copy from LibreTexts is optional (about $35–60).'],
+ ['coat','🥼 <b>Lab coat</b> (~$30, bookstore). It must button or snap closed in front and reach your knee (at least mid-thigh if you\'re tall). The science club sometimes has used ones in Week 1. They go fast!'],
+ ['gog','🥽 <b>Chemical splash goggles</b>: vented, elastic strap, clear lens. Uvex Stealth or Flex Seal recommended; glasses wearers get OTG or VisorGogs. Safety glasses, ski or swim goggles <b>don\'t count</b>.'],
+ ['calc','🧮 <b>Scientific calculator</b> (no graphing, programming, text entry, solvers or phones), like the TI-30XIIS or TI-36X Pro. The library loans them free.'],
+ ['dev','💻 Canvas and MyOpenMath logins that work, and a way to watch videos.']
+];
+function gear(){$('gear').innerHTML=GEAR.map(function(g){var on=!!store.gear[g[0]];return '<div class="check'+(on?' on':'')+'" role="checkbox" tabindex="0" aria-checked="'+on+'" data-k="'+g[0]+'"><span class="bx">'+(on?'✓':'')+'</span><span>'+g[1]+'</span></div>'}).join('')}
+$('gear').onclick=function(e){if(e.target.closest('a'))return;var c=e.target.closest('.check');if(!c)return;store.gear[c.dataset.k]=!store.gear[c.dataset.k];save();gear();
+ if(GEAR.every(function(g){return store.gear[g[0]]})){try{window.ddParty&&ddParty.celebrate({effect:'bubbles'})}catch(err){}}};
+$('gear').onkeydown=function(e){if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('check')){e.preventDefault();e.target.click()}};
+gear();
+
+/* calendar */
+var FILTERS=[['all','All weeks'],['sc','✏️ Skill Checks'],['ex','📝 Exams'],['lab','🧪 Labs'],['off','🚫 No class']];var filt='all';
+$('filters').innerHTML=FILTERS.map(function(f){return '<button type="button" data-f="'+f[0]+'" class="'+(f[0]===filt?'sel':'')+'">'+f[1]+'</button>'}).join('');
+var TAGC={sc:'t-sc',ms:'t-ms',ex:'t-ex',lab:'t-lab',fin:'t-fin'};
+function weeks(){var h='';WEEKS.forEach(function(w){var d=D(w.d),end=new Date(d.getTime()+6*864e5);var now=today>=d&&today<=end;
+  if(w.brk){h+='<tr class="brk'+(now?' now':'')+(filt!=='all'&&filt!=='off'?' dim':'')+'"><td colspan="5">'+w.txt+'</td></tr>';return}
+  var kinds=w.ev.map(function(e){return e[0]});var show=filt==='all'||(filt==='sc'&&(kinds.indexOf('sc')>=0||kinds.indexOf('ms')>=0))||(filt==='ex'&&(kinds.indexOf('ex')>=0||kinds.indexOf('fin')>=0))||(filt==='lab'&&/EXP|Practical/.test(w.lab))||(filt==='off'&&w.off);
+  h+='<tr class="'+(now?'now ':'')+(show?'':'dim')+'"><td class="wkh"><b>Week '+w.w+'</b></td><td style="white-space:nowrap" data-l="Starts">'+fmt(new Date(d.getTime()+864e5))+(now?' <span class="tag t-fin">📍 now</span>':'')+'</td><td data-l="Lecture">'+w.lec+(w.off?'<br><span class="tag t-off">'+w.off+'</span>':'')+(w.note?'<br><span class="tag t-lab">'+w.note+'</span>':'')+'</td><td data-l="Lab">'+w.lab+'</td><td data-l="Quiz">'+(w.ev.map(function(e){return '<span class="tag '+TAGC[e[0]]+'">'+e[1]+'</span>'}).join('')||'—')+'</td></tr>'});
+ $('weeks').innerHTML=h}
+$('filters').onclick=function(e){var b=e.target.closest('button');if(!b)return;filt=b.dataset.f;[].forEach.call($('filters').children,function(x){x.classList.toggle('sel',x===b)});weeks()};
+weeks();
+$('keydates').innerHTML=KEY_DATES.map(function(k){var d=D(k[0]);return '<tr><td style="white-space:nowrap;font-weight:800">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+fmt(d)+'</td><td>'+k[1]+'</td></tr>'}).join('')+
+ '<tr><td style="font-weight:800">Wk 15</td><td>🧪 Lab Practical, during your lab (week of Apr 26)</td></tr>';
+
+/* .ics download */
+function ymd(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+$('icsBtn').onclick=function(){var ev=[];
+ KEY_DATES.forEach(function(k){var d=D(k[0]),e=new Date(d.getTime()+864e5);if(/recess/.test(k[1]))e=D('2027-03-27');if(/Finals/.test(k[1]))e=D('2027-05-22');ev.push([d,e,'CHEM 3A: '+k[1].replace(/^\S+\s/,'')])});
+ WEEKS.forEach(function(w){if(w.brk)return;var mon=new Date(D(w.d).getTime()+864e5),sat=new Date(D(w.d).getTime()+6*864e5);w.ev.forEach(function(x){if(x[0]==='fin'&&/ACS/.test(x[1]))return;ev.push([mon,sat,'CHEM 3A: '+x[1]+' (this week)'])})});
+ var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ItsDrDan//CHEM 3A SP27//EN','CALSCALE:GREGORIAN'];var stamp=ymd(new Date())+'T000000Z';
+ ev.forEach(function(e,i){L.push('BEGIN:VEVENT','UID:chem3a-sp27-'+i+'@itsdrdan','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(e[0]),'DTEND;VALUE=DATE:'+ymd(e[1]),'SUMMARY:'+e[2].replace(/[,;]/g,'\\$&'),'END:VEVENT')});
+ L.push('END:VCALENDAR');var blob=new Blob([L.join('\r\n')],{type:'text/calendar'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CHEM3A-Spring2027.ics';document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)};
+
+/* Canvas iframe auto-resize */
+function sendH(){try{parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:document.documentElement.scrollHeight+20}),'*')}catch(e){}}
+if(window.parent!==window){new ResizeObserver(sendH).observe(document.body);sendH()}
+})();
+</script>
+</body>
+</html>
