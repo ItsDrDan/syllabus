@@ -188,7 +188,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 <div class="bubbles" id="bubbles" aria-hidden="true"></div>
 
 <header class="wrap">
-  <div class="draftnote" id="draftnote">✏️ <b>Draft for Dr. Dan.</b> Every <span class="tbd">yellow box</span> is something to confirm for Spring 2027 (section numbers, times, rooms, office hours, drop dates, final exam time). Everything else comes from your Fall 2026 syllabus. Add <code>?final</code> to the address to hide this note.</div>
+  <div class="draftnote" id="draftnote">✏️ <b>Draft for Dr. Dan.</b> Every <span class="tbd">yellow box</span> is something to confirm for Spring 2027 (office hours, drop dates, final exam time). Everything else comes from your Fall 2026 syllabus. Add <code>?final</code> to the address to hide this note.</div>
   <div class="hero">
     <div>
       <span class="badge">🧪 Spring 2027 • ItsDrDan • Fresno City College</span>
@@ -196,9 +196,9 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
       <p class="subtitle">Introductory General Chemistry · 4 units · Dr. Dan (Daniel Kwasniewski, Ph.D.)</p>
       <div class="pills">
         <span>📅 Jan 11 – May 21, 2027</span>
-        <span>🎤 Lecture: <span class="tbd">Mon &amp; Wed, time + room</span></span>
-        <span>🧪 Lab: <span class="tbd">day/time by section · NS-339?</span></span>
-        <span>🔢 Sections: <span class="tbd">#####, #####</span></span>
+        <span>🎤 Lecture: Mon &amp; Wed 9:00 AM or Tue &amp; Thu 2:00 PM</span>
+        <span>🧪 Lab: Mon–Thu by section · NS 336 / NS 338</span>
+        <span>🔢 Sections: 33361 · 33362 · 33389 · 33390</span>
       </div>
     </div>
     <svg class="logo" viewBox="0 0 160 160" aria-hidden="true">
@@ -230,10 +230,20 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
     <h3>Your week, on repeat</h3>
     <div class="grid3">
       <div class="tip" style="margin:0"><b>📺 Sunday</b><br>New mini-lecture videos post on Canvas, with questions inside. Finish them by the end of the week.</div>
-      <div class="gold" style="margin:0"><b>🎤 Mon &amp; Wed</b><br>Lecture in person. All new material is taught here. We solve problems on the board together (I won't single you out).</div>
+      <div class="gold" style="margin:0"><b>🎤 Lecture days</b><br>Mon &amp; Wed or Tue &amp; Thu (see your section below), in person. All new material is taught here. We solve problems on the board together (I won't single you out).</div>
       <div class="warn" style="margin:0"><b>🧪 Lab day</b><br>Pre-lab done before you walk in, goggles on, and most weeks a 15-minute <b>Skill Check</b>.</div>
     </div>
     <p style="margin-top:12px">CHEM 3A is <b>4 units</b>, so plan <b>8–12 hours a week outside class</b> for videos, reading, homework and studying. Chemistry builds on itself, so stay on top of each week, and work ahead when you can.</p>
+  </div>
+  <div class="card">
+    <h3>🔢 Find your section</h3>
+    <div class="tablewrap"><table><thead><tr><th>Section</th><th>Lecture</th><th>Lab</th></tr></thead><tbody>
+      <tr><td><b>33389</b></td><td>Mon &amp; Wed 9:00–10:15 AM · S 200</td><td>Tue 9:00–11:50 AM · NS 336</td></tr>
+      <tr><td><b>33390</b></td><td>Mon &amp; Wed 9:00–10:15 AM · S 200</td><td>Thu 9:00–11:50 AM · NS 336</td></tr>
+      <tr><td><b>33361</b></td><td>Tue &amp; Thu 2:00–3:15 PM · FH 101</td><td>Mon 12:30–3:35 PM · NS 338</td></tr>
+      <tr><td><b>33362</b></td><td>Tue &amp; Thu 2:00–3:15 PM · FH 101</td><td>Wed 12:30–3:20 PM · NS 338</td></tr>
+    </tbody></table></div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:0">Come to the lab you're enrolled in. The Monday lab (33361) loses two Mondays to holidays, so it makes them up in exam weeks: see the 🗓️ Calendar and the "Lab Dates by Section" page in your lab manual.</p>
   </div>
   <div class="card">
     <h3>Your first week, step by step</h3>
@@ -589,15 +599,15 @@ if(/[?&]final\b/.test(location.search)){$('draftnote').classList.add('hidden')}
 function D(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 var WEEKS=[
  {w:1,d:'2027-01-10',lec:'Ch 1–2: How scientists communicate, sig figs, rounding, scientific notation',lab:'Intro to Lab · Getting Ready for CHEM 3A (EXP 0A)',ev:[],note:'Mon Jan 11: first day!'},
- {w:2,d:'2027-01-17',lec:'Ch 2: Dimensional analysis and atoms',lab:'EXP 1A · Math Review Workshop',ev:[['sc','Skill Check #1: Measurements & sig figs']],off:'Mon Jan 18: no class (MLK Day)'},
+ {w:2,d:'2027-01-17',lec:'Ch 2: Dimensional analysis and atoms',lab:'EXP 1A · Math Review Workshop',ev:[['sc','Skill Check #1: Measurements & sig figs']],off:'Mon Jan 18: no class (MLK Day)',note:'Monday lab (33361): Exp 1a moves to Mon Feb 8'},
  {w:3,d:'2027-01-24',lec:'Ch 3: Matter, energy, and atoms',lab:'EXP 3z · Found or Forgery: A Case Study',ev:[['sc','Skill Check #2: Dimensional analysis']]},
  {w:4,d:'2027-01-31',lec:'Ch 4: Electrons, bonding, compounds, and molecules',lab:'EXP 4b · Rolling for Compound Initiative',ev:[['sc','Skill Check #3: Atoms, elements & isotopes']]},
- {w:5,d:'2027-02-07',lec:'Ch 5: Moles and matter (moles, as in the animal?)',lab:'Exam week',ev:[['ex','Exam #1 + Team Assessment #1']],off:'Fri Feb 12: no class (Lincoln Day)'},
- {w:6,d:'2027-02-14',lec:'Ch 6: Naming and molecular shape',lab:'EXP 5a · Empirical Formulas',ev:[['sc','Skill Check #4: Mole calculations']],off:'Mon Feb 15: no class (Washington Day)'},
- {w:7,d:'2027-02-21',lec:'Ch 6–7: Electronegativity, polarity, IMFs',lab:'EXP 6a · Molecular Modeling',ev:[['sc','Skill Check #5: Naming ionic & covalent compounds']]},
+ {w:5,d:'2027-02-07',lec:'Ch 5: Moles and matter (moles, as in the animal?)',lab:'Exam week',ev:[['ex','Exam #1 + Team Assessment #1']],off:'Fri Feb 12: no class (Lincoln Day)',note:'Monday lab (33361): Exam #1 + Exp 1a'},
+ {w:6,d:'2027-02-14',lec:'Ch 6: Naming and molecular shape',lab:'EXP 5a · Empirical Formulas',ev:[['sc','Skill Check #4: Mole calculations']],off:'Mon Feb 15: no class (Washington Day)',note:'Monday lab (33361): Exp 5a moves to Mon Feb 22'},
+ {w:7,d:'2027-02-21',lec:'Ch 6–7: Electronegativity, polarity, IMFs',lab:'EXP 6a · Molecular Modeling',ev:[['sc','Skill Check #5: Naming ionic & covalent compounds']],note:'Monday lab (33361): Exp 5a this week; Exp 6a on Mon Mar 15'},
  {w:8,d:'2027-02-28',lec:'Ch 10: Balancing and predicting reactions',lab:'EXP 7a · Calorimetry',ev:[['ms','Mastery Skill Check #1 (replaces lowest of #1–5)']]},
  {w:9,d:'2027-03-07',lec:'Ch 9: Aqueous reactions and solubility',lab:'EXP 10a · Types of Reactions',ev:[['sc','Skill Check #6: topic TBA']]},
- {w:10,d:'2027-03-14',lec:'Ch 8: Gases',lab:'Exam week',ev:[['ex','Exam #2 + Team Assessment #2']]},
+ {w:10,d:'2027-03-14',lec:'Ch 8: Gases',lab:'Exam week',ev:[['ex','Exam #2 + Team Assessment #2']],note:'Monday lab (33361): Exam #2 + Exp 6a'},
  {brk:true,d:'2027-03-21',txt:'🌴 Spring recess, Mar 22–26: no classes. Rest up!'},
  {w:11,d:'2027-03-28',lec:'Ch 9: Solutions and molarity',lab:'EXP 8a · Determine the Gas Constant R',ev:[['sc','Skill Check #7: topic TBA']]},
  {w:12,d:'2027-04-04',lec:'Ch 11: Stoichiometry',lab:'EXP 9a · Solutions and Dilutions',ev:[['sc','Skill Check #8: topic TBA']]},
