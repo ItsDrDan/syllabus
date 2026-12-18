@@ -243,7 +243,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
       <tr><td><b>33361</b></td><td>Tue &amp; Thu 2:00–3:15 PM · FH 101</td><td>Mon 12:30–3:35 PM · NS 338</td></tr>
       <tr><td><b>33362</b></td><td>Tue &amp; Thu 2:00–3:15 PM · FH 101</td><td>Wed 12:30–3:20 PM · NS 338</td></tr>
     </tbody></table></div>
-    <p style="font-size:14px;color:var(--muted);margin-bottom:0">Come to the lab you're enrolled in. All four labs do the same lab in the same week. In the two weeks Monday is a holiday, the other labs do a workshop, and the Monday lab does the Math Workshop after Exam #1. See the 🗓️ Calendar and the Lab Schedule in your lab manual.</p>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:0">Come to the lab you're enrolled in. All four labs do the same lab in the same week from Week 6 on. The Monday lab starts a week behind (MLK Day) and catches up in Exam #1 week, doing Exp 4b after the exam while the other labs do Team Assessment #1. In Week 6 (Washington Day) the other labs do a Naming &amp; Formulas Workshop that Monday students can join. See the 🗓️ Calendar and the Lab Schedule in your lab manual.</p>
   </div>
   <div class="card">
     <h3>Your first week, step by step</h3>
@@ -599,13 +599,13 @@ if(/[?&]final\b/.test(location.search)){$('draftnote').classList.add('hidden')}
 /* ---------- dates ---------- */
 function D(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 var WEEKS=[
- {w:1,d:'2027-01-10',lec:'Ch 1–2: How scientists communicate, sig figs, rounding, scientific notation',lab:'Intro to Lab · Getting Ready for CHEM 3A (EXP 0A)',ev:[],note:'Mon Jan 11: first day!'},
- {w:2,d:'2027-01-17',lec:'Ch 2: Dimensional analysis and atoms',lab:'Tue–Thu: Workshop · Math & Dimensional Analysis (EXP 1A)',ev:[['sc','Skill Check #1: Measurements & sig figs']],off:'Mon Jan 18: no class (MLK Day)',note:'Monday lab (33361): no lab; Skill Check #1 moves to Week 3, Math Workshop to Week 5'},
- {w:3,d:'2027-01-24',lec:'Ch 3: Matter, energy, and atoms',lab:'EXP 3z · Found or Forgery: A Case Study',ev:[['sc','Skill Check #2: Dimensional analysis']]},
- {w:4,d:'2027-01-31',lec:'Ch 4: Electrons, bonding, compounds, and molecules',lab:'EXP 4b · Rolling for Compound Initiative, then Exam #1 Study Hall',ev:[['sc','Skill Check #3: Atoms, elements & isotopes']]},
- {w:5,d:'2027-02-07',lec:'Ch 5: Moles and matter (moles, as in the animal?)',lab:'Exam #1 (Monday lab: then the Math Workshop, EXP 1A)',ev:[['ex','Exam #1']],off:'Fri Feb 12: no class (Lincoln Day)'},
+ {w:1,d:'2027-01-10',lec:'Ch 1–2: How scientists communicate, sig figs, rounding, scientific notation',lab:'EXP 0A · Lab Exploration',ev:[],note:'Mon Jan 11: first day!'},
+ {w:2,d:'2027-01-17',lec:'Ch 2: Dimensional analysis and atoms',lab:'EXP 1A · Making Measurements',ev:[['sc','Skill Check #1: Measurements & sig figs']],off:'Mon Jan 18: no class (MLK Day)',note:'Monday lab (33361): no lab; Exp 1a and Skill Check #1 move to Week 3'},
+ {w:3,d:'2027-01-24',lec:'Ch 3: Matter, energy, and atoms',lab:'EXP 3z · Found or Forgery: A Case Study',ev:[['sc','Skill Check #2: Dimensional analysis']],note:'Monday lab (33361): Exp 1a this week (Exp 3z next week)'},
+ {w:4,d:'2027-01-31',lec:'Ch 4: Electrons, bonding, compounds, and molecules',lab:'EXP 4b · Rolling for Compound Initiative, then Exam #1 Study Hall',ev:[['sc','Skill Check #3: Atoms, elements & isotopes']],note:'Monday lab (33361): Exp 3z this week'},
+ {w:5,d:'2027-02-07',lec:'Ch 5: Moles and matter (moles, as in the animal?)',lab:'Exam #1, then Team Assessment #1',ev:[['ex','Exam #1 + Team Assessment #1']],off:'Fri Feb 12: no class (Lincoln Day)',note:'Monday lab (33361): Exam #1, then Exp 4b'},
  {w:6,d:'2027-02-14',lec:'Ch 6: Naming and molecular shape',lab:'Tue–Thu: Workshop · Naming & Formulas (Monday students welcome)',ev:[['sc','Skill Check #4: Mole calculations']],off:'Mon Feb 15: no class (Washington Day)',note:'Monday lab (33361): no lab; Skill Check #4 moves to Week 7'},
- {w:7,d:'2027-02-21',lec:'Ch 6–7: Electronegativity, polarity, IMFs',lab:'EXP 5a · Empirical Formulas',ev:[['sc','Skill Check #5: Naming ionic & covalent compounds']]},
+ {w:7,d:'2027-02-21',lec:'Ch 6–7: Electronegativity, polarity, IMFs',lab:'EXP 5a · Empirical Formula',ev:[['sc','Skill Check #5: Naming ionic & covalent compounds']]},
  {w:8,d:'2027-02-28',lec:'Ch 10: Balancing and predicting reactions',lab:'EXP 6a · Molecular Modeling',ev:[['ms','Mastery Skill Check #1 (replaces lowest of #1–5)']]},
  {w:9,d:'2027-03-07',lec:'Ch 9: Aqueous reactions and solubility',lab:'EXP 10a · Types of Reactions',ev:[['sc','Skill Check #6: topic TBA']]},
  {w:10,d:'2027-03-14',lec:'Ch 8: Gases',lab:'EXP 7a · Calorimetry, then a Reactions Workshop if time',ev:[['sc','Skill Check #7: topic TBA']]},
@@ -613,7 +613,7 @@ var WEEKS=[
  {w:11,d:'2027-03-28',lec:'Ch 9: Solutions and molarity',lab:'EXP 8a · Determine the Gas Constant R, then Exam #2 Study Hall',ev:[['sc','Skill Check #8: topic TBA']]},
  {w:12,d:'2027-04-04',lec:'Ch 11: Stoichiometry',lab:'Exam #2',ev:[['ex','Exam #2']]},
  {w:13,d:'2027-04-11',lec:'Ch 11: Stoichiometry and limiting reactants',lab:'EXP 9a · Solutions and Dilutions',ev:[['sc','Skill Check #9: topic TBA']],note:'Exam retake sign-ups open'},
- {w:14,d:'2027-04-18',lec:'Ch 12: Acids and bases',lab:'EXP 12b · Determination of Citric Acid',ev:[['sc','Skill Check #10: topic TBA']]},
+ {w:14,d:'2027-04-18',lec:'Ch 12: Acids and bases',lab:'EXP 12b · Determination of Citric Acid in Soda',ev:[['sc','Skill Check #10: topic TBA']]},
  {w:15,d:'2027-04-25',lec:'Ch 13: Equilibrium',lab:'EXP 12a · pH of Household Items',ev:[]},
  {w:16,d:'2027-05-02',lec:'Ch 13–14: Equilibrium, nuclear chemistry',lab:'🧪 Lab Practical',ev:[['lab','Lab Practical (in your lab)']]},
  {w:17,d:'2027-05-09',lec:'Ch 14: Nuclear chemistry + Final Exam details',lab:'Mastery Skill Check #2, then Final Exam Study Hall (exam retakes in the room)',ev:[['ms','Mastery Skill Check #2 (replaces lowest of #6–10)'],['fin','Exam retakes']],note:'Fri May 14: last day for late work'},
