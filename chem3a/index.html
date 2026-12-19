@@ -56,6 +56,8 @@ main,header,.sticky,footer{position:relative;z-index:1}
 /* sticky nav */
 .sticky{position:sticky;top:0;z-index:20;background:#f7fbffe8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:12px}
 .nav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}
+@media(min-width:900px){.nav{flex-wrap:wrap;overflow-x:visible}}
+a[href^="mailto:"]{overflow-wrap:anywhere}
 .nav button{flex:none;position:relative;border:2px solid var(--ma,#cfdbe6);border-bottom-width:4px;background:linear-gradient(145deg,#fff,var(--mb,#f4f8fb));border-radius:999px;min-height:44px;padding:6px 14px;font-weight:800;font-size:14px;cursor:pointer;transition:transform .12s}
 .nav button:hover{transform:translateY(-2px)}
 .nav button.sel{background:var(--ma);color:#fff}
