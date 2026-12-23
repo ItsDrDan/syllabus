@@ -262,7 +262,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
       <li>Take the <b>Syllabus Quiz</b> on Canvas, then sign the <b>Lab Safety Contract</b> (link in that assignment). No contract, no experiments.</li>
       <li>Get your <b>lab coat, splash goggles and scientific calculator</b> before Week 2 (see 🎒 Materials).</li>
       <li>Turn on Canvas notifications and join the <b>class Discord</b>.</li>
-      <li>Put every Skill Check and exam in your phone. The 🗓️ Calendar part can download them for you.</li>
+      <li>Check the Canvas To-Do list every week. Canvas has every due date. The 🗓️ Calendar part shows what to expect each week.</li>
     </ol>
   </div>
   <div class="tip">💡 <b>How to learn chemistry:</b> learning takes many cycles of practice and feedback. Watch the mini-lectures and pause to try each example yourself, skim the free textbook, then start the homework even before you finish every video. You may find you can already do some of it.</div>
@@ -290,7 +290,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
     <h3>✨ Up to +2% extra credit</h3>
     <p style="margin-top:0">This goes on top of your whole course grade. Earn it two ways:</p>
     <ul class="dots">
-      <li>🗺️ <b>Roadmap stamps: up to 1%.</b> Fill in a chapter of your printed <a href="https://itsdrdan.github.io/games/roadmap.html?course=3A" target="_blank" rel="noopener">CHEM 3A Roadmap</a>: the checklist, your notes, and the five practice problems with your mistakes fixed in a second color. Bring it to lab and I'll stamp it. Each exam reflection page can earn a stamp, too. 10 stamps = 1%. Each stamp has a last lab date printed in the guide, and there are no late stamps.</li>
+      <li>🗺️ <b>Roadmap stamps: up to 1%.</b> Fill in a chapter of your printed <a href="https://itsdrdan.github.io/games/roadmap.html?course=3A" target="_blank" rel="noopener">CHEM 3A Roadmap</a>: the checklist, your notes, and the five practice problems with your mistakes fixed in a second color. Bring it to lab and I'll stamp it. Each exam reflection page can earn a stamp, too. 10 stamps = 1%. Each stamp has a last lab week printed in the guide, and there are no late stamps.</li>
       <li>🙋 <b>Help stamps: up to 1%.</b> Come to office hours or GRASP, go to ETC (Extending the Classroom) or tutoring, or ask me a question in person, by email or on Discord. 10 stamps = 1%.</li>
     </ul>
     <p>Upload a scan of your stamp page (page 5 of the guide) to Canvas by finals week. Need a help stamp? Come to office hours.</p>
@@ -362,7 +362,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
     <div class="grid3">
       <div class="tip" style="margin:0"><b>📝 Homework + lab reports</b><br><b>No late penalty.</b> Late homework, worksheets and lab data reports earn full credit as long as they're still open. In MyOpenMath, use a <b>LatePass</b> to reopen a past-due assignment (not pre-labs).</div>
       <div class="warn" style="margin:0"><b>⚛️ Pre-lab quizzes</b><br><b>Due before your lab starts.</b> They get you ready for lab, so they <b>don't reopen</b> after it. Missed one? Don't panic: a pre-lab is worth only about <b>5%</b> of what a lab report is worth.</div>
-      <div class="gold" style="margin:0"><b>🗓️ Hard stop</b><br>The <b>last day for late work is Friday, May 14, 2027 at 11:59 PM</b> (the last week of classes). After that, MyOpenMath stays open for <b>practice only</b> (no points).</div>
+      <div class="gold" style="margin:0"><b>🗓️ Hard stop</b><br>Late work closes at the end of <b>Week 17</b>, the last week of classes (tentative). <b>Canvas has the exact date.</b> After that, MyOpenMath stays open for <b>practice only</b> (no points).</div>
     </div>
     <p style="margin-top:12px"><b>Need more time?</b> Message or email me, <b>before the due date if you can</b>. I'm extremely flexible when you talk to me. Due dates live in the Canvas To-Do list.</p>
     <div class="tip">💡 <b>Late work still costs you something:</b> Skill Checks and exams don't wait. Catch up on the <b>newest</b> homework and lab reports first so you're ready for this week's Skill Check, then work backward.</div>
@@ -458,15 +458,16 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 7 CALENDAR -->
 <section id="calendar" data-ic="🗓️" data-name="Calendar" data-ma="#2f8fd0" data-mb="#e6f2ff">
-  <div class="shead"><div class="ic"><img src="art/calendar.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Spring 2027 Calendar</h2><small>Tentative: changes are announced in lecture or lab</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/calendar.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Spring 2027 Calendar</h2><small>Tentative weeks. Canvas has the due dates.</small></div></div>
   <div class="card">
     <div class="filters" id="filters"></div>
-    <div class="tablewrap wk"><table><thead><tr><th>Wk</th><th>Week of</th><th>Lecture</th><th>Lab</th><th>Skill Check / Exam</th></tr></thead><tbody id="weeks"></tbody></table></div>
-    <div class="btnrow"><button class="btn" id="icsBtn">📲 Add the key dates to my calendar</button></div>
-    <p style="font-size:13.5px;color:var(--muted)">The download is a calendar file (.ics) made on your device. Open it to add the dates to your phone or Google Calendar. Skill Check topics can shift with our pace; I'll always post the study guide a week ahead. The Final covers everything.</p>
+    <div class="tablewrap wk"><table><thead><tr><th>Week</th><th>Lecture</th><th>Lab</th><th>Skill Check / Exam</th></tr></thead><tbody id="weeks"></tbody></table></div>
+    <div class="btnrow"><button class="btn" id="icsBtn">📲 Add the college dates to my calendar</button></div>
+    <p style="font-size:13.5px;color:var(--muted)"><b>This is the plan, not a list of due dates.</b> Weeks and Skill Check topics can shift with our pace. Changes are announced in lecture or lab, and I'll always post the study guide a week ahead. The Final covers everything. The button makes a calendar file (.ics) with the college dates below. Open it to add them to your phone or Google Calendar.</p>
   </div>
   <div class="card">
-    <h3>📌 Important dates</h3>
+    <h3>📌 College dates</h3>
+    <p style="font-size:14px;color:var(--muted);margin-top:0">Fresno City College sets these. Due dates for our class are in Canvas.</p>
     <div class="tablewrap"><table><tbody id="keydates"></tbody></table></div>
   </div>
 </section>
@@ -622,25 +623,25 @@ $('hi').onclick=function(){replay(this,'go')};
 /* ---------- dates ---------- */
 function D(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 var WEEKS=[
- {w:1,d:'2027-01-10',lec:'Ch 1–2: How scientists communicate, sig figs, rounding, scientific notation',lab:'EXP 0A · Lab Exploration',ev:[],note:'Mon Jan 11: first day!'},
- {w:2,d:'2027-01-17',lec:'Ch 2: Dimensional analysis and atoms',lab:'EXP 1A · Making Measurements',ev:[['sc','Skill Check #1: Sig figs & measuring']],off:'Mon Jan 18: no class (MLK Day)',note:'Monday lab (33361): no lab; Exp 1a and Skill Check #1 move to Week 3'},
+ {w:1,d:'2027-01-10',lec:'Ch 1–2: How scientists communicate, sig figs, rounding, scientific notation',lab:'EXP 0A · Lab Exploration',ev:[],note:'First week of class!'},
+ {w:2,d:'2027-01-17',lec:'Ch 2: Dimensional analysis and atoms',lab:'EXP 1A · Making Measurements',ev:[['sc','Skill Check #1: Sig figs & measuring']],off:'No class Monday (MLK Day)',note:'Monday lab (33361): no lab; Exp 1a and Skill Check #1 move to Week 3'},
  {w:3,d:'2027-01-24',lec:'Ch 3: Matter, energy, and atoms',lab:'EXP 3z · Found or Forgery: A Case Study',ev:[['sc','Skill Check #2: Conversions & density']],note:'Monday lab (33361): Exp 1a this week (Exp 3z next week)'},
  {w:4,d:'2027-01-31',lec:'Ch 4: Electrons, bonding, compounds, and molecules',lab:'EXP 4b · Rolling for Compound Initiative, then Exam #1 Study Hall',ev:[['sc','Skill Check #3: Atoms, isotopes & types of matter']],note:'Monday lab (33361): Exp 3z this week'},
- {w:5,d:'2027-02-07',lec:'Ch 5: Moles and matter (moles, as in the animal?)',lab:'Exam #1, then Team Assessment #1',ev:[['ex','Exam #1 (Ch 1–4) + Team Assessment #1']],off:'Fri Feb 12: no class (Lincoln Day)',note:'Monday lab (33361): Exam #1, then Exp 4b'},
- {w:6,d:'2027-02-14',lec:'Ch 6: Naming and molecular shape',lab:'Tue–Thu: Workshop · Naming & Formulas (Monday students welcome)',ev:[['sc','Skill Check #4: Electron configurations & ionic names']],off:'Mon Feb 15: no class (Washington Day)',note:'Monday lab (33361): no lab; Skill Check #4 moves to Week 7'},
+ {w:5,d:'2027-02-07',lec:'Ch 5: Moles and matter (moles, as in the animal?)',lab:'Exam #1, then Team Assessment #1',ev:[['ex','Exam #1 (Ch 1–4) + Team Assessment #1']],off:'No class Friday (Lincoln Day)',note:'Monday lab (33361): Exam #1, then Exp 4b'},
+ {w:6,d:'2027-02-14',lec:'Ch 6: Naming and molecular shape',lab:'Tue–Thu: Workshop · Naming & Formulas (Monday students welcome)',ev:[['sc','Skill Check #4: Electron configurations & ionic names']],off:'No class Monday (Washington Day)',note:'Monday lab (33361): no lab; Skill Check #4 moves to Week 7'},
  {w:7,d:'2027-02-21',lec:'Ch 6–7: Electronegativity, polarity, IMFs',lab:'EXP 5a · Empirical Formula',ev:[['sc','Skill Check #5: Moles & empirical formulas']]},
  {w:8,d:'2027-02-28',lec:'Ch 10: Balancing and predicting reactions',lab:'EXP 6a · Molecular Modeling',ev:[['ms','Mastery Skill Check #1 (replaces lowest of #1–5)']]},
  {w:9,d:'2027-03-07',lec:'Ch 10: Aqueous reactions and solubility',lab:'EXP 10a · Types of Reactions',ev:[['sc','Skill Check #6: Lewis structures, shape & polarity']]},
  {w:10,d:'2027-03-14',lec:'Ch 8: Gases',lab:'EXP 7a · Calorimetry, then a Reactions Workshop if time',ev:[['sc','Skill Check #7: Heat & intermolecular forces']]},
- {brk:true,d:'2027-03-21',txt:'🌴 Spring recess, Mar 22–26: no classes. Rest up!'},
+ {brk:true,d:'2027-03-21',txt:'🌴 Spring recess: no classes. Rest up!'},
  {w:11,d:'2027-03-28',lec:'Ch 9: Solutions and molarity',lab:'EXP 8a · Determine the Gas Constant R, then Exam #2 Study Hall',ev:[['sc','Skill Check #8: Balancing & predicting reactions']]},
  {w:12,d:'2027-04-04',lec:'Ch 11: Stoichiometry',lab:'Exam #2',ev:[['ex','Exam #2 (Ch 5, 6, 7 and 10)']]},
  {w:13,d:'2027-04-11',lec:'Ch 11: Stoichiometry and limiting reactants',lab:'EXP 9a · Solutions and Dilutions',ev:[['sc','Skill Check #9: Reaction types & net ionic equations']],note:'Exam retake sign-ups open'},
  {w:14,d:'2027-04-18',lec:'Ch 12: Acids and bases',lab:'EXP 12b · Determination of Citric Acid in Soda',ev:[['sc','Skill Check #10: Gases, molarity & stoichiometry']]},
  {w:15,d:'2027-04-25',lec:'Ch 13: Equilibrium',lab:'EXP 12a · pH of Household Items',ev:[]},
  {w:16,d:'2027-05-02',lec:'Ch 13–14: Equilibrium, nuclear chemistry',lab:'🧪 Lab Practical',ev:[['lab','Lab Practical (in your lab)']]},
- {w:17,d:'2027-05-09',lec:'Ch 14: Nuclear chemistry + Final Exam details',lab:'Mastery Skill Check #2, then Final Exam Study Hall (exam retakes in the room)',ev:[['ms','Mastery Skill Check #2 (replaces lowest of #6–10)'],['fin','Exam retakes']],note:'Fri May 14: last day for late work'},
- {w:18,d:'2027-05-16',lec:'Finals week',lab:'—',ev:[['fin','🏁 ACS Final Exam (time TBA)']],note:'Exam retakes + extra credit stamp page due · semester ends Fri May 21'}
+ {w:17,d:'2027-05-09',lec:'Ch 14: Nuclear chemistry + Final Exam details',lab:'Mastery Skill Check #2, then Final Exam Study Hall (exam retakes in the room)',ev:[['ms','Mastery Skill Check #2 (replaces lowest of #6–10)'],['fin','Exam retakes']],note:'Last week for late work (see Canvas)'},
+ {w:18,d:'2027-05-16',lec:'Finals week',lab:'—',ev:[['fin','🏁 ACS Final Exam (time TBA)']],note:'Exam retakes. Extra credit stamp page due (see Canvas).'}
 ];
 var KEY_DATES=[
  ['2027-01-11','🚀 First day of instruction'],
@@ -650,8 +651,7 @@ var KEY_DATES=[
  ['2027-02-15','🚫 Washington Day (no class)'],
  ['2027-03-12','📅 Last day to drop with a W'],
  ['2027-03-22','🌴 Spring recess Mar 22–26 (classes resume Mar 29)'],
- ['2027-05-14','⏰ Last day to turn in late work (11:59 PM)'],
- ['2027-05-17','🏁 Finals week: ACS Final (exact day/time TBA)'],
+ ['2027-05-17','🏁 Finals week: ACS Final (day and time TBA)'],
  ['2027-05-21','🎓 End of semester and commencement']
 ];
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -664,9 +664,9 @@ function daysTo(d){return Math.round((d-today)/864e5)}
  if(daysTo(start)>0)out.push(['🚀',daysTo(start),'days until the first day']);
  var nextSC=null,nextEx=null;
  WEEKS.forEach(function(w){if(w.brk)return;var d=D(w.d);var mon=new Date(d.getTime()+864e5);
-  w.ev.forEach(function(e){if(daysTo(mon)+6<0)return;if((e[0]==='sc'||e[0]==='ms')&&!nextSC)nextSC=[mon,e[1]];if(e[0]==='ex'&&!nextEx)nextEx=[mon,e[1]];})});
- if(nextSC)out.push(['✏️',Math.max(0,daysTo(nextSC[0])),'days to the week of '+nextSC[1].split(':')[0]]);
- if(nextEx)out.push(['📝',Math.max(0,daysTo(nextEx[0])),'days to '+nextEx[1].split(/ [(+]/)[0]+' week']);
+  w.ev.forEach(function(e){if(daysTo(mon)+6<0)return;if((e[0]==='sc'||e[0]==='ms')&&!nextSC)nextSC=[w.w,e[1]];if(e[0]==='ex'&&!nextEx)nextEx=[w.w,e[1]];})});
+ if(nextSC)out.push(['✏️','Week '+nextSC[0],nextSC[1].split(':')[0].split(' (')[0]+' (tentative)']);
+ if(nextEx)out.push(['📝','Week '+nextEx[0],nextEx[1].split(/ [(+]/)[0]+' (tentative)']);
  var fin=D('2027-05-17');if(daysTo(fin)>=0)out.push(['🏁',daysTo(fin),'days to finals week']);
  $('counts').innerHTML=out.map(function(c){return '<div class="chip'+(c[1]<=7?' soon':'')+'"><span style="font-size:20px">'+c[0]+'</span><span class="num">'+c[1]+'</span><span>'+c[2]+'</span></div>'}).join('');})();
 
@@ -753,7 +753,7 @@ var SCEN=[
  ['🗓️ My homework is due Friday and I know I can\'t finish.','No panic. Homework has <b>no late penalty</b>: use a MyOpenMath <b>LatePass</b> and turn it in when you can. Just don\'t let it pile up, because this week\'s Skill Check is on it.'],
  ['😬 I see a 0 in Canvas for something I never did.','That 0 is a placeholder so your grade is honest. If the assignment is still open, do it now and the 0 gets <b>replaced with your real score</b>.'],
  ['⚛️ I missed the pre-lab quiz before lab.','Pre-labs are due before lab and <b>don\'t reopen</b>, so that one stays a 0. The good news: a pre-lab is worth only about <b>5%</b> of what a lab report is worth. Put your effort into the lab report, and finish the next pre-lab before you walk in.'],
- ['📅 It\'s Saturday, May 15.','The last day for late work was <b>Friday, May 14 at 11:59 PM</b>. MyOpenMath stays open for practice, but it no longer earns points. Talk to Dr. Dan if something serious happened.'],
+ ['📅 It\'s finals week and I still have late work.','Late work closes at the end of <b>Week 17</b>, the last week of classes. <b>Canvas has the exact date.</b> MyOpenMath stays open for practice, but it no longer earns points. Talk to Dr. Dan if something serious happened.'],
  ['💻 My Wi-Fi died 5 minutes before the deadline.','Homework and lab reports have no late penalty, so just finish when you\'re back online. For a pre-lab quiz or a timed item, message Dr. Dan right away.'],
  ['🤒 I\'ll miss an exam next week.','Tell Dr. Dan <b>ahead of time</b> and you can take it in office hours the week before or after. You keep your exam retake. If you <b>don\'t</b> contact him before the exam, your one retake becomes your make-up.'],
  ['✏️ I was absent for a Skill Check.','You can make it up in <b>office hours</b>, but only <b>before the graded ones are handed back</b>. That\'s within one week, so message Dr. Dan right away.']
@@ -798,20 +798,18 @@ var FILTERS=[['all','All weeks'],['sc','✏️ Skill Checks'],['ex','📝 Exams'
 $('filters').innerHTML=FILTERS.map(function(f){return '<button type="button" data-f="'+f[0]+'" class="'+(f[0]===filt?'sel':'')+'">'+f[1]+'</button>'}).join('');
 var TAGC={sc:'t-sc',ms:'t-ms',ex:'t-ex',lab:'t-lab',fin:'t-fin'};
 function weeks(){var h='';WEEKS.forEach(function(w){var d=D(w.d),end=new Date(d.getTime()+6*864e5);var now=today>=d&&today<=end;
-  if(w.brk){h+='<tr class="brk'+(now?' now':'')+(filt!=='all'&&filt!=='off'?' dim':'')+'"><td colspan="5">'+w.txt+'</td></tr>';return}
+  if(w.brk){h+='<tr class="brk'+(now?' now':'')+(filt!=='all'&&filt!=='off'?' dim':'')+'"><td colspan="4">'+w.txt+'</td></tr>';return}
   var kinds=w.ev.map(function(e){return e[0]});var show=filt==='all'||(filt==='sc'&&(kinds.indexOf('sc')>=0||kinds.indexOf('ms')>=0))||(filt==='ex'&&(kinds.indexOf('ex')>=0||kinds.indexOf('fin')>=0))||(filt==='lab'&&/EXP|Practical/.test(w.lab))||(filt==='off'&&w.off);
-  h+='<tr class="'+(now?'now ':'')+(show?'':'dim')+'"><td class="wkh"><b>Week '+w.w+'</b></td><td style="white-space:nowrap" data-l="Starts">'+fmt(new Date(d.getTime()+864e5))+(now?' <span class="tag t-fin">📍 now</span>':'')+'</td><td data-l="Lecture">'+w.lec+(w.off?'<br><span class="tag t-off">'+w.off+'</span>':'')+(w.note?'<br><span class="tag t-lab">'+w.note+'</span>':'')+'</td><td data-l="Lab">'+w.lab+'</td><td data-l="Quiz">'+(w.ev.map(function(e){return '<span class="tag '+TAGC[e[0]]+'">'+e[1]+'</span>'}).join('')||'—')+'</td></tr>'});
+  h+='<tr class="'+(now?'now ':'')+(show?'':'dim')+'"><td class="wkh"><b style="white-space:nowrap">Week '+w.w+'</b>'+(now?' <span class="tag t-fin">📍 now</span>':'')+'</td><td data-l="Lecture">'+w.lec+(w.off?'<br><span class="tag t-off">'+w.off+'</span>':'')+(w.note?'<br><span class="tag t-lab">'+w.note+'</span>':'')+'</td><td data-l="Lab">'+w.lab+'</td><td data-l="Quiz">'+(w.ev.map(function(e){return '<span class="tag '+TAGC[e[0]]+'">'+e[1]+'</span>'}).join('')||'—')+'</td></tr>'});
  $('weeks').innerHTML=h}
 $('filters').onclick=function(e){var b=e.target.closest('button');if(!b)return;filt=b.dataset.f;[].forEach.call($('filters').children,function(x){x.classList.toggle('sel',x===b)});weeks()};
 weeks();
-$('keydates').innerHTML=KEY_DATES.map(function(k){var d=D(k[0]);return '<tr><td style="white-space:nowrap;font-weight:800">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+fmt(d)+'</td><td>'+k[1]+'</td></tr>'}).join('')+
- '<tr><td style="font-weight:800">Wk 16</td><td>🧪 Lab Practical, during your lab (week of May 3)</td></tr>';
+$('keydates').innerHTML=KEY_DATES.map(function(k){var d=D(k[0]);return '<tr><td style="white-space:nowrap;font-weight:800">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+fmt(d)+'</td><td>'+k[1]+'</td></tr>'}).join('');
 
 /* .ics download */
 function ymd(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
 $('icsBtn').onclick=function(){var ev=[];
  KEY_DATES.forEach(function(k){var d=D(k[0]),e=new Date(d.getTime()+864e5);if(/recess/.test(k[1]))e=D('2027-03-27');if(/Finals/.test(k[1]))e=D('2027-05-22');ev.push([d,e,'CHEM 3A: '+k[1].replace(/^\S+\s/,'')])});
- WEEKS.forEach(function(w){if(w.brk)return;var mon=new Date(D(w.d).getTime()+864e5),sat=new Date(D(w.d).getTime()+6*864e5);w.ev.forEach(function(x){if(x[0]==='fin'&&/ACS/.test(x[1]))return;ev.push([mon,sat,'CHEM 3A: '+x[1]+' (this week)'])})});
  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ItsDrDan//CHEM 3A SP27//EN','CALSCALE:GREGORIAN'];var stamp=ymd(new Date())+'T000000Z';
  ev.forEach(function(e,i){L.push('BEGIN:VEVENT','UID:chem3a-sp27-'+i+'@itsdrdan','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(e[0]),'DTEND;VALUE=DATE:'+ymd(e[1]),'SUMMARY:'+e[2].replace(/[,;]/g,'\\$&'),'END:VEVENT')});
  L.push('END:VCALENDAR');var blob=new Blob([L.join('\r\n')],{type:'text/calendar'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CHEM3A-Spring2027.ics';document.body.appendChild(a);a.click();
