@@ -38,11 +38,12 @@ main,header,.sticky,footer{position:relative;z-index:1}
 .subtitle{margin:0;color:var(--muted);font-size:16px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pills span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}
-.logo{flex:none;width:150px;height:150px}
-.logo .bub{animation:bob 3s ease-in-out infinite}
-.logo .bub:nth-child(2){animation-delay:.6s}.logo .bub:nth-child(3){animation-delay:1.2s}
-@keyframes bob{50%{transform:translateY(-8px)}}
-@media(max-width:640px){.logo{width:92px;height:92px;position:absolute;right:8px;top:14px;opacity:.9}.hero{padding:18px 16px}.hero h1{padding-right:84px}.hero .badge{margin-right:92px}}
+.hi{flex:none;width:min(38%,370px);padding:0;border:0;background:none;cursor:pointer;border-radius:20px}
+.hi img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:sway 1.5s ease-in-out .5s 2}
+.hi.go img{animation:hop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sway{25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+@keyframes hop{30%{transform:translateY(-16px) rotate(-4deg)}60%{transform:translateY(0) scale(1.05,.95)}}
+@media(max-width:760px){.hero{flex-direction:column;align-items:stretch;padding:18px 16px;gap:8px}.hi{order:-1;width:min(68%,232px);margin:0 auto}}
 
 .welcome{margin:14px 0 0;padding:14px 18px;border-radius:18px;background:linear-gradient(120deg,#fff0ec,#eef8ff);border:2px solid #f6c9bf;font-size:15.5px}
 .welcome b{color:var(--coral)}
@@ -64,13 +65,24 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 .nav button.read:after{content:"✓";position:absolute;top:-6px;right:-4px;width:19px;height:19px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center;border:2px solid #fff}
 .prog{display:flex;align-items:center;gap:10px;padding:0 2px 10px;font-size:13px;font-weight:700;color:var(--muted)}
 .pbar{flex:1;height:10px;background:#e6eef5;border-radius:99px;overflow:hidden}
-#pfill{height:100%;width:0;background:linear-gradient(90deg,#e0675a,#f2b84b,#43b6a8,#2f8fd0);border-radius:99px;transition:width .4s}
+#pfill{height:100%;width:0;background:linear-gradient(90deg,#e0675a,#f2b84b,#43b6a8,#2f8fd0);border-radius:99px;transition:width .6s cubic-bezier(.3,1.2,.5,1)}
+.pwrap{flex:1;position:relative;padding-right:34px}
+#prun{position:absolute;left:0;top:50%;width:34px;height:34px;margin-top:-20px;object-fit:contain;transition:left .6s cubic-bezier(.3,1.2,.5,1)}
+#prun.go{animation:trot .2s ease-in-out 3}
+@keyframes trot{50%{transform:translateY(-5px) rotate(5deg)}}
 
 /* sections + cards */
 section{padding:22px 0 8px}
 section.off{display:none}
 .shead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.shead .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:var(--ma);box-shadow:0 6px 14px #26344018;flex:none}
+.shead .ic{width:104px;height:104px;border-radius:26px;display:grid;place-items:center;flex:none}
+.shead .ic img{width:98px;height:98px;object-fit:contain;transform-origin:50% 100%;animation:popin .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes popin{from{opacity:0;transform:translateY(12px) scale(.75) rotate(-6deg)}}
+@media(max-width:520px){.shead .ic{width:84px;height:84px}.shead .ic img{width:80px;height:80px}}
+/* parts ease in when opened */
+main section>*:not(.shead){animation:easein .36s ease-out both}
+main section>*:nth-child(3){animation-delay:.05s}main section>*:nth-child(n+4){animation-delay:.1s}
+@keyframes easein{from{opacity:0;transform:translateY(12px)}}
 .shead h2{margin:0;font-size:clamp(23px,3.4vw,30px);font-weight:900;letter-spacing:-.01em}
 .shead small{display:block;color:var(--muted);font-weight:600;font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:0 8px 22px #2a5a7a0f}
@@ -88,6 +100,8 @@ ol.steps li{counter-increment:s;position:relative;padding:7px 0 7px 46px;min-hei
 ol.steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2f8fd0,#43b6a8);color:#fff;font-weight:900;display:grid;place-items:center}
 .readbtn{display:flex;align-items:center;gap:10px;width:100%;margin:18px 0 6px;padding:12px 16px;min-height:52px;border:2.5px dashed #b9cbd9;border-radius:18px;background:#fff;font-weight:800;font-size:15px;cursor:pointer;text-align:left}
 .readbtn .bx{width:26px;height:26px;border-radius:8px;border:3px solid var(--coral);display:grid;place-items:center;color:#fff;flex:none}
+.readbtn{transition:background .2s,border-color .2s}.readbtn:active{transform:scale(.985)}.readbtn.pop .bx{animation:stamp .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{transform:scale(2) rotate(-18deg)}}
 .readbtn.on{border-style:solid;border-color:var(--green);background:#ecf9f1;color:#1f7a4b}.readbtn.on .bx{background:var(--green);border-color:var(--green)}
 .btn{min-height:46px;padding:8px 16px;border-radius:14px;border:2px solid #2a6fb0;border-bottom-width:5px;background:linear-gradient(#4aa3e6,#2f8fd0);color:#fff;font-weight:800;cursor:pointer}
 .btn.soft{background:#fff;color:var(--ink);border-color:#cfdbe6}
@@ -124,7 +138,8 @@ tr.dim{opacity:.28}
 .donutwrap{display:grid;grid-template-columns:minmax(240px,330px) 1fr;gap:20px;align-items:center}
 @media(max-width:760px){.donutwrap{grid-template-columns:1fr}}
 #donut{width:100%;max-width:330px;margin:0 auto;display:block}
-#donut path{cursor:pointer;transition:transform .18s;transform-origin:160px 160px}
+#sliceInfo.swap{animation:easein .28s ease-out}
+#donut path{cursor:pointer;transition:transform .28s cubic-bezier(.3,1.6,.5,1);transform-origin:160px 160px}
 #donut path:hover,#donut path.sel{transform:scale(1.05)}
 .legend{display:grid;gap:6px;margin-top:10px}
 .legend button{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:6px 10px;cursor:pointer;min-height:44px;font-weight:700}
@@ -182,9 +197,10 @@ details.acc .body{padding:0 0 14px;font-size:14.5px}
 .support span{font-size:13.5px;color:var(--muted)}
 
 .finish{text-align:center;padding:22px;border-radius:24px;background:linear-gradient(120deg,#fff0ec,#eef8ff,#f1fff7);border:2px solid #cfe3f0;margin:20px 0}
+.finish .yay{width:170px;height:170px;object-fit:contain;transform-origin:50% 100%;animation:hop .7s ease-in-out .2s 3}
 .finish .big{font-size:26px;font-weight:900}
 footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);font-size:13.5px}
-@media print{.bubbles,.sticky,.counts,.readbtn,.draftnote{display:none!important}section.off{display:block!important}body{background:#fff}}
+@media print{*{animation:none!important}.hero h1 .b{background:none;color:#2f8fd0}.shead{break-after:avoid;break-inside:avoid}.hi{width:200px}.bubbles,.sticky,.counts,.readbtn,.draftnote{display:none!important}section.off{display:block!important}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -204,16 +220,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
         <span>🔢 Sections: 33361 · 33362 · 33389 · 33390</span>
       </div>
     </div>
-    <svg class="logo" viewBox="0 0 160 160" aria-hidden="true">
-      <circle cx="80" cy="84" r="70" fill="#fff" stroke="#d9e6f1" stroke-width="3"/>
-      <circle class="bub" cx="64" cy="30" r="7" fill="#bfe6ff" stroke="#2f8fd0" stroke-width="2.5"/>
-      <circle class="bub" cx="86" cy="20" r="5" fill="#ffd9d3" stroke="#e0675a" stroke-width="2.5"/>
-      <circle class="bub" cx="98" cy="38" r="8.5" fill="#d8f3ec" stroke="#43b6a8" stroke-width="2.5"/>
-      <path d="M66 52h28M70 52v26l-26 44a10 10 0 0 0 9 15h54a10 10 0 0 0 9-15L90 78V52" fill="#fff" stroke="#263840" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M53 112q14-10 27 0t27 0l8 14a6 6 0 0 1-5 9H50a6 6 0 0 1-5-9z" fill="url(#liq)"/>
-      <circle cx="70" cy="122" r="4" fill="#fff" opacity=".85"/><circle cx="92" cy="126" r="3" fill="#fff" opacity=".85"/><circle cx="82" cy="115" r="2.5" fill="#fff" opacity=".85"/>
-      <defs><linearGradient id="liq" x1="0" x2="1"><stop offset="0" stop-color="#e0675a"/><stop offset=".5" stop-color="#f2b84b"/><stop offset="1" stop-color="#43b6a8"/></linearGradient></defs>
-    </svg>
+    <button class="hi" id="hi" type="button" aria-label="Say hi to the otter"><img src="art/hero.webp" width="900" height="532" alt="A doodle of an otter in a lab coat waving hello, with a smiling beaker, test tube and flask"></button>
   </div>
   <div class="welcome"><b>Welcome to Chemistry 3A!</b> Chemistry is everywhere, from the medicine you'll give patients to the coffee in your hand. This page <i>is</i> the syllabus. Tap a bubble below to open one part at a time, and tap <b>"I read this"</b> at the bottom of each part. Never be afraid to ask a question or give a wrong answer: it helps you <i>and</i> the person next to you. <b>You can do this!</b></div>
   <div class="counts" id="counts"></div>
@@ -221,14 +228,14 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <div class="sticky"><div class="wrap">
   <nav class="nav" id="nav" aria-label="Syllabus parts"></nav>
-  <div class="prog"><span id="progLabel">0 of 11 read</span><div class="pbar"><div id="pfill"></div></div></div>
+  <div class="prog" role="region" aria-label="Reading progress"><span id="progLabel">0 of 11 read</span><div class="pwrap"><div class="pbar"><div id="pfill"></div></div><img id="prun" src="art/late.webp" width="240" height="240" alt=""></div></div>
 </div></div>
 
 <main class="wrap" id="main">
 
 <!-- 1 WELCOME -->
 <section id="start" data-ic="👋" data-name="Start Here" data-ma="#e0675a" data-mb="#ffeee9">
-  <div class="shead"><div class="ic">👋</div><div><h2>Start Here</h2><small>How a week in CHEM 3A works</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/start.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Start Here</h2><small>How a week in CHEM 3A works</small></div></div>
   <div class="card">
     <h3>Your week, on repeat</h3>
     <div class="grid3">
@@ -263,7 +270,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 2 GRADE MAP -->
 <section id="grades" data-ic="🥧" data-name="Grade Map" data-ma="#2f8fd0" data-mb="#e6f2ff">
-  <div class="shead"><div class="ic">🥧</div><div><h2>Grade Map</h2><small>Tap a slice to see what it is and how to ace it</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/grades.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Grade Map</h2><small>Tap a slice to see what it is and how to ace it</small></div></div>
   <div class="card">
     <div class="donutwrap">
       <svg id="donut" viewBox="0 0 320 320" role="img" aria-label="Grade breakdown chart"></svg>
@@ -298,7 +305,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 3 SKILL CHECKS -->
 <section id="checks" data-ic="✏️" data-name="Skill Checks & Exams" data-ma="#8f7ad8" data-mb="#efe9ff">
-  <div class="shead"><div class="ic">✏️</div><div><h2>Skill Checks &amp; Exams</h2><small>Small, weekly, low stress, with second chances built in</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/checks.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Skill Checks &amp; Exams</h2><small>Small, weekly, low stress, with second chances built in</small></div></div>
   <div class="grid2">
     <div class="card">
       <h3>✏️ Skill Checks (10 + 2 Mastery)</h3>
@@ -349,7 +356,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 4 LATE WORK -->
 <section id="late" data-ic="⏰" data-name="Late Work" data-ma="#f2b84b" data-mb="#fff6dc">
-  <div class="shead"><div class="ic">⏰</div><div><h2>Late Work &amp; Extensions</h2><small>Late is better than never. Seriously.</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/late.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Late Work &amp; Extensions</h2><small>Late is better than never. Seriously.</small></div></div>
   <div class="card">
     <div class="grid3">
       <div class="tip" style="margin:0"><b>📝 Homework + lab reports</b><br><b>No late penalty.</b> Late homework, worksheets and lab data reports earn full credit as long as they're still open. In MyOpenMath, use a <b>LatePass</b> to reopen a past-due assignment.</div>
@@ -369,7 +376,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 5 LAB -->
 <section id="lab" data-ic="🧪" data-name="Lab" data-ma="#43b6a8" data-mb="#e3f7ef">
-  <div class="shead"><div class="ic">🧪</div><div><h2>Laboratory</h2><small>Safety is a safety code, not a dress code</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/lab.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Laboratory</h2><small>Safety is a safety code, not a dress code</small></div></div>
   <div class="grid2">
     <div class="card">
       <h3>⏱️ Be on time</h3>
@@ -437,7 +444,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 6 MATERIALS -->
 <section id="materials" data-ic="🎒" data-name="Materials" data-ma="#e57fa8" data-mb="#fdeef4">
-  <div class="shead"><div class="ic">🎒</div><div><h2>Materials</h2><small>A low-cost class: the textbook is free</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/materials.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Materials</h2><small>A low-cost class: the textbook is free</small></div></div>
   <div class="card">
     <h3>Get ready before Week 2 (tap each one when you have it)</h3>
     <div id="gear"></div>
@@ -450,7 +457,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 7 CALENDAR -->
 <section id="calendar" data-ic="🗓️" data-name="Calendar" data-ma="#2f8fd0" data-mb="#e6f2ff">
-  <div class="shead"><div class="ic">🗓️</div><div><h2>Spring 2027 Calendar</h2><small>Tentative: changes are announced in lecture or lab</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/calendar.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Spring 2027 Calendar</h2><small>Tentative: changes are announced in lecture or lab</small></div></div>
   <div class="card">
     <div class="filters" id="filters"></div>
     <div class="tablewrap wk"><table><thead><tr><th>Wk</th><th>Week of</th><th>Lecture</th><th>Lab</th><th>Skill Check / Exam</th></tr></thead><tbody id="weeks"></tbody></table></div>
@@ -465,7 +472,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 8 AI + HONESTY -->
 <section id="honesty" data-ic="🤖" data-name="AI & Honesty" data-ma="#e0675a" data-mb="#ffeee9">
-  <div class="shead"><div class="ic">🤖</div><div><h2>AI &amp; Academic Honesty</h2><small>Use AI to help you learn, not to do the learning for you</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/honesty.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>AI &amp; Academic Honesty</h2><small>Use AI to help you learn, not to do the learning for you</small></div></div>
   <div class="card">
     <p style="margin-top:0">My grade-school teachers told me I wouldn't always have a calculator in my pocket… and now we have phones with AI on top. Jobs hire for <b>your</b> skills and knowledge, not just a grade. AI is a fine study tool, but it gets chemistry <b>wrong a lot</b>. If an assignment meant to take 3 hours is done in 20 minutes, we'll talk, and AI-copied work earns a 0.</p>
     <h3>✅ or ❌? Sort these</h3>
@@ -482,7 +489,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 9 CLASS LIFE -->
 <section id="norms" data-ic="🤝" data-name="Class Life" data-ma="#43b6a8" data-mb="#e3f7ef">
-  <div class="shead"><div class="ic">🤝</div><div><h2>Class Life</h2><small>Attendance, devices, and how we treat each other</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/norms.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Class Life</h2><small>Attendance, devices, and how we treat each other</small></div></div>
   <div class="grid2">
     <div class="card">
       <h3>🙋 Attendance</h3>
@@ -512,7 +519,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 10 SUPPORT -->
 <section id="support" data-ic="💗" data-name="Help & Support" data-ma="#e57fa8" data-mb="#fdeef4">
-  <div class="shead"><div class="ic">💗</div><div><h2>Help &amp; Support</h2><small>If you have a question, 3–5 other students have it too</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/support.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Help &amp; Support</h2><small>If you have a question, 3–5 other students have it too</small></div></div>
   <div class="grid2">
     <div class="card">
       <h3>📬 Reach Dr. Dan</h3>
@@ -555,7 +562,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 
 <!-- 11 COURSE INFO -->
 <section id="course" data-ic="📜" data-name="Course Info" data-ma="#8f7ad8" data-mb="#efe9ff">
-  <div class="shead"><div class="ic">📜</div><div><h2>Course Info &amp; Policies</h2><small>The official bits</small></div></div>
+  <div class="shead"><div class="ic"><img src="art/course.webp" width="240" height="240" alt="" decoding="async"></div><div><h2>Course Info &amp; Policies</h2><small>The official bits</small></div></div>
   <details class="acc" open><summary>📖 Course description</summary><div class="body">
     <p>Chemistry for applied science and non-science majors: the scientific method, chemical computations, composition of matter, energy, physical and chemical changes, fundamental laws, atomic and molecular structure, bonding, inorganic nomenclature, kinetic molecular theory, gas laws, solutions, acids and bases, oxidation-reduction, equilibrium, nuclear chemistry, and qualitative and quantitative techniques.</p>
     <p><b>Prerequisite:</b> MATH 3A or MATH 103 (MATH 103 recommended for allied health and nursing; MATH 3A for STEM).</p></div></details>
@@ -579,7 +586,8 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 </section>
 
 <div class="finish hidden" id="finish">
-  <div class="big">🎉 You read the whole syllabus!</div>
+  <img class="yay" src="art/yay.webp" width="240" height="240" alt="" loading="lazy">
+  <div class="big">You read the whole syllabus!</div>
   <p>Now prove it: take the <b>🔎 Syllabus Hunt</b> in the College Playbook for your completion code, then the Syllabus Quiz on Canvas.</p>
   <div class="btnrow" style="justify-content:center"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://itsdrdan.github.io/collegeplaybook/" target="_blank" rel="noopener">🔎 Open the Syllabus Hunt</a></div>
 </div>
@@ -596,14 +604,17 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
 var $=function(id){return document.getElementById(id)};
 var KEY='dd-syllabus-3A-SP27';
 var store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function replay(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 store.read=store.read||{};store.gear=store.gear||{};
 
 if(/[?&]final\b/.test(location.search)){$('draftnote').classList.add('hidden')}
 
+$('hi').onclick=function(){replay(this,'go')};
+
 /* bubbles */
 (function(){var b=$('bubbles');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- for(var i=0;i<14;i++){var s=document.createElement('span');var d=10+Math.random()*34;s.style.width=s.style.height=d+'px';s.style.left=Math.random()*100+'%';
+ for(var i=0;i<9;i++){var s=document.createElement('span');var d=10+Math.random()*34;s.style.width=s.style.height=d+'px';s.style.left=Math.random()*100+'%';
   s.style.animationDuration=(14+Math.random()*16)+'s';s.style.animationDelay=(-Math.random()*25)+'s';b.appendChild(s)}})();
 
 /* ---------- dates ---------- */
@@ -663,7 +674,7 @@ secs.forEach(function(s){s.querySelector('.shead .ic').style.background=s.datase
  var b=document.createElement('button');b.className='readbtn';b.type='button';b.dataset.id=s.id;
  b.innerHTML='<span class="bx">✓</span><span class="lbl"></span>';s.appendChild(b);
  b.onclick=function(){store.read[s.id]=!store.read[s.id];save();paint();
-  if(store.read[s.id]){var i=secs.indexOf(s);var nx=secs.slice(i+1).concat(secs.slice(0,i)).filter(function(x){return !store.read[x.id]})[0];if(nx&&cur!=='ALL')setTimeout(function(){show(nx.id)},450)}}});
+  if(store.read[s.id]){replay(b,'pop');replay($('prun'),'go');var i=secs.indexOf(s);var nx=secs.slice(i+1).concat(secs.slice(0,i)).filter(function(x){return !store.read[x.id]})[0];if(nx&&cur!=='ALL')setTimeout(function(){show(nx.id)},450)}}});
 var nav=$('nav');
 nav.innerHTML=secs.map(function(s){return '<button type="button" data-id="'+s.id+'" style="--ma:'+s.dataset.ma+';--mb:'+s.dataset.mb+'">'+s.dataset.ic+' '+s.dataset.name+'</button>'}).join('')+
  '<button type="button" data-id="ALL" style="--ma:#263840;--mb:#f4f8fb">📖 Whole syllabus</button>';
@@ -678,7 +689,7 @@ var celebrated=false;
 function paint(){var n=0;secs.forEach(function(s){var on=!!store.read[s.id];if(on)n++;
   var b=s.querySelector('.readbtn');b.classList.toggle('on',on);b.querySelector('.lbl').textContent=on?'Read ✓ (tap to undo)':'I read this part';
   var nb=nav.querySelector('[data-id="'+s.id+'"]');if(nb)nb.classList.toggle('read',on)});
- $('progLabel').textContent=n+' of '+secs.length+' read';$('pfill').style.width=(100*n/secs.length)+'%';
+ $('progLabel').textContent=n+' of '+secs.length+' read';$('pfill').style.width=(100*n/secs.length)+'%';$('prun').style.left='calc((100% - 34px)*'+n/secs.length+')';
  var done=n===secs.length;$('finish').classList.toggle('hidden',!done);
  if(done&&!celebrated){celebrated=true;if(store.cheered){return}store.cheered=1;save();try{window.ddParty&&ddParty.celebrate({big:true})}catch(e){}}
  if(!done)celebrated=false}
@@ -696,15 +707,16 @@ var CATS=[
 var sel=0;
 function arc(cx,cy,r0,r1,a0,a1){function P(r,a){return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}var L=a1-a0>Math.PI?1:0,p=P(r1,a0),q=P(r1,a1),s=P(r0,a1),t=P(r0,a0);
  return 'M'+p+' A'+r1+' '+r1+' 0 '+L+' 1 '+q+' L'+s+' A'+r0+' '+r0+' 0 '+L+' 0 '+t+'Z'}
-function donut(){var a=-Math.PI/2,h='';CATS.forEach(function(c,i){var b=a+2*Math.PI*c.p/100;var mid=(a+b)/2;
+function donut(keep){var a=-Math.PI/2,h='';CATS.forEach(function(c,i){var b=a+2*Math.PI*c.p/100;var mid=(a+b)/2;
   h+='<path d="'+arc(160,160,78,150,a+.01,b-.01)+'" fill="'+c.c+'" class="'+(i===sel?'sel':'')+'" data-i="'+i+'"><title>'+c.n+' '+c.p+'%</title></path>';
   if(c.p>=10)h+='<text x="'+(160+114*Math.cos(mid))+'" y="'+(166+114*Math.sin(mid))+'" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" pointer-events="none">'+c.p+'%</text>';a=b});
  h+='<text x="160" y="152" text-anchor="middle" font-size="15" font-weight="800" fill="#5d6b75">Your grade</text><text x="160" y="182" text-anchor="middle" font-size="30" font-weight="900" fill="#263840">100%</text>';
- $('donut').innerHTML=h;
+ if(!keep)$('donut').innerHTML=h;
  $('legend').innerHTML=CATS.map(function(c,i){return '<button type="button" data-i="'+i+'" class="'+(i===sel?'sel':'')+'"><i style="background:'+c.c+'"></i>'+c.n+'<b>'+c.p+'%</b></button>'}).join('');
  var c=CATS[sel];$('sliceInfo').innerHTML='<div style="font-weight:900;font-size:19px;color:'+c.c+'">'+c.n+' · '+c.p+'%</div><p style="margin:6px 0">'+c.t+'</p><p style="margin:0">💡 <b>How to ace it:</b> '+c.how+'</p>'}
-$('donut').onclick=function(e){var p=e.target.closest('path');if(p){sel=+p.dataset.i;donut()}};
-$('legend').onclick=function(e){var b=e.target.closest('button');if(b){sel=+b.dataset.i;donut()}};
+function pick(i){sel=i;[].forEach.call($('donut').querySelectorAll('path'),function(p){p.classList.toggle('sel',+p.dataset.i===i)});donut(true);replay($('sliceInfo'),'swap')}
+$('donut').onclick=function(e){var p=e.target.closest('path');if(p)pick(+p.dataset.i)};
+$('legend').onclick=function(e){var b=e.target.closest('button');if(b){var i=+b.dataset.i;pick(i);$('legend').children[i].focus({preventScroll:true})}};
 donut();
 
 /* calculator */
