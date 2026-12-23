@@ -265,7 +265,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
       <tr data-sec="33361"><td><b>33361</b></td><td><b>Tue &amp; Thu</b> 2:00–3:15 PM · FH 101</td><td><b>Mon</b> 12:30–3:35 PM · NS 338</td></tr>
       <tr data-sec="33362"><td><b>33362</b></td><td><b>Tue &amp; Thu</b> 2:00–3:15 PM · FH 101</td><td><b>Wed</b> 12:30–3:20 PM · NS 338</td></tr>
     </tbody></table></div>
-    <p style="font-size:14px;color:var(--muted);margin-bottom:0">Come to the lab you're enrolled in. All four labs do the same lab in the same week from Week 6 on. The Monday lab starts a week behind (MLK Day) and catches up in Exam #1 week, doing Exp 4b after the exam while the other labs do Team Assessment #1. In Week 6 (Washington Day) the other labs do a Naming &amp; Formulas Workshop that Monday students can join. See the 🗓️ Calendar and the Lab Schedule in your lab manual.</p>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:0">Come to the lab you're enrolled in. All four labs do the same lab in the same week from Week 6 on. The Monday lab starts a week behind (MLK Day) and catches up in Exam #1 week, doing Exp 4b after the exam while the other labs do Team Assessment #1. In Week 6 (Washington Day) the other labs do a Naming &amp; Formulas Workshop that Monday students can join. In both holiday weeks, the Monday lab takes that week's Skill Check in <b>Thursday lecture</b> instead. See the 🗓️ Calendar and the Lab Schedule in your lab manual.</p>
   </div>
   <div class="card">
     <h3>Your first week, step by step</h3>
@@ -638,11 +638,11 @@ $('hi').onclick=function(){replay(this,'go')};
 function D(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 var WEEKS=[
  {w:1,d:'2027-01-10',lec:'Ch 1–2: How scientists communicate, sig figs, rounding, scientific notation',lab:'EXP 0A · Lab Exploration',ev:[],note:'First week of class!'},
- {w:2,d:'2027-01-17',lec:'Ch 2: Dimensional analysis and atoms',lab:'EXP 1A · Making Measurements',ev:[['sc','Skill Check #1: Sig figs & measuring']],off:'No class Monday (MLK Day)',note:'Monday lab (33361): no lab; Exp 1a and Skill Check #1 move to Week 3'},
+ {w:2,d:'2027-01-17',lec:'Ch 2: Dimensional analysis and atoms',lab:'EXP 1A · Making Measurements',ev:[['sc','Skill Check #1: Sig figs & measuring']],off:'No class Monday (MLK Day)',note:'Monday lab (33361): no lab. Take Skill Check #1 in Thursday lecture; Exp 1a moves to Week 3'},
  {w:3,d:'2027-01-24',lec:'Ch 3: Matter, energy, and atoms',lab:'EXP 3z · Found or Forgery: A Case Study',ev:[['sc','Skill Check #2: Conversions & density']],note:'Monday lab (33361): Exp 1a this week (Exp 3z next week)'},
  {w:4,d:'2027-01-31',lec:'Ch 4: Electrons, bonding, compounds, and molecules',lab:'EXP 4b · Rolling for Compound Initiative, then Exam #1 Study Hall',ev:[['sc','Skill Check #3: Atoms, isotopes & types of matter']],note:'Monday lab (33361): Exp 3z this week'},
  {w:5,d:'2027-02-07',lec:'Ch 5: Moles and matter (moles, as in the animal?)',lab:'Exam #1, then Team Assessment #1',ev:[['ex','Exam #1 (Ch 1–4) + Team Assessment #1']],off:'No class Friday (Lincoln Day)',note:'Monday lab (33361): Exam #1, then Exp 4b'},
- {w:6,d:'2027-02-14',lec:'Ch 6: Naming and molecular shape',lab:'Tue–Thu: Workshop · Naming & Formulas (Monday students welcome)',ev:[['sc','Skill Check #4: Electron configurations & ionic names']],off:'No class Monday (Washington Day)',note:'Monday lab (33361): no lab; Skill Check #4 moves to Week 7'},
+ {w:6,d:'2027-02-14',lec:'Ch 6: Naming and molecular shape',lab:'Tue–Thu: Workshop · Naming & Formulas (Monday students welcome)',ev:[['sc','Skill Check #4: Electron configurations & ionic names']],off:'No class Monday (Washington Day)',note:'Monday lab (33361): no lab. Take Skill Check #4 in Thursday lecture'},
  {w:7,d:'2027-02-21',lec:'Ch 6–7: Electronegativity, polarity, IMFs',lab:'EXP 5a · Empirical Formula',ev:[['sc','Skill Check #5: Moles & empirical formulas']]},
  {w:8,d:'2027-02-28',lec:'Ch 10: Balancing and predicting reactions',lab:'EXP 6a · Molecular Modeling',ev:[['ms','Mastery Skill Check #1 (replaces lowest of #1–5)']]},
  {w:9,d:'2027-03-07',lec:'Ch 10: Aqueous reactions and solubility',lab:'EXP 10a · Types of Reactions',ev:[['sc','Skill Check #6: Lewis structures, shape & polarity']]},
@@ -674,13 +674,14 @@ var today=new Date();today.setHours(0,0,0,0);
 function daysTo(d){return Math.round((d-today)/864e5)}
 
 /* countdown for each lab section. Skill Checks and exams happen in lab, so a test's day = its week + the section's lab day.
-   Schedule changed? Edit the week in WEEKS. If only the Monday lab moves, edit MOVED. */
+   Schedule changed? Edit the week in WEEKS. If only the Monday lab moves, edit MOVED:
+   w = week, day = 1 Mon to 4 Thu, at = where it happens. */
 var SECTS={'33361':['Mon',1],'33389':['Tue',2],'33362':['Wed',3],'33390':['Thu',4]};
-var MOVED={'33361':{'Skill Check #1':3,'Skill Check #4':7}};
+var MOVED={'33361':{'Skill Check #1':{w:2,day:4,at:'lecture'},'Skill Check #4':{w:6,day:4,at:'lecture'}}},DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function tests(sec){var out=[];WEEKS.forEach(function(w){if(w.brk)return;w.ev.forEach(function(e){
   if(!/^(sc|ms|ex|lab)$/.test(e[0]))return;
-  var name=e[1].split(':')[0].split(' (')[0],wk=((MOVED[sec]||{})[name])||w.w,W=WEEKS.filter(function(x){return x.w===wk})[0],d=D(W.d);
-  d.setDate(d.getDate()+(sec?SECTS[sec][1]:6));out.push({q:e[0]==='sc'||e[0]==='ms',n:name,w:wk,d:d})})});
+  var name=e[1].split(':')[0].split(' (')[0],mv=(MOVED[sec]||{})[name]||{},wk=mv.w||w.w,day=sec?mv.day||SECTS[sec][1]:6,W=WEEKS.filter(function(x){return x.w===wk})[0],d=D(W.d);
+  d.setDate(d.getDate()+day);out.push({q:e[0]==='sc'||e[0]==='ms',n:name,w:wk,d:d,on:DAYS[day],at:mv.at||'lab'})})});
  return out.sort(function(a,b){return a.d-b.d})}
 function both(l){var n=l.map(function(x){return x.n});return n.length===2&&/^Skill Check #/.test(n[0])&&/^Skill Check #/.test(n[1])?'Skill Checks '+n[0].slice(12)+' and '+n[1].slice(12):n.join(' and ')}
 function counts(){today=new Date();today.setHours(0,0,0,0);var sec=SECTS[store.section]?store.section:'',out=[],start=D('2027-01-11'),fin=D('2027-05-17');
@@ -688,8 +689,8 @@ function counts(){today=new Date();today.setHours(0,0,0,0);var sec=SECTS[store.s
  [true,false].forEach(function(q){var up=tests(sec).filter(function(x){return x.q===q&&daysTo(x.d)>=0});if(!up.length)return;
   var now=up.filter(function(x){return +x.d===+up[0].d}),k=daysTo(up[0].d),nm=both(now),ic=q?'✏️':/Practical/.test(nm)?'🧪':'📝';
   if(!sec)out.push([ic,'Week '+up[0].w,nm]);
-  else if(k===0)out.push([ic,'Today',nm+', in lab',1]);
-  else out.push([ic,k,(k===1?'day to ':'days to ')+nm+' · '+SECTS[sec][0]+' lab, Week '+up[0].w,k<=7])});
+  else if(k===0)out.push([ic,'Today',nm+', in '+up[0].at,1]);
+  else out.push([ic,k,(k===1?'day to ':'days to ')+nm+' · '+up[0].on+' '+up[0].at+', Week '+up[0].w,k<=7])});
  if(daysTo(fin)>0)out.push(['🏁',daysTo(fin),'days to finals week']);
  $('counts').innerHTML=out.map(function(c){return '<div class="chip'+(c[3]?' soon':'')+'"><span style="font-size:20px" aria-hidden="true">'+c[0]+'</span><span class="num">'+c[1]+'</span><span>'+c[2]+'</span></div>'}).join('');
  $('cnote').innerHTML=!out.length?'':sec?'Tentative. Canvas and class announcements have the final word.':'Tentative. Pick your lab section to count down to your own Skill Checks and exams.';
