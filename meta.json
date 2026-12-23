@@ -8,8 +8,13 @@
   "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
   "provides": [
     {
+      "what": "My Lab Schedule: pick a lab section once, see this week, next week and the whole semester by week (tentative weeks, no dates), Canvas-ready",
+      "where": "chem3a/schedule.html + chem3a/weeks.js (WEEKS, SECTS, MOVED, MONLAB; shared with the syllabus)",
+      "use": "Any multi-section course page that needs a per-section week plan"
+    },
+    {
       "what": "Interactive syllabus template (bubble menu, read check-offs + progress, countdowns, grade donut, grade calculator, Mastery tryout, filterable calendar with .ics)",
-      "where": "chem3a/index.html (WEEKS, KEY_DATES, CATS, SCEN, SORT, GEAR)",
+      "where": "chem3a/weeks.js (WEEKS) + chem3a/index.html (KEY_DATES, CATS, SCEN, SORT, GEAR)",
       "use": "Copy chem3a/ for another course or term; edit the data arrays at the top of the script and the .tbd boxes"
     },
     {

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Lab Schedule · CHEM 3A Spring 2027 · Dr. Dan</title>
+<meta name="description" content="CHEM 3A Spring 2027 lab schedule by section: this week's lab, Skill Check or exam, and the whole semester by week.">
+<style>
+:root{--ink:#263840;--muted:#5d6b75;--coral:#e0675a;--blue:#2f8fd0;--line:#dde7ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.5;background:linear-gradient(120deg,#f3faff,#fffaf2 50%,#fff3f1)}
+a{color:#1f6fae}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:14px}
+header img{width:84px;height:84px;object-fit:contain;flex:none}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0;font-weight:900}
+header p{margin:4px 0 0;color:var(--muted)}
+h2{font-size:21px;margin:26px 0 10px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0}
+.pick b{grid-column:1/-1}
+.pick button{font:inherit;font-weight:800;min-height:48px;padding:6px 8px;border-radius:14px;border:2px solid #cfdbe6;background:#fff;color:var(--ink);cursor:pointer}
+.pick button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #2f8fd0;outline-offset:2px}
+.where{margin:10px 0 0;font-size:15px}
+.cards{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:16px}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 6px 16px #2634400d}
+.card.now{border-color:#f2b84b;background:#fffaf0}
+.card h2{margin:0 0 8px;font-size:18px}
+.big{font-size:20px;font-weight:900;line-height:1.3;margin:0}
+.card .big+.big{margin-top:8px}
+.card p{margin:8px 0 0}
+.due{font-weight:800;color:#a93c30}
+.row{display:grid;grid-template-columns:92px 1.2fr 1fr;gap:4px 14px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 8px}
+.row.now{border-color:#f2b84b;background:#fffaf0}
+.row.brk{display:block;background:#eef9f1;border-color:#cfe9d7;font-weight:800}
+.wk{font-weight:900}.wk small{display:block;font-size:13px;color:#7a5200}
+.tst{font-weight:700}.tst small,.lb small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.tst.in{color:#6a3fa8}
+ol{list-style:none;margin:0;padding:0}
+.note{font-size:15px;background:#fff7dc;border:2px solid #f0dca0;border-radius:16px;padding:10px 14px;margin:16px 0 0}
+.foot{font-size:14.5px;color:var(--muted);margin:14px 0 6px}
+@media(max-width:620px){.pick{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.row{grid-template-columns:1fr}.wk small{display:inline;margin-left:6px}header img{width:68px;height:68px}}
+@media print{.pick{display:none}body{background:#fff}.row,.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="art/lab.webp" alt="" width="84" height="84"><div><h1>My Lab Schedule</h1><p>CHEM 3A · Spring 2027 · Dr. Dan</p></div></header>
+<main>
+<div class="pick" id="pick" role="group" aria-labelledby="pickL"></div>
+<div id="out"></div>
+<p class="foot"><b>Tentative.</b> Weeks can shift with our pace. Canvas and class announcements have the final word. <a href="./?final" target="_blank" rel="noopener">Open the full syllabus</a></p>
+</main>
+</div>
+<script src="weeks.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)},KEY='dd-syllabus-3A-SP27',sec='';
+/* the section is shared with the syllabus page; read fresh each time so its check-offs are never overwritten */
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
+function keep(){try{var s=load();s.section=sec;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var q=new URLSearchParams(location.search).get('section'),was=load().section;
+if(SECTS[q]){sec=q;keep()}else if(SECTS[was])sec=was;
+function esc(s){return s.replace(/&(?!\w+;)/g,'&amp;')}
+function labOf(w){if(sec==='33361'&&w.w in MONLAB)return MONLAB[w.w];return w.lab.replace(/^Tue–Thu: /,'').replace(' (Monday students welcome)','')}
+function noLab(w){var m=/\((.*)\)/.exec(w.off||'');return '🚫 No lab'+(m?': '+m[1]:'')}
+function labHtml(w){if(w.w===18)return 'No lab: finals week';var l=labOf(w);
+  return l?esc(l):noLab(w)+(w.w===6?'<small>You can join a Tue–Thu Naming &amp; Formulas workshop.</small>':'')}
+function icon(t){return t.q?'✏️':'📝'}
+function testsIn(w){var l=tests(sec).filter(function(t){return t.w===w.w&&!/Practical/.test(t.n)});
+  return l.map(function(t){var f=t.full;if(sec==='33361')f=f.replace(' + Team Assessment #1','');
+    return '<span class="tst'+(t.at==='lecture'?' in':'')+'">'+icon(t)+' '+esc(f)+(t.at==='lecture'?'<small>In your <b>Thursday lecture</b>, not lab</small>':'')+'</span>'}).join('')
+    +w.ev.filter(function(e){return e[0]==='fin'}).map(function(e){return '<span class="tst">'+(/^🏁/.test(e[1])?'':'🔁 ')+esc(e[1])+'</span>'}).join('')}
+function card(w,title,now){if(!w)return '';
+  if(w.brk)return '<section class="card'+(now?' now':'')+'"><h2>'+title+'</h2><p class="big">'+w.txt+'</p></section>';
+  var t=testsIn(w);
+  return '<section class="card'+(now?' now':'')+'"><h2>'+title+' · Week '+w.w+'</h2><p class="big">'+labHtml(w)+'</p>'+(t?'<p>'+t+'</p>':'')
+   +(/EXP/.test(labOf(w))?'<p class="due">⚛️ Do the pre-lab quiz before your lab starts. It doesn\'t reopen.</p>':'')+'</section>'}
+function draw(){
+  var today=new Date();today.setHours(0,0,0,0);
+  $('pick').innerHTML='<b id="pickL">'+(sec?'My lab section':'👇 Tap your lab section')+'</b>'+Object.keys(SECTS).sort(function(a,b){return SECTS[a][1]-SECTS[b][1]}).map(function(k){return '<button type="button" data-s="'+k+'" aria-pressed="'+(k===sec)+'" class="'+(k===sec?'on':'')+'">'+SECTS[k][0]+' · '+k+'</button>'}).join('');
+  if(!sec){$('out').innerHTML='';return}
+  var i=WEEKS.findIndex(function(w){var e=D(w.d);e.setDate(e.getDate()+6);return today<=e}),s=SECTS[sec];
+  var started=today>=D(WEEKS[0].d),h='<p class="where"><b>Lab:</b> '+s[0]+' '+s[2]+'<br><b>Lecture:</b> '+esc(s[3])+'</p>';
+  if(i<0)h+='<div class="cards"><section class="card now"><p class="big">🎉 The semester is over. Great work!</p></section></div>';
+  else h+='<div class="cards">'+(started?card(WEEKS[i],'📍 This week',1)+card(WEEKS[i+1],'Next week'):card(WEEKS[0],'🚀 First week',1)+card(WEEKS[1],'Then'))+'</div>';
+  h+='<p class="note">📖 <b>Your printed lab manual has an older schedule.</b> If they don\'t match, use this page and Canvas.'+(sec==='33361'?' The manual puts your Skill Checks #1 and #4 in Weeks 3 and 7. You take them in <b>Thursday lecture</b> in Weeks 2 and 6 instead.':'')+' The topics for Skill Checks #4 and #5 also changed.</p>';
+  h+='<h2>The whole semester</h2><ol>'+WEEKS.map(function(w,n){var now=started&&n===i;
+    if(w.brk)return '<li class="row brk'+(now?' now':'')+'"'+(now?' aria-current="date"':'')+'>'+w.txt+'</li>';
+    return '<li class="row'+(now?' now':'')+'"'+(now?' aria-current="date"':'')+'><span class="wk">Week '+w.w+(now?'<small>📍 now</small>':'')+'</span><span class="lb">'+labHtml(w)+'</span><span>'+testsIn(w)+'</span></li>'}).join('')+'</ol>';
+  $('out').innerHTML=h}
+$('pick').onclick=function(e){var b=e.target.closest('button');if(!b)return;sec=b.dataset.s;keep();draw();$('pick').querySelector('[data-s="'+sec+'"]').focus({preventScroll:true})};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)draw()});
+draw();
+/* Canvas iframe auto-resize (same message as the syllabus) */
+function sendH(){try{parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:document.documentElement.scrollHeight+20}),'*')}catch(e){}}
+if(window.parent!==window){new ResizeObserver(sendH).observe(document.body);sendH()}
+})();
+</script>
+</body>
+</html>
