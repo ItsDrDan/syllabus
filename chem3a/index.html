@@ -199,8 +199,11 @@ details.acc .body{padding:0 0 14px;font-size:14.5px}
 .finish{text-align:center;padding:22px;border-radius:24px;background:linear-gradient(120deg,#fff0ec,#eef8ff,#f1fff7);border:2px solid #cfe3f0;margin:20px 0}
 .finish .yay{width:170px;height:170px;object-fit:contain;transform-origin:50% 100%;animation:hop .7s ease-in-out .2s 3}
 .finish .big{font-size:26px;font-weight:900}
+.codebox{display:inline-block;font-size:32px;font-weight:900;letter-spacing:.14em;padding:8px 14px 8px 20px;background:#fff;color:#263840;border:3px dashed var(--coral);border-radius:16px;user-select:all;-webkit-user-select:all}
+#finish:focus{outline:none}
+
 footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);font-size:13.5px}
-@media print{*{animation:none!important}.hero h1 .b{background:none;color:#2f8fd0}.shead{break-after:avoid;break-inside:avoid}.hi{width:200px}.bubbles,.sticky,.counts,.readbtn,.draftnote{display:none!important}section.off{display:block!important}body{background:#fff}}
+@media print{*{animation:none!important}.hero h1 .b{background:none;color:#2f8fd0}.shead{break-after:avoid;break-inside:avoid}.hi{width:200px}.bubbles,.sticky,.counts,.readbtn,.draftnote,.finish{display:none!important}section.off{display:block!important}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -259,7 +262,7 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
     <h3>Your first week, step by step</h3>
     <ol class="steps">
       <li>Finish the <b>first-week check-in assignments</b> on Canvas. <b>If you don't, you'll be dropped</b> and your seat goes to a student on the waitlist.</li>
-      <li>Take the <b>Syllabus Quiz</b> on Canvas, then sign the <b>Lab Safety Contract</b> (link in that assignment). No contract, no experiments.</li>
+      <li>Tap <b>“I read this part”</b> at the bottom of all 11 parts of this page to unlock your <b>quiz code</b>. Use it on the <b>Syllabus Quiz</b> on Canvas, then sign the <b>Lab Safety Contract</b> (link in that assignment). No contract, no experiments.</li>
       <li>Get your <b>lab coat, splash goggles and scientific calculator</b> before Week 2 (see 🎒 Materials).</li>
       <li>Turn on Canvas notifications and join the <b>class Discord</b>.</li>
       <li>Check the Canvas To-Do list every week. Canvas has every due date. The 🗓️ Calendar part shows what to expect each week.</li>
@@ -588,11 +591,13 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
   <details class="acc"><summary>🧾 Record keeping</summary><div class="body"><p>Check your Canvas grades regularly. If a rubric item is missing or a score doesn't match the graded work, tell me as soon as possible.</p></div></details>
 </section>
 
-<div class="finish hidden" id="finish">
+<div class="finish hidden" id="finish" tabindex="-1" aria-live="polite">
   <img class="yay" src="art/yay.webp" width="240" height="240" alt="" loading="lazy">
   <div class="big">You read the whole syllabus!</div>
-  <p>Now prove it: take the <b>🔎 Syllabus Hunt</b> in the College Playbook for your completion code, then the Syllabus Quiz on Canvas.</p>
-  <div class="btnrow" style="justify-content:center"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://itsdrdan.github.io/collegeplaybook/" target="_blank" rel="noopener">🔎 Open the Syllabus Hunt</a></div>
+  <p>Your code for the <b>Syllabus Quiz</b> on Canvas:</p>
+  <div class="codebox" id="qcode"></div>
+  <div class="btnrow" style="justify-content:center"><button class="btn" type="button" id="copyCode">📋 Copy the code</button></div>
+  <p style="font-size:14px;color:var(--muted)">Type it into the Syllabus Quiz exactly as shown. It stays here if you come back on this device.</p>
 </div>
 
 </main>
@@ -676,7 +681,7 @@ secs.forEach(function(s){s.querySelector('.shead .ic').style.background=s.datase
  var b=document.createElement('button');b.className='readbtn';b.type='button';b.dataset.id=s.id;
  b.innerHTML='<span class="bx">✓</span><span class="lbl"></span>';s.appendChild(b);
  b.onclick=function(){store.read[s.id]=!store.read[s.id];save();paint();
-  if(store.read[s.id]){replay(b,'pop');replay($('prun'),'go');var i=secs.indexOf(s);var nx=secs.slice(i+1).concat(secs.slice(0,i)).filter(function(x){return !store.read[x.id]})[0];if(nx&&cur!=='ALL')setTimeout(function(){show(nx.id)},450)}}});
+  if(store.read[s.id]){replay(b,'pop');replay($('prun'),'go');var i=secs.indexOf(s);if(secs.every(function(x){return store.read[x.id]})){setTimeout(toCode,350);return}var nx=secs.slice(i+1).concat(secs.slice(0,i)).filter(function(x){return !store.read[x.id]})[0];if(nx&&cur!=='ALL')setTimeout(function(){show(nx.id)},450)}}});
 var nav=$('nav');
 nav.innerHTML=secs.map(function(s){return '<button type="button" data-id="'+s.id+'" style="--ma:'+s.dataset.ma+';--mb:'+s.dataset.mb+'">'+s.dataset.ic+' '+s.dataset.name+'</button>'}).join('')+
  '<button type="button" data-id="ALL" style="--ma:#263840;--mb:#f4f8fb">📖 Whole syllabus</button>';
@@ -687,12 +692,16 @@ function show(id,noScroll){cur=id;secs.forEach(function(s){s.classList.toggle('o
  if(!noScroll){var top=$('main').getBoundingClientRect().top+window.pageYOffset-nav.parentNode.parentNode.offsetHeight-6;if(window.pageYOffset>top-40||id!=='start')window.scrollTo({top:Math.max(0,top),behavior:'smooth'})}
  try{history.replaceState(null,'',id==='start'?location.pathname+location.search:'#'+id)}catch(e){}}
 nav.onclick=function(e){var b=e.target.closest('button');if(b)show(b.dataset.id)};
+function toCode(){var f=$('finish'),bar=nav.parentNode.parentNode.offsetHeight;window.scrollTo({top:Math.max(0,f.getBoundingClientRect().top+window.pageYOffset-bar-10),behavior:'smooth'});f.focus({preventScroll:true})}
+$('copyCode').onclick=function(){var b=this,c=$('qcode').textContent;function ok(){b.textContent='✅ Copied!';setTimeout(function(){b.textContent='📋 Copy the code'},1800)}
+ function old(){var s=window.getSelection(),g=document.createRange();g.selectNodeContents($('qcode'));s.removeAllRanges();s.addRange(g);var y=false;try{y=document.execCommand('copy')}catch(e){}if(y)ok();else b.textContent='Selected: press and hold to copy'}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(ok,old);else old()};
 var celebrated=false;
 function paint(){var n=0;secs.forEach(function(s){var on=!!store.read[s.id];if(on)n++;
   var b=s.querySelector('.readbtn');b.classList.toggle('on',on);b.querySelector('.lbl').textContent=on?'Read ✓ (tap to undo)':'I read this part';
   var nb=nav.querySelector('[data-id="'+s.id+'"]');if(nb)nb.classList.toggle('read',on)});
- $('progLabel').textContent=n+' of '+secs.length+' read';$('pfill').style.width=(100*n/secs.length)+'%';$('prun').style.left='calc((100% - 34px)*'+n/secs.length+')';
- var done=n===secs.length;$('finish').classList.toggle('hidden',!done);
+ $('progLabel').textContent=n===secs.length?'🔓 All '+n+' read: your code is ready':'🔒 '+n+' of '+secs.length+' read for your quiz code';$('pfill').style.width=(100*n/secs.length)+'%';$('prun').style.left='calc((100% - 34px)*'+n/secs.length+')';
+ var done=n===secs.length;$('finish').classList.toggle('hidden',!done);$('qcode').textContent=done?atob('VEFDQkFM').split('').reverse().join(''):'';
  if(done&&!celebrated){celebrated=true;if(store.cheered){return}store.cheered=1;save();try{window.ddParty&&ddParty.celebrate({big:true})}catch(e){}}
  if(!done)celebrated=false}
 var h=(location.hash||'').slice(1);show(secs.some(function(s){return s.id===h})||h==='ALL'?h:'start',true);paint();
