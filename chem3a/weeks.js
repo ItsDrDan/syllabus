@@ -1,5 +1,5 @@
-/* CHEM 3A Spring 2027 week plan. ONE copy, used by index.html (syllabus) and schedule.html (My Lab Schedule).
-   After any edit, raise the ?v= number on weeks.js in BOTH pages so phones load the new plan. */
+/* CHEM 3A Spring 2027 week plan. ONE copy, used by index.html (syllabus), schedule.html (My Lab Schedule), home.html (Canvas home) and chapter.html.
+   After any edit, raise the ?v= number on weeks.js in ALL FOUR pages so phones load the new plan. */
 function D(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 var WEEKS=[
  {w:1,d:'2027-01-10',lec:'Ch 1–2: How scientists communicate, sig figs, rounding, scientific notation',lab:'EXP 0A · Lab Exploration',ev:[],note:'First week of class!'},

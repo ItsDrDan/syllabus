@@ -8,6 +8,16 @@
   "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
   "provides": [
     {
+      "what": "Canvas home page: this week and next week by lab section, pre-lab reminders, course map with a 'now' marker, first-week checklist, Daily 5, quick links",
+      "where": "chem3a/home.html + chem3a/course.js (CANVAS, UNITS, PRELAB) + chem3a/hub.css; week plan from chem3a/weeks.js",
+      "use": "A Canvas front page in one iframe; for a new term change the course and module numbers in course.js"
+    },
+    {
+      "what": "Chapter guide for Canvas: why it matters, goals, reading, slides, flash cards and a game, one part at a time with check-offs",
+      "where": "chem3a/chapter.html?ch=1 + chem3a/chapters.js (one entry per chapter)",
+      "use": "Replace a chapter's reading and slides pages; add an entry to chapters.js"
+    },
+    {
       "what": "My Lab Schedule: pick a lab section once, see this week, next week and the whole semester by week (tentative weeks, no dates), Canvas-ready",
       "where": "chem3a/schedule.html + chem3a/weeks.js (WEEKS, SECTS, MOVED, MONLAB; shared with the syllabus)",
       "use": "Any multi-section course page that needs a per-section week plan"
