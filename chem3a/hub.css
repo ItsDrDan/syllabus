@@ -81,6 +81,29 @@ h1 .a{color:#c94f42}h1 .b{color:#2178b5}
 .files{display:grid;gap:10px}
 .end{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:14px}
 .foot{font-size:14.5px;color:var(--muted);margin:18px 0 4px}
+/* orientation */
+.part .todo{padding-left:0}.nw{white-space:nowrap}
+.part h3{font-size:18px;font-weight:900;margin-top:18px}
+.note{border-radius:14px;padding:11px 14px;background:#eef7fd}.note.warn{background:#fff1ee}.note.good{background:#edf9f1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g2>*{margin:0!important}
+.part .pick{margin:12px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:9px 0;border-top:1px solid #e3ebf1}
+.row>*{min-width:0;overflow-wrap:anywhere}
+.part .rows>*+*{margin-top:0}
+.wt{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #e3ebf1}
+.wt>b{font-size:21px;font-weight:900;color:var(--c)}.wt small{display:block;color:var(--muted)}
+.acc{border:2px solid var(--line);border-radius:16px;background:#fff}
+.acc summary{cursor:pointer;font-weight:800;padding:12px 16px;min-height:48px}
+.acc>div{padding:0 16px 14px}
+.gear{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gear button{border:2px solid var(--line);border-radius:16px;background:#fff;padding:10px 8px;min-height:150px;font-weight:800;line-height:1.25}
+.gear svg{display:block;width:100%;height:84px;margin:0 auto 6px}
+.gear button.y{border-color:#2c8a58;background:#f0faf4}.gear button.n{border-color:#c94f42;background:#fff4f2}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.links a{display:block;border:2px solid var(--line);border-radius:16px;padding:10px 14px;text-decoration:none;color:var(--ink);background:#fff}
+.links a:hover{border-color:#9dbad0}.links b{display:block;color:#1f6fae}.links small{color:var(--muted)}
+@media(max-width:700px){.gear{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.g2,.links{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:0}}
 @media(max-width:700px){.tiles{grid-template-columns:1fr 1fr}.think,.vids{grid-template-columns:1fr}}
 @media(max-width:560px){.hero{flex-direction:column;align-items:stretch;padding:20px 16px 16px;gap:4px}.hero img,.hero.small img{order:-1;width:min(64%,210px);margin:0 auto}.hero.small img{width:110px}
  .two,.map,.todo{grid-template-columns:1fr}.pick{grid-template-columns:1fr 1fr}.pick b{grid-column:1/-1}.tiles{gap:8px}.tiles .tile{flex-direction:column;text-align:center;gap:4px;padding:10px 8px}

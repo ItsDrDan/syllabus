@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHEM 3A Chapter Guide · Dr. Dan</title>
 <meta name="description" content="CHEM 3A chapter guide: why it matters, goals, reading, lecture slides, flash cards and games.">
-<link rel="stylesheet" href="hub.css?v=1">
+<link rel="stylesheet" href="hub.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -18,37 +18,22 @@
 </main>
 </div>
 <script src="weeks.js?v=1"></script>
-<script src="course.js?v=1"></script>
+<script src="course.js?v=2"></script>
+<script src="guide.js?v=1"></script>
 <script src="chapters.js?v=1"></script>
 <script>
 (function(){
 'use strict';
-var $=function(i){return document.getElementById(i)},id=new URLSearchParams(location.search).get('ch')||'1',C=CH[id];
-if(!C){$('part').innerHTML='<p>This chapter guide isn\'t ready yet.</p><a class="btn" target="_top" href="'+CANVAS+'modules">Go to Modules</a>';$('steps').remove();return}
-$('kick').textContent=C.k;$('ttl').textContent=C.t;document.title=C.t+' · CHEM 3A · Dr. Dan';
-function out(h,t,c){return '<a class="'+(c||'')+'" href="'+h+'" target="_blank" rel="noopener">'+t+'</a>'}
-function cfile(n,t,c){return '<a class="'+c+'" target="_top" href="'+CANVAS+'files/'+n+'?wrap=1">'+t+'</a>'}
-var P=[
- ['spark','✨ Why it matters','#e0675a',C.hook&&'<h2>Why it matters</h2><p>'+C.hook+'</p><p>'+C.ask+'</p>'+(C.vids?'<div class="vids">'+C.vids.map(function(v){return '<div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+v[0]+'" title="'+esc(v[1])+'" allowfullscreen loading="lazy"></iframe></div><p><small>'+esc(v[1])+'</small></p></div>'}).join('')+'</div>':'')+(C.more?'<p>'+out(C.more[1],C.more[0])+'</p>':'')],
- ['goals','🎯 Goals','#2f8fd0',C.goals&&'<h2>By the end, you can…</h2><ul class="goals">'+C.goals.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul>'+(C.guide?'<div class="btns">'+cfile(C.guide,'📄 Exam study guide','btn alt')+'</div>':'')],
- ['read','📖 Read','#8f7ad8',C.read&&'<h2>Read it like a scientist</h2><div class="btns" style="margin-top:0">'+C.read.map(function(r){return out(r[1],'📖 Open '+esc(r[0]),'btn')}).join('')+'</div><p><b>First, skim.</b> Look at the headings, bold words and pictures. What do you already know?</p><p><b>Then talk to the text.</b> Go back and write your thoughts as you read. Try each example before you look at the answer. Bring what confused you to class.</p><h3>Need a sentence starter?</h3><div class="think"><div><b>Picture it</b>I can picture…</div><div><b>Question it</b>I wonder why…</div><div><b>Connect it</b>This reminds me of…</div><div><b>Find the snag</b>I got lost when…</div><div><b>Fix it</b>I\'ll reread this part…</div><div><b>Sum it up</b>The big idea is…</div></div>'],
- ['slides','🖥️ Slides','#43a89b',C.slides&&'<h2>Lecture slides</h2><p>Print them or open them on a tablet, and take notes right on top.</p><div class="files">'+C.slides.map(function(s){return '<div class="card"><h3>'+esc(s[0])+'</h3><div class="btns">'+cfile(s[1],'PDF','btn')+(s[2]?cfile(s[2],'PowerPoint','btn alt'):'')+'</div></div>'}).join('')+'</div>'],
- ['words','🃏 Flash cards','#d99a1e',C.cards&&'<h2>Learn the words</h2><p>Say the answer out loud before you flip.</p>'+C.cards.map(function(c){return '<iframe class="fr" src="https://quizlet.com/'+c[0]+'/flashcards/embedv2" title="'+esc(c[1])+'" height="420" loading="lazy"></iframe>'}).join('')+(C.print?'<div class="btns">'+cfile(C.print,'🖨️ Print the flash cards','btn alt')+'</div><p><small>Print double-sided, then cut on the lines.'+(C.printNote?' '+C.printNote:'')+'</small></p>':'')],
- ['play','🎮 Play','#e57fa8',C.play&&'<h2>Practice and play</h2><p>Warm up with <b>'+esc(C.play[0])+'</b> right here, or '+out(C.play[1],'open it full screen')+'.</p><iframe class="fr" data-grow src="'+C.play[1]+'" title="'+esc(C.play[0])+' study game" height="720" allow="fullscreen" loading="lazy"></iframe>'+(C.games?'<h3>More games for this chapter</h3><div class="tiles">'+C.games.map(function(g){return '<a class="tile" target="_blank" rel="noopener" href="'+g[2]+'"><span class="e" aria-hidden="true">'+g[0]+'</span><span><b>'+esc(g[1])+'</b></span></a>'}).join('')+'</div>':'')]
-].filter(function(p){return p[3]});
-document.querySelector('.hero p').textContent=['','One','Two','Three','Four','Five','Six'][P.length]+' short stops. Do them in any order.';
-var cur=Math.max(0,P.findIndex(function(p){return p[0]===location.hash.slice(1)}));
-function did(){return (load().guide||{})[id]||[]}
-function mark(k,on){var g=load().guide||{},l=(g[id]||[]).filter(function(x){return x!==k});if(on)l.push(k);g[id]=l;save('guide',g)}
-function top(){var d=did();$('steps').innerHTML=P.map(function(p,n){var y=d.indexOf(p[0])>=0;return '<button type="button" style="--c:'+p[2]+'" data-n="'+n+'" aria-pressed="'+(n===cur)+'" class="'+(y?'did':'')+'"'+(y?' aria-label="'+p[1]+', done"':'')+'>'+p[1]+'</button>'}).join('');
- $('bar').style.width=P.filter(function(p){return d.indexOf(p[0])>=0}).length/P.length*100+'%'}
-function draw(){var p=P[cur],last=cur===P.length-1;top();
- $('part').innerHTML=p[3]+'<div class="end">'+(cur?'<button type="button" class="btn alt" data-go="-1">← Back</button>':'<span></span>')+(last?'<a class="btn" data-end target="_top" href="'+modUrl(C.m)+'">✓ Done. Back to the module</a>':'<button type="button" class="btn" data-go="1">✓ Done. Next: '+P[cur+1][1].replace(/^\S+ /,'')+'</button>')+'</div>'}
-function go(n){cur=n;draw();$('part').focus({preventScroll:true});var y=$('steps').getBoundingClientRect().top;
- if(window.parent!==window){try{parent.postMessage(JSON.stringify({subject:'lti.scrollToTop'}),'*')}catch(e){}}else if(y<0)scrollTo(0,scrollY+y-10)}
-$('steps').onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.n)};
-$('part').onclick=function(e){var b=e.target.closest('[data-go],[data-end]');if(!b)return;if(b.dataset.go!=='-1')mark(P[cur][0],true);if(b.dataset.go)go(cur+ +b.dataset.go)};
-draw();
+var id=new URLSearchParams(location.search).get('ch')||'1',C=CH[id];
+if(!C){document.getElementById('part').innerHTML='<p>This chapter guide isn\'t ready yet.</p><a class="btn" target="_top" href="'+CANVAS+'modules">Go to Modules</a>';document.getElementById('steps').remove();return}
+runGuide({key:id,kick:C.k,title:C.t,end:{href:modUrl(C.m),label:'Back to the module'},parts:[
+ ['spark','✨ Why it matters','#e0675a',C.hook&&'<h2>Why it matters</h2><p>'+C.hook+'</p><p>'+C.ask+'</p>'+(C.vids?'<div class="vids">'+C.vids.map(function(v){return gVid(v[0],v[1])}).join('')+'</div>':'')+(C.more?'<p>'+gOut(C.more[1],C.more[0])+'</p>':'')],
+ ['goals','🎯 Goals','#2f8fd0',C.goals&&'<h2>By the end, you can…</h2><ul class="goals">'+C.goals.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul>'+(C.guide?'<div class="btns">'+gFile(C.guide,'📄 Exam study guide','btn alt')+'</div>':'')],
+ ['read','📖 Read','#8f7ad8',C.read&&'<h2>Read it like a scientist</h2><div class="btns" style="margin-top:0">'+C.read.map(function(r){return gOut(r[1],'📖 Open '+esc(r[0]),'btn')}).join('')+'</div><p><b>First, skim.</b> Look at the headings, bold words and pictures. What do you already know?</p><p><b>Then talk to the text.</b> Go back and write your thoughts as you read. Try each example before you look at the answer. Bring what confused you to class.</p><h3>Need a sentence starter?</h3><div class="think"><div><b>Picture it</b>I can picture…</div><div><b>Question it</b>I wonder why…</div><div><b>Connect it</b>This reminds me of…</div><div><b>Find the snag</b>I got lost when…</div><div><b>Fix it</b>I\'ll reread this part…</div><div><b>Sum it up</b>The big idea is…</div></div>'],
+ ['slides','🖥️ Slides','#43a89b',C.slides&&'<h2>Lecture slides</h2><p>Print them or open them on a tablet, and take notes right on top.</p><div class="files">'+C.slides.map(function(s){return '<div class="card"><h3>'+esc(s[0])+'</h3><div class="btns">'+gFile(s[1],'PDF','btn')+(s[2]?gFile(s[2],'PowerPoint','btn alt'):'')+'</div></div>'}).join('')+'</div>'],
+ ['words','🃏 Flash cards','#d99a1e',C.cards&&'<h2>Learn the words</h2><p>Say the answer out loud before you flip.</p>'+C.cards.map(function(c){return '<iframe class="fr" src="https://quizlet.com/'+c[0]+'/flashcards/embedv2" title="'+esc(c[1])+'" height="420" loading="lazy"></iframe>'}).join('')+(C.print?'<div class="btns">'+gFile(C.print,'🖨️ Print the flash cards','btn alt')+'</div><p><small>Print double-sided, then cut on the lines.'+(C.printNote?' '+C.printNote:'')+'</small></p>':'')],
+ ['play','🎮 Play','#e57fa8',C.play&&'<h2>Practice and play</h2><p>Warm up with <b>'+esc(C.play[0])+'</b> right here, or '+gOut(C.play[1],'open it full screen')+'.</p><iframe class="fr" data-grow src="'+C.play[1]+'" title="'+esc(C.play[0])+' study game" height="720" allow="fullscreen" loading="lazy"></iframe>'+(C.games?'<h3>More games for this chapter</h3><div class="tiles">'+C.games.map(function(g){return '<a class="tile" target="_blank" rel="noopener" href="'+g[2]+'"><span class="e" aria-hidden="true">'+g[0]+'</span><span><b>'+esc(g[1])+'</b></span></a>'}).join('')+'</div>':'')]
+]});
 })();
 </script>
 </body>

@@ -18,6 +18,16 @@
       "use": "Replace a chapter's reading and slides pages; add an entry to chapters.js"
     },
     {
+      "what": "Orientation for Canvas: six short pages (welcome, your week, what you need, lab day, grades and homework, getting help) with section times, a first-week checklist and a 'Does it pass?' goggles and lab coat checker",
+      "where": "chem3a/orientation.html?p=1 to 6 + chem3a/orientation.js (all the text)",
+      "use": "Replace old text-only orientation pages; edit the OR object"
+    },
+    {
+      "what": "Step engine: one part at a time, chips, progress bar, check-offs saved on the device, Canvas scroll to top",
+      "where": "chem3a/guide.js (runGuide) + chem3a/hub.css + chem3a/course.js",
+      "use": "Any new guide page: load the three files and call runGuide({key, kick, title, end, parts})"
+    },
+    {
       "what": "My Lab Schedule: pick a lab section once, see this week, next week and the whole semester by week (tentative weeks, no dates), Canvas-ready",
       "where": "chem3a/schedule.html + chem3a/weeks.js (WEEKS, SECTS, MOVED, MONLAB; shared with the syllabus)",
       "use": "Any multi-section course page that needs a per-section week plan"
