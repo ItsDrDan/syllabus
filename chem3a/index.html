@@ -50,6 +50,13 @@ main,header,.sticky,footer{position:relative;z-index:1}
 
 /* countdown chips */
 .counts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.mysec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
+.mysec b{font-size:15px;margin-right:2px}
+.mysec button{font:inherit;font-size:14px;font-weight:800;min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:#263840;cursor:pointer}
+.mysec button.on{background:#263840;border-color:#263840;color:#fff}
+@media(max-width:560px){.mysec{display:grid;grid-template-columns:1fr 1fr}.mysec b{grid-column:1/-1}.mysec button{padding:6px 8px}}
+.cnote{font-size:13px;color:var(--muted);margin:4px 0 0}.cnote:empty{display:none}
+tr.mine td{background:#fff6dc}
 .chip{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:6px 12px;font-size:13px;box-shadow:0 3px 8px #2634400a}
 .chip .num{font-size:20px;font-weight:900;color:var(--blue)}
 .chip.soon{border-color:#f3a99f;background:#fff5f3}.chip.soon .num{color:var(--coral)}
@@ -203,7 +210,7 @@ details.acc .body{padding:0 0 14px;font-size:14.5px}
 #finish:focus{outline:none}
 
 footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);font-size:13.5px}
-@media print{*{animation:none!important}.hero h1 .b{background:none;color:#2f8fd0}.shead{break-after:avoid;break-inside:avoid}.hi{width:200px}.bubbles,.sticky,.counts,.readbtn,.draftnote,.finish{display:none!important}section.off{display:block!important}body{background:#fff}}
+@media print{*{animation:none!important}.hero h1 .b{background:none;color:#2f8fd0}.shead{break-after:avoid;break-inside:avoid}.hi{width:200px}.bubbles,.sticky,.counts,.mysec,.cnote,.readbtn,.draftnote,.finish{display:none!important}section.off{display:block!important}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -226,7 +233,9 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
     <button class="hi" id="hi" type="button" aria-label="Say hi to Dr. Dan"><img src="art/hero.webp" width="900" height="602" alt="Cartoon Dr. Dan and an orange cat in lab coats waving hello, with a smiling beaker, test tube and flask"></button>
   </div>
   <div class="welcome"><b>Welcome to Chemistry 3A!</b> Chemistry is everywhere, from the medicine you'll give patients to the coffee in your hand. This page <i>is</i> the syllabus. Tap a bubble below to open one part at a time, and tap <b>"I read this"</b> at the bottom of each part. Never be afraid to ask a question or give a wrong answer: it helps you <i>and</i> the person next to you. <b>You can do this!</b></div>
-  <div class="counts" id="counts"></div>
+  <div class="mysec" id="mysec" role="group" aria-labelledby="mysecL"></div>
+  <div class="counts" id="counts" aria-live="polite"></div>
+  <p class="cnote" id="cnote"></p>
 </header>
 
 <div class="sticky"><div class="wrap">
@@ -251,10 +260,10 @@ footer{margin-top:30px;padding:24px 0 40px;text-align:center;color:var(--muted);
   <div class="card">
     <h3>🔢 Find your section</h3>
     <div class="tablewrap"><table><thead><tr><th>Section</th><th>Lecture</th><th>Lab</th></tr></thead><tbody>
-      <tr><td><b>33389</b></td><td><b>Mon &amp; Wed</b> 9:00–10:15 AM · S 200</td><td><b>Tue</b> 9:00–11:50 AM · NS 336</td></tr>
-      <tr><td><b>33390</b></td><td><b>Mon &amp; Wed</b> 9:00–10:15 AM · S 200</td><td><b>Thu</b> 9:00–11:50 AM · NS 336</td></tr>
-      <tr><td><b>33361</b></td><td><b>Tue &amp; Thu</b> 2:00–3:15 PM · FH 101</td><td><b>Mon</b> 12:30–3:35 PM · NS 338</td></tr>
-      <tr><td><b>33362</b></td><td><b>Tue &amp; Thu</b> 2:00–3:15 PM · FH 101</td><td><b>Wed</b> 12:30–3:20 PM · NS 338</td></tr>
+      <tr data-sec="33389"><td><b>33389</b></td><td><b>Mon &amp; Wed</b> 9:00–10:15 AM · S 200</td><td><b>Tue</b> 9:00–11:50 AM · NS 336</td></tr>
+      <tr data-sec="33390"><td><b>33390</b></td><td><b>Mon &amp; Wed</b> 9:00–10:15 AM · S 200</td><td><b>Thu</b> 9:00–11:50 AM · NS 336</td></tr>
+      <tr data-sec="33361"><td><b>33361</b></td><td><b>Tue &amp; Thu</b> 2:00–3:15 PM · FH 101</td><td><b>Mon</b> 12:30–3:35 PM · NS 338</td></tr>
+      <tr data-sec="33362"><td><b>33362</b></td><td><b>Tue &amp; Thu</b> 2:00–3:15 PM · FH 101</td><td><b>Wed</b> 12:30–3:20 PM · NS 338</td></tr>
     </tbody></table></div>
     <p style="font-size:14px;color:var(--muted);margin-bottom:0">Come to the lab you're enrolled in. All four labs do the same lab in the same week from Week 6 on. The Monday lab starts a week behind (MLK Day) and catches up in Exam #1 week, doing Exp 4b after the exam while the other labs do Team Assessment #1. In Week 6 (Washington Day) the other labs do a Naming &amp; Formulas Workshop that Monday students can join. See the 🗓️ Calendar and the Lab Schedule in your lab manual.</p>
   </div>
@@ -664,16 +673,32 @@ function fmt(d){return MON[d.getMonth()]+' '+d.getDate()}
 var today=new Date();today.setHours(0,0,0,0);
 function daysTo(d){return Math.round((d-today)/864e5)}
 
-/* countdown chips */
-(function(){var out=[];var start=D('2027-01-11');
+/* countdown for each lab section. Skill Checks and exams happen in lab, so a test's day = its week + the section's lab day.
+   Schedule changed? Edit the week in WEEKS. If only the Monday lab moves, edit MOVED. */
+var SECTS={'33361':['Mon',1],'33389':['Tue',2],'33362':['Wed',3],'33390':['Thu',4]};
+var MOVED={'33361':{'Skill Check #1':3,'Skill Check #4':7}};
+function tests(sec){var out=[];WEEKS.forEach(function(w){if(w.brk)return;w.ev.forEach(function(e){
+  if(!/^(sc|ms|ex|lab)$/.test(e[0]))return;
+  var name=e[1].split(':')[0].split(' (')[0],wk=((MOVED[sec]||{})[name])||w.w,W=WEEKS.filter(function(x){return x.w===wk})[0],d=D(W.d);
+  d.setDate(d.getDate()+(sec?SECTS[sec][1]:6));out.push({q:e[0]==='sc'||e[0]==='ms',n:name,w:wk,d:d})})});
+ return out.sort(function(a,b){return a.d-b.d})}
+function both(l){var n=l.map(function(x){return x.n});return n.length===2&&/^Skill Check #/.test(n[0])&&/^Skill Check #/.test(n[1])?'Skill Checks '+n[0].slice(12)+' and '+n[1].slice(12):n.join(' and ')}
+function counts(){today=new Date();today.setHours(0,0,0,0);var sec=SECTS[store.section]?store.section:'',out=[],start=D('2027-01-11'),fin=D('2027-05-17');
  if(daysTo(start)>0)out.push(['🚀',daysTo(start),'days until the first day']);
- var nextSC=null,nextEx=null;
- WEEKS.forEach(function(w){if(w.brk)return;var d=D(w.d);var mon=new Date(d.getTime()+864e5);
-  w.ev.forEach(function(e){if(daysTo(mon)+6<0)return;if((e[0]==='sc'||e[0]==='ms')&&!nextSC)nextSC=[w.w,e[1]];if(e[0]==='ex'&&!nextEx)nextEx=[w.w,e[1]];})});
- if(nextSC)out.push(['✏️','Week '+nextSC[0],nextSC[1].split(':')[0].split(' (')[0]+' (tentative)']);
- if(nextEx)out.push(['📝','Week '+nextEx[0],nextEx[1].split(/ [(+]/)[0]+' (tentative)']);
- var fin=D('2027-05-17');if(daysTo(fin)>=0)out.push(['🏁',daysTo(fin),'days to finals week']);
- $('counts').innerHTML=out.map(function(c){return '<div class="chip'+(c[1]<=7?' soon':'')+'"><span style="font-size:20px">'+c[0]+'</span><span class="num">'+c[1]+'</span><span>'+c[2]+'</span></div>'}).join('');})();
+ [true,false].forEach(function(q){var up=tests(sec).filter(function(x){return x.q===q&&daysTo(x.d)>=0});if(!up.length)return;
+  var now=up.filter(function(x){return +x.d===+up[0].d}),k=daysTo(up[0].d),nm=both(now),ic=q?'✏️':/Practical/.test(nm)?'🧪':'📝';
+  if(!sec)out.push([ic,'Week '+up[0].w,nm]);
+  else if(k===0)out.push([ic,'Today',nm+', in lab',1]);
+  else out.push([ic,k,(k===1?'day to ':'days to ')+nm+' · '+SECTS[sec][0]+' lab, Week '+up[0].w,k<=7])});
+ if(daysTo(fin)>0)out.push(['🏁',daysTo(fin),'days to finals week']);
+ $('counts').innerHTML=out.map(function(c){return '<div class="chip'+(c[3]?' soon':'')+'"><span style="font-size:20px" aria-hidden="true">'+c[0]+'</span><span class="num">'+c[1]+'</span><span>'+c[2]+'</span></div>'}).join('');
+ $('cnote').innerHTML=!out.length?'':sec?'Tentative. Canvas and class announcements have the final word.':'Tentative. Pick your lab section to count down to your own Skill Checks and exams.';
+ $('mysec').innerHTML='<b id="mysecL">🔢 My lab section:</b>'+Object.keys(SECTS).sort(function(a,b){return SECTS[a][1]-SECTS[b][1]}).map(function(k){return '<button type="button" data-s="'+k+'" aria-pressed="'+(k===sec)+'" class="'+(k===sec?'on':'')+'">'+SECTS[k][0]+' · '+k+'</button>'}).join('');
+ [].forEach.call(document.querySelectorAll('tr[data-sec]'),function(r){r.classList.toggle('mine',r.dataset.sec===sec)})}
+try{var us=new URLSearchParams(location.search).get('section');if(SECTS[us]){store.section=us;save()}}catch(e){}
+$('mysec').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.s;store.section=store.section===k?'':k;save();counts();var n=$('mysec').querySelector('[data-s="'+k+'"]');if(n)n.focus({preventScroll:true})};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)counts()});
+counts();
 
 /* ---------- nav + read tracking ---------- */
 var secs=[].slice.call(document.querySelectorAll('main section'));
