@@ -1,0 +1,6 @@
+/* CHEM 3A page fonts: Fredoka for headings and buttons, Nunito for reading. Both are free (SIL Open Font License, see the OFL files here). */
+@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+body{font-family:Nunito,Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,.btn,.kick,.badge,.pick button,.steps button,.nav button,.mysec button{font-family:Fredoka,Nunito,system-ui,sans-serif!important;font-weight:600!important}
+h1,h2{letter-spacing:0!important}
