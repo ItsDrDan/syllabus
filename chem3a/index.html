@@ -68,7 +68,7 @@ tr.mine td{background:#fff6dc}
 a[href^="mailto:"]{overflow-wrap:anywhere}
 .nav button{flex:none;position:relative;border:2px solid var(--ma,#cfdbe6);border-bottom-width:4px;background:linear-gradient(145deg,#fff,var(--mb,#f4f8fb));border-radius:999px;min-height:44px;padding:6px 14px;font-weight:800;font-size:14px;cursor:pointer;transition:transform .12s}
 .nav button:hover{transform:translateY(-2px)}
-.nav button.sel{background:var(--ma);color:#fff}
+.nav button.sel{background:var(--ink);color:#fff}
 .nav button.read:after{content:"✓";position:absolute;top:-6px;right:-4px;width:19px;height:19px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center;border:2px solid #fff}
 .prog{display:flex;align-items:center;gap:10px;padding:0 2px 10px;font-size:13px;font-weight:700;color:var(--muted)}
 .pbar{flex:1;height:10px;background:#e6eef5;border-radius:99px;overflow:hidden}
@@ -822,8 +822,9 @@ $('icsBtn').onclick=function(){var ev=[];
  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)};
 
 /* Canvas iframe auto-resize */
-function sendH(){try{parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:document.documentElement.scrollHeight+20}),'*')}catch(e){}}
-if(window.parent!==window){new ResizeObserver(sendH).observe(document.body);sendH()}
+/* Canvas sets this frame's height from the number sent here. Never let the page stretch to fill the frame (min-height) or measure the frame itself, or it grows forever. */
+var lastH=0;function sendH(){var h=Math.ceil(document.body.getBoundingClientRect().height)+24;if(Math.abs(h-lastH)<3)return;lastH=h;try{parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:h}),'*')}catch(e){}}
+if(window.parent!==window){document.body.style.minHeight='0';new ResizeObserver(sendH).observe(document.body);sendH()}
 })();
 </script>
 </body>
