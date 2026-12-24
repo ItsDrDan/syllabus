@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2f8fd0;outline-offset:2p
 .row.now{border-color:#f2b84b;background:#fffaf0}
 .row.brk{display:block;background:#eef9f1;border-color:#cfe9d7;font-weight:800}
 .wk{font-weight:900}.wk small{display:block;font-size:13px;color:#7a5200}
-.tst{font-weight:700}.tst small,.lb small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.tst{display:block;font-weight:700}.tst small,.lb small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .tst.in{color:#6a3fa8}
 ol{list-style:none;margin:0;padding:0}
 .note{font-size:15px;background:#fff7dc;border:2px solid #f0dca0;border-radius:16px;padding:10px 14px;margin:16px 0 0}
@@ -56,7 +56,7 @@ ol{list-style:none;margin:0;padding:0}
 <p class="foot"><b>Tentative.</b> Weeks can shift with our pace. Canvas and class announcements have the final word. <a href="./?final" target="_blank" rel="noopener">Open the full syllabus</a></p>
 </main>
 </div>
-<script src="weeks.js?v=2"></script>
+<script src="weeks.js?v=3"></script>
 <script>
 (function(){
 'use strict';
@@ -89,7 +89,7 @@ function draw(){
   var started=today>=D(WEEKS[0].d),h='<p class="where"><b>Lab:</b> '+s[0]+' '+s[2]+'<br><b>Lecture:</b> '+esc(s[3])+'</p>';
   if(i<0)h+='<div class="cards"><section class="card now"><p class="big">🎉 The semester is over. Great work!</p></section></div>';
   else h+='<div class="cards">'+(started?card(WEEKS[i],'📍 This week',1)+card(WEEKS[i+1],'Next week'):card(WEEKS[0],'🚀 First week',1)+card(WEEKS[1],'Then'))+'</div>';
-  h+='<p class="note">📖 <b>Your printed lab manual has an older schedule.</b> If they don\'t match, use this page and Canvas.'+(sec==='33361'?' The manual puts your Skill Checks #1 and #4 in Weeks 3 and 7. You take them in <b>Thursday lecture</b> in Weeks 2 and 6 instead.':'')+' The topics for Skill Checks #4 and #5 also changed.</p>';
+  h+='<p class="note">📖 <b>Your printed lab manual has an older schedule.</b> If they don\'t match, use this page and Canvas.'+(MOVED[sec]?' You take Skill Checks #1 and #4 in your <b>Thursday lecture</b> in Weeks 2 and 6, not in lab.':'')+' The topics for Skill Checks #4 and #5 also changed.</p>';
   h+='<h2>The whole semester</h2><ol>'+WEEKS.map(function(w,n){var now=started&&n===i;
     if(w.brk)return '<li class="row brk'+(now?' now':'')+'"'+(now?' aria-current="date"':'')+'>'+w.txt+'</li>';
     return '<li class="row'+(now?' now':'')+'"'+(now?' aria-current="date"':'')+'><span class="wk">Week '+w.w+(now?'<small>📍 now</small>':'')+'</span><span class="lb">'+labHtml(w)+'</span><span>'+testsIn(w)+'</span></li>'}).join('')+'</ol>';
