@@ -47,6 +47,7 @@ h1 .a{color:#c94f42}h1 .b{color:#2178b5}
 /* picture buttons (Dr. Dan's Canva art) */
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pics.four{grid-template-columns:repeat(4,1fr)}#pics{margin-bottom:12px}
 .pbtn{display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 4px 12px #2634400f;transition:transform .15s,border-color .15s}
+.pbtn.soon,.pbtn.soon:hover{transform:none;border-color:var(--line);border-style:dashed;box-shadow:none;background:#f7f8fa}.pbtn.soon img{filter:grayscale(1);opacity:.55}
 .pbtn:hover{transform:translateY(-3px);border-color:#8c52ff}
 .pbtn img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .pbtn span{padding:8px 12px 10px}.pbtn b{display:block;line-height:1.25}.pbtn small{display:block;color:var(--muted);line-height:1.35}

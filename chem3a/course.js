@@ -1,5 +1,6 @@
 /* CHEM 3A Spring 2027 Canvas map: ONE copy, used by home.html, chapter.html and orientation.html.
    New term? Change CANVAS (course number), then the module numbers (m) from the address of each Canvas module. w = weeks in weeks.js.
+   o = the week the module opens, when that is before the first week in w. Publish the module in Canvas by that Sunday: the home page links to it from then on.
    p = the picture in art/btn/ (Dr. Dan's own Canva buttons; the words under each picture come from n and s). */
 var CANVAS='https://scccd.instructure.com/courses/149606/';
 var UNITS=[
@@ -10,7 +11,7 @@ var UNITS=[
   {m:1418448,p:'atoms',n:'Atoms, light and electrons',s:'Chapters 2–3',w:[3]},
   {m:1418449,p:'config',n:'Electron configurations',s:'Chapters 3–4',w:[4]},
   {m:1418450,p:'naming',n:'Compounds and naming',s:'Chapter 4',w:[4,6]},
-  {m:1418451,p:'exam1',n:'Exam #1 study module',s:'Chapters 1–4',w:[5],g:1}]},
+  {m:1418451,p:'exam1',n:'Exam #1 study module',s:'Chapters 1–4',w:[5],o:4,g:1}]},
  {t:'Unit 2 · builds to Exam #2',c:'#d99a1e',b:'#fff8e6',l:[
   {m:1418452,p:'mole',n:'The mole',s:'Chapter 5',w:[5]},
   {m:1418453,p:'lewis',n:'Lewis structures and shapes',s:'Chapter 6',w:[6,7]},
@@ -26,8 +27,8 @@ var UNITS=[
   {m:1418463,p:'equil',n:'Equilibrium',s:'Chapter 13',w:[15,16]},
   {m:1418464,p:'nuclear',n:'Nuclear chemistry',s:'Chapter 14',w:[16,17]}]},
  {t:'Finish strong',c:'#8f7ad8',b:'#f5f1ff',l:[
-  {m:1418465,p:'practical',n:'Lab Practical',s:'Hands-on lab exam',w:[16],g:1},
-  {m:1418466,p:'retake',n:'Exam retakes',s:'Exam #1 or #2',w:[17]},
+  {m:1418465,p:'practical',n:'Lab Practical',s:'Hands-on lab exam',w:[16],o:15,g:1},
+  {m:1418466,p:'retake',n:'Exam retakes',s:'Exam #1 or #2',w:[17],o:13},
   {m:1418467,p:'final',n:'Final exam study module',s:'Everything, all in one place',w:[17,18],g:1},
   {m:1418445,p:'handouts',n:'Handouts and study aids',s:'Useful all semester',w:[]}]}];
 /* Labs with a PUBLISHED pre-lab quiz: experiment -> Canvas assignment number. Add a line when you publish another one. */
@@ -35,6 +36,8 @@ var PRELAB={'1a':5039109,'3z':5039111,'5a':5039112,'6a':5039113,'7a':5039114,'8a
 /* one picture button: p = art/btn name, b = title, s = small line */
 function picBtn(h,p,b,s,x){return '<a class="pbtn '+(x||'')+'" href="'+h+'" target="'+(/instructure/.test(h)?'_top':'_blank" rel="noopener')+'"><img src="art/btn/'+p+'.webp" alt="" width="640" height="360" loading="lazy"><span><b>'+b+'</b><small>'+s+'</small></span></a>'}
 function modUrl(m){return CANVAS+'modules/'+m}
+/* the week a module opens, or 0 if it is open now (home page shows "Opens Week 5" and no link until that Sunday) */
+function opensIn(m){var o=m.o||m.w[0]||0,W=WEEKS.filter(function(x){return x.w===o})[0];return !W||o<=1||new Date()>=D(W.d)?0:o}
 function weekNow(){var t=new Date();t.setHours(0,0,0,0);return WEEKS.findIndex(function(w){var e=D(w.d);e.setDate(e.getDate()+6);return t<=e})}
 function esc(s){return String(s).replace(/&(?!\w+;)/g,'&amp;').replace(/</g,'&lt;')}
 /* section and check-offs share one saved record with the syllabus and My Lab Schedule: read fresh before every write */
