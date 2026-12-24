@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHEM 3A Chapter Guide · Dr. Dan</title>
 <meta name="description" content="CHEM 3A chapter guide: why it matters, goals, reading, lecture slides, flash cards and games.">
-<link rel="stylesheet" href="hub.css?v=4">
+<link rel="stylesheet" href="hub.css?v=5">
 <link rel="stylesheet" href="fonts/fonts.css?v=1">
 </head>
 <body>
@@ -20,9 +20,10 @@
 </div>
 <script src="weeks.js?v=1"></script>
 <script src="course.js?v=3"></script>
-<script src="guide.js?v=1"></script>
+<script src="guide.js?v=2"></script>
+<script src="hubgames.js?v=1"></script>
 <script src="chapters.js?v=3"></script>
-<script src="exams.js?v=1"></script>
+<script src="exams.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -35,7 +36,7 @@ runGuide({key:id,kick:C.k,title:C.t,end:{href:modUrl(C.m),label:'Back to the mod
  ['read','📖 Read','#8f7ad8',C.read&&'<h2>Read it like a scientist</h2><div class="btns" style="margin-top:0">'+C.read.map(function(r){return gOut(r[1],'📖 Open '+esc(r[0]),r===C.read[0]?'btn':'btn alt')}).join('')+'</div><p><b>First, skim.</b> Look at the headings, bold words and pictures. What do you already know?</p><p><b>Then talk to the text.</b> Go back and write your thoughts as you read. Try each example before you look at the answer. Bring what confused you to class.</p><h3>Need a sentence starter?</h3><div class="think"><div><b>Picture it</b>I can picture…</div><div><b>Question it</b>I wonder why…</div><div><b>Connect it</b>This reminds me of…</div><div><b>Find the snag</b>I got lost when…</div><div><b>Fix it</b>I\'ll reread this part…</div><div><b>Sum it up</b>The big idea is…</div></div>'],
  ['slides','🖥️ Slides','#43a89b',C.slides&&'<h2>Lecture slides</h2><p>Print them or open them on a tablet, and take notes right on top.</p><div class="files">'+C.slides.map(function(s){return '<div class="card"><h3>'+esc(s[0])+'</h3><div class="btns">'+gFile(s[1],'PDF',C.slides.length>1?'btn alt':'btn')+(s[2]?gFile(s[2],'PowerPoint','btn alt'):'')+'</div></div>'}).join('')+'</div>'+(C.sheets?'<h3>Handouts to keep with you</h3><div class="btns">'+C.sheets.map(function(s){return gFile(s[1],'📄 '+s[0],'btn alt')}).join('')+'</div>':'')+(C.notes?'<details class="acc"><summary>📝 My notes from the mini-lectures ('+C.notes.length+')</summary><div><ul>'+C.notes.map(function(s){return '<li>'+gFile(s[1],s[0])+'</li>'}).join('')+'</ul></div></details>':'')],
  ['words','🃏 Flash cards','#d99a1e',(C.cards||C.print)&&'<h2>Learn the words</h2><p>Say the answer out loud before you flip.</p>'+(C.cards||[]).map(function(c){return '<iframe class="fr" src="https://quizlet.com/'+c[0]+'/flashcards/embedv2" title="'+esc(c[1])+'" height="420" loading="lazy"></iframe><p><small>Cards not loading? '+gOut('https://quizlet.com/'+c[0]+'/','Open them on Quizlet')+'.</small></p>'}).join('')+(C.print?'<div class="btns">'+gFile(C.print,'🖨️ Print the flash cards','btn alt')+'</div><p><small>Print double-sided, then cut on the lines.'+(C.printNote?' '+C.printNote:'')+'</small></p>':'')],
- ['play','🎮 Play','#e57fa8',C.play&&'<h2>Practice and play</h2><p>Warm up with <b>'+esc(C.play[0])+'</b> right here, or '+gOut(C.play[1],'open it full screen')+'.</p><iframe class="fr" data-grow src="'+C.play[1]+'" title="'+esc(C.play[0])+' study game" height="720" allow="fullscreen" loading="lazy"></iframe>'+(C.games?'<h3>More games for this chapter</h3><div class="tiles">'+C.games.map(function(g){return '<a class="tile" target="_blank" rel="noopener" href="'+g[2]+'"><span class="e" aria-hidden="true">'+g[0]+'</span><span><b>'+esc(g[1])+'</b></span></a>'}).join('')+'</div>':'')]
+ ['play','🎮 Play','#e57fa8',C.play&&'<div class="gh">'+gamePic(['🎮',C.play[0],C.play[1]])+'<div><h2>Practice and play</h2><p>Warm up with <b>'+esc((hubGame(C.play[1])||C.play)[0])+'</b> right here, or '+gOut(C.play[1],'open it full screen')+'.</p></div></div><iframe class="fr" data-grow src="'+C.play[1]+'" title="'+esc(C.play[0])+' study game" height="720" allow="fullscreen" loading="lazy"></iframe>'+(C.games?'<h3>More games for this chapter</h3>'+gameTiles(C.games):'')]
 ]});
 })();
 </script>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHEM 3A Home · Spring 2027 · Dr. Dan</title>
 <meta name="description" content="CHEM 3A home page: this week's plan by lab section, course map, study games and help.">
-<link rel="stylesheet" href="hub.css?v=4">
+<link rel="stylesheet" href="hub.css?v=5">
 <style>.hero picture{display:contents}</style>
 <link rel="stylesheet" href="fonts/fonts.css?v=1">
 </head>
@@ -57,14 +57,14 @@
 var $=function(i){return document.getElementById(i)},sec=load().section||'';if(!SECTS[sec])sec='';
 var i=weekNow(),started=(function(){var t=new Date();t.setHours(0,0,0,0);return t>=D(WEEKS[0].d)})(),W=i<0?null:WEEKS[i];
 function a(h,t,c){return '<a class="'+c+'" href="'+h+'" target="_top">'+t+'</a>'}
-function tile(h,pic,b,s,x){return '<a class="tile '+(x||'')+'" href="'+h+'" target="'+(/instructure/.test(h)?'_top':'_blank" rel="noopener')+'">'+(/webp/.test(pic)?'<img src="art/'+pic+'" alt="" width="54" height="54" loading="lazy">':'<span class="e" aria-hidden="true">'+pic+'</span>')+'<span><b>'+b+'</b><small>'+s+'</small></span></a>'}
+function tile(h,pic,b,s,x){return '<a class="tile '+(x||'')+'" href="'+h+'" target="'+(/instructure/.test(h)?'_top':'_blank" rel="noopener')+'">'+(/webp|png/.test(pic)?'<img src="'+(/^http/.test(pic)?'':'art/')+pic+'" alt="" width="54" height="54" loading="lazy">':'<span class="e" aria-hidden="true">'+pic+'</span>')+'<span><b>'+b+'</b><small>'+s+'</small></span></a>'}
 var all=[];UNITS.forEach(function(u){all=all.concat(u.l)});
 function modsIn(w){return all.filter(function(m){return m.w.indexOf(w)>=0})}
 $('go').innerHTML=(!W?'':!started||W.w===1?a(modUrl(1418444),'👋 Start with Week 0','btn'):W.brk?'':a(modUrl(modsIn(W.w)[0].m),'📍 Open this week\'s module','btn'))+a(CANVAS+'modules','All modules','btn alt');
 $('pics').innerHTML=picBtn(modUrl(1418444),'week0','Start here','Week 0: Orientation')+picBtn(CANVAS+'pages/orientation-1-welcome-to-chem-3a-start-here','about','About the class','Welcome video and Dr. Dan')+picBtn('schedule.html','schedule','My lab schedule','Every lab, by section')
  +picBtn(CANVAS+'pages/orientation-6-getting-help','contact','Contact and help','Office hours, tutoring, tech')+picBtn(CANVAS+'assignments/5039216','discord','Class Discord','Ask questions any time')+picBtn('https://www.youtube.com/@itsdrdan','youtube','My YouTube videos','Watch a topic again');
 $('quick').innerHTML=tile('./?final','course.webp','Syllabus','Rules, grades, policies')+tile(CANVAS+'grades','grades.webp','My grades','Scores and feedback')
- +tile('https://itsdrdan.github.io/games/?class=drdan#/','checks.webp','Study games','Practice that feels like play')+tile('https://chem.libretexts.org/Courses/Fresno_City_College/Introductory_Chemistry%2C_Atoms_First_for_FCC','materials.webp','Free textbook','Read online');
+ +tile('https://itsdrdan.github.io/games/roadmap.html?course=3A&class=drdan','https://itsdrdan.github.io/games/brand/badges/finish.webp','Study Roadmap','What to do, in order')+tile('https://itsdrdan.github.io/games/?course=3A&class=drdan#/course/3A','https://itsdrdan.github.io/games/assets/logo-180.png','CHEM 3A games','Every game, by chapter')+tile('https://chem.libretexts.org/Courses/Fresno_City_College/Introductory_Chemistry%2C_Atoms_First_for_FCC','materials.webp','Free textbook','Read online')+tile(modUrl(1418445),'checks.webp','Handouts','The colored sheets');
 $('ask').innerHTML=a('https://scccd.instructure.com/conversations','Message me','btn')+a(CANVAS+'assignments/5039216','Join Discord','btn alt');
 function lab(w){if(sec==='33361'&&w.w in MONLAB)return MONLAB[w.w]||'';return w.lab.replace(/^Tue–Thu: /,'').replace(' (Monday students welcome)','')}
 function wk(w,title,now){if(!w)return '';if(w.brk)return '<section class="card'+(now?' now':'')+'"><h3>'+title+'</h3><p>'+w.txt+'</p></section>';
