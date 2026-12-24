@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHEM 3A Home · Spring 2027 · Dr. Dan</title>
 <meta name="description" content="CHEM 3A home page: this week's plan by lab section, course map, study games and help.">
-<link rel="stylesheet" href="hub.css?v=2">
+<link rel="stylesheet" href="hub.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -22,7 +22,7 @@
 
 <h2>Quick links</h2>
 <p class="sub">The pages you'll use most.</p>
-<nav class="tiles" aria-label="Quick links" id="quick"></nav>
+<nav aria-label="Quick links"><div class="pics" id="pics"></div><div class="tiles" id="quick"></div></nav>
 
 <section id="first"><h2>Your first-week checklist</h2>
 <p class="sub">Tap a box when you finish. It's saved on this device only, and Canvas keeps the official record.</p>
@@ -48,7 +48,7 @@
 </main>
 </div>
 <script src="weeks.js?v=1"></script>
-<script src="course.js?v=2"></script>
+<script src="course.js?v=3"></script>
 <script>
 (function(){
 'use strict';
@@ -59,10 +59,11 @@ function tile(h,pic,b,s,x){return '<a class="tile '+(x||'')+'" href="'+h+'" targ
 var all=[];UNITS.forEach(function(u){all=all.concat(u.l)});
 function modsIn(w){return all.filter(function(m){return m.w.indexOf(w)>=0})}
 $('go').innerHTML=(!W?'':!started||W.w===1?a(modUrl(1418444),'👋 Start with Week 0','btn'):W.brk?'':a(modUrl(modsIn(W.w)[0].m),'📍 Open this week\'s module','btn'))+a(CANVAS+'modules','All modules','btn alt');
-$('quick').innerHTML=tile('./?final','course.webp','Syllabus','Rules, grades, policies')+tile('schedule.html','lab.webp','My Lab Schedule','Every lab, by section')
- +tile('https://itsdrdan.github.io/games/?class=drdan#/','checks.webp','Study games','Practice that feels like play')+tile('https://chem.libretexts.org/Courses/Fresno_City_College/Introductory_Chemistry%2C_Atoms_First_for_FCC','materials.webp','Free textbook','Read online')
- +tile(CANVAS+'grades','grades.webp','My grades','Scores and feedback')+tile(CANVAS+'pages/getting-help-at-fcc-2','support.webp','Help at FCC','Tutoring, tech, health');
-$('ask').innerHTML=a('https://scccd.instructure.com/conversations','Message me','btn')+a(CANVAS+'assignments/5039216','Join Discord','btn alt')+'<a class="btn alt" href="https://www.youtube.com/@itsdrdan" target="_blank" rel="noopener">My YouTube videos</a>';
+$('pics').innerHTML=picBtn(modUrl(1418444),'week0','Start here','Week 0: Orientation')+picBtn(CANVAS+'pages/orientation-1-welcome-to-chem-3a-start-here','about','About the class','Welcome video and Dr. Dan')+picBtn('schedule.html','schedule','My lab schedule','Every lab, by section')
+ +picBtn(CANVAS+'pages/orientation-6-getting-help','contact','Contact and help','Office hours, tutoring, tech')+picBtn(CANVAS+'assignments/5039216','discord','Class Discord','Ask questions any time')+picBtn('https://www.youtube.com/@itsdrdan','youtube','My YouTube videos','Watch a topic again');
+$('quick').innerHTML=tile('./?final','course.webp','Syllabus','Rules, grades, policies')+tile(CANVAS+'grades','grades.webp','My grades','Scores and feedback')
+ +tile('https://itsdrdan.github.io/games/?class=drdan#/','checks.webp','Study games','Practice that feels like play')+tile('https://chem.libretexts.org/Courses/Fresno_City_College/Introductory_Chemistry%2C_Atoms_First_for_FCC','materials.webp','Free textbook','Read online');
+$('ask').innerHTML=a('https://scccd.instructure.com/conversations','Message me','btn')+a(CANVAS+'assignments/5039216','Join Discord','btn alt');
 function lab(w){if(sec==='33361'&&w.w in MONLAB)return MONLAB[w.w]||'';return w.lab.replace(/^Tue–Thu: /,'').replace(' (Monday students welcome)','')}
 function wk(w,title,now){if(!w)return '';if(w.brk)return '<section class="card'+(now?' now':'')+'"><h3>'+title+'</h3><p>'+w.txt+'</p></section>';
  var h='<section class="card'+(now?' now':'')+'"><h3>'+title+' · Week '+w.w+'</h3><div class="line"><b>Lecture</b><span>'+esc(w.lec)+'</span></div>';
@@ -76,9 +77,9 @@ function draw(){
  $('week').innerHTML=!W?'<div class="card now"><h3>🎉 The semester is over. Great work!</h3></div>':'<div class="two">'+(started?wk(W,'📍 This week',1)+wk(WEEKS[i+1],'Next week'):wk(WEEKS[0],'🚀 First week',1)+wk(WEEKS[1],'Then'))+'</div>'}
 $('pick').onclick=function(e){var b=e.target.closest('button');if(!b)return;sec=b.dataset.s;save('section',sec);draw();$('pick').querySelector('[data-s="'+sec+'"]').focus({preventScroll:true})};
 draw();
-$('map').innerHTML=UNITS.map(function(u){return '<section class="unit" style="--u:'+u.c+';--ub:'+u.b+'"><h3>'+u.t+'</h3><div class="map">'+u.l.map(function(m){
+$('map').innerHTML=UNITS.slice(1).map(function(u){return '<section class="unit" style="--u:'+u.c+';--ub:'+u.b+'"><h3>'+u.t+'</h3><div class="pics'+(u.l.length===4?' four':'')+'">'+u.l.map(function(m){
  var here=started&&W&&m.w.indexOf(W.w)>=0,wt=m.w.length?(m.w.length>1?'Weeks '+m.w[0]+(m.w[m.w.length-1]-m.w[0]>1?' and ':'–')+m.w[m.w.length-1]:'Week '+m.w[0])+' · ':'';
- return tile(modUrl(m.m),m.e,m.n+(here?'<span class="pin">📍 now</span>':''),wt+m.s,(here?'here ':'')+(m.g?'goal':''))}).join('')+'</div></section>'}).join('');
+ return picBtn(modUrl(m.m),m.p,m.n+(here?'<span class="pin">📍 now</span>':''),(wt+m.s).replace(/(Weeks?|Chapters?) /g,'$1\u00a0').replace(/–/g,'\u2060–\u2060'),(here?'here ':'')+(m.g?'goal':''))}).join('')+'</div></section>'}).join('');
 /* first-week checklist: shown before class and through Week 2 */
 if(started&&(!W||W.brk||W.w>2))$('first').remove();
 else todoList($('todo'),$('fbar'),$('fcount'));

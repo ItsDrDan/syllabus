@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHEM 3A Chapter Guide · Dr. Dan</title>
 <meta name="description" content="CHEM 3A chapter guide: why it matters, goals, reading, lecture slides, flash cards and games.">
-<link rel="stylesheet" href="hub.css?v=2">
+<link rel="stylesheet" href="hub.css?v=3">
 </head>
 <body>
 <div class="wrap">
-<header class="hero small"><div><span class="kick" id="kick"></span><h1><span class="b" id="ttl"></span></h1><p>Six short stops. Do them in any order.</p></div><img src="art/start.webp" alt="" width="200" height="200"></header>
+<header class="hero small"><div><span class="kick" id="kick"></span><h1><span class="b" id="ttl"></span></h1><p>Six short stops. Do them in any order.</p></div><img class="btnart" id="art" src="art/start.webp" alt="" width="640" height="360"></header>
 <main>
 <div class="steps" id="steps" role="group" aria-label="Parts of this guide"></div>
 <div class="bar" aria-hidden="true"><i id="bar"></i></div>
@@ -18,7 +18,7 @@
 </main>
 </div>
 <script src="weeks.js?v=1"></script>
-<script src="course.js?v=2"></script>
+<script src="course.js?v=3"></script>
 <script src="guide.js?v=1"></script>
 <script src="chapters.js?v=1"></script>
 <script>
@@ -26,6 +26,7 @@
 'use strict';
 var id=new URLSearchParams(location.search).get('ch')||'1',C=CH[id];
 if(!C){document.getElementById('part').innerHTML='<p>This chapter guide isn\'t ready yet.</p><a class="btn" target="_top" href="'+CANVAS+'modules">Go to Modules</a>';document.getElementById('steps').remove();return}
+UNITS.forEach(function(u){u.l.forEach(function(m){if(m.m===C.m)document.getElementById('art').src='art/btn/'+m.p+'.webp'})});
 runGuide({key:id,kick:C.k,title:C.t,end:{href:modUrl(C.m),label:'Back to the module'},parts:[
  ['spark','✨ Why it matters','#e0675a',C.hook&&'<h2>Why it matters</h2><p>'+C.hook+'</p><p>'+C.ask+'</p>'+(C.vids?'<div class="vids">'+C.vids.map(function(v){return gVid(v[0],v[1])}).join('')+'</div>':'')+(C.more?'<p>'+gOut(C.more[1],C.more[0])+'</p>':'')],
  ['goals','🎯 Goals','#2f8fd0',C.goals&&'<h2>By the end, you can…</h2><ul class="goals">'+C.goals.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul>'+(C.guide?'<div class="btns">'+gFile(C.guide,'📄 Exam study guide','btn alt')+'</div>':'')],

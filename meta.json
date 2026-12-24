@@ -41,6 +41,11 @@
       "what": "Tap-a-slice SVG donut chart with legend and detail panel",
       "where": "chem3a/index.html (arc, donut)",
       "use": "Any grade-weight or percentage breakdown"
+    },
+    {
+      "what": "Dr. Dan's Canva picture buttons for CHEM 3A (28 sharp webp, 640x360: every chapter, exams, lab practical, About, Contact, Schedule, Discord, YouTube, Extra Bonus)",
+      "where": "chem3a/art/btn/",
+      "use": "picBtn(href, name, title, small) in chem3a/course.js with .pics/.pbtn in hub.css; words under each picture are real text, so alt stays empty"
     }
   ]
 }
