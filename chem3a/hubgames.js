@@ -26,5 +26,6 @@ var HUBGAMES={"sigfig":["Significant Figures","","assets/games/sigfig.webp",0],
 "finalexam":["Final Boss!","Final Exam Review","assets/games/finalexam.webp",0],
 "molekyway":["CHEM Blast-Off: Mole-ky Way!","","assets/games/molekyway.webp",1],
 "trailmixture":["Trail Mixture!","Trail Review","assets/games/trailmixture.webp",1],
+"beakersbeasts":["Beakers & Beasts!","Dungeon Review","assets/games/beakersbeasts.webp",1],
 "labpractical":["Lab Practical","Station Rotation","assets/games/labpractical.webp",0],
 "metric":["Prefix Power-Up","SI Prefixes","assets/games/metric.webp",0]};

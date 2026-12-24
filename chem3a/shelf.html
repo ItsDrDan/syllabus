@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEM 3A Games and Handouts · Dr. Dan</title>
+<meta name="description" content="CHEM 3A arcade games, practice games for this week, and the five color handouts.">
+<link rel="stylesheet" href="hub.css?v=6">
+<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<style>
+.swap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.swap button{min-height:54px;border-radius:16px;border:2px solid #cfdbe6;background:#fff;font:600 18px Fredoka,Nunito,sans-serif;color:var(--ink)}
+.swap button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+[hidden]{display:none!important}
+.feat{display:grid;grid-template-columns:1.25fr 1fr;border-radius:24px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#1d1747,#2b2168 60%,#3a1f6e);box-shadow:0 12px 30px #1d174733}
+.feat img{display:block;width:100%;height:100%;min-height:270px;object-fit:cover}
+.feat div{padding:22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}
+.feat h2{margin:0;font-size:30px;color:#fff}.feat p{color:#e6e1ff}
+.feat .btn{background:#ffd34d;border-color:#ffd34d;color:#2b2168;font-size:18px}.feat .btn:hover{background:#ffe084}
+.feat .ap{font-size:14px;padding:3px 12px}
+.arcade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ag{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1d1747,#2b2168 60%,#3a1f6e);border:2px solid #4a3a9a;transition:transform .15s,border-color .15s}
+.ag:hover{transform:translateY(-3px);border-color:#ffd34d}
+.ag img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover}
+.ag span{padding:10px 13px 13px}.ag b{display:block;font:600 18px/1.2 Fredoka,Nunito,sans-serif}.ag small{display:block;color:#d9d2ff;line-height:1.35;margin-top:3px}
+.ag.all{align-items:center;justify-content:center;text-align:center;background:#fff;color:var(--ink);border-color:#cfdbe6;padding:14px}.ag.all img{width:84px;aspect-ratio:1}.ag.all small{color:var(--muted)}
+#big .tiles{grid-template-columns:1fr 1fr}
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sheet{display:grid;grid-template-columns:92px 1fr;gap:16px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 16px #2634400d}
+.paper{width:92px;height:119px;border-radius:5px;background:var(--p);border:2px solid var(--e);box-shadow:4px 4px 0 -1px #fff,4px 4px 0 1px var(--e);align-self:start;display:block}
+.sheet:first-child{grid-column:1/-1}.paper svg{display:block;width:100%;height:100%}
+.sheet h3{font-size:20px;margin:0}.sheet p{margin-top:4px}.sheet .use{color:var(--muted);font-size:15px}.sheet .btn{margin-top:10px;min-height:44px;padding:8px 18px}
+@media(max-width:760px){.ag.all{grid-column:1/-1}.arcade{grid-template-columns:1fr 1fr}.sheets{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.feat img{min-height:0;height:auto;aspect-ratio:40/21}}
+@media(max-width:560px){.arcade{gap:8px}.ag span{padding:8px 10px 10px}.ag b{font-size:16px}.feat .btn{width:100%}.feat div{padding:18px 16px}.swap button{font-size:16px;padding:6px}.sheet{grid-template-columns:70px 1fr;padding:14px}.paper{width:70px;height:91px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero small"><div><span class="kick">Use these all semester</span><h1><span class="b" id="ttl"></span></h1><p id="sub"></p></div><img class="btnart" id="art" src="art/btn/handouts.webp" alt="" width="640" height="360"></header>
+<div class="swap" role="group" aria-label="Choose what to see"><button type="button" data-v="games">🕹️ Games</button><button type="button" data-v="handouts">📄 Handouts</button></div>
+<main>
+<div id="games">
+<section class="feat" id="feat" aria-label="Featured arcade game"></section>
+<h2>The arcade</h2><p class="sub">Real games. You practice the chemistry while you play.</p><div class="arcade" id="arcade"></div>
+<h2 id="wkh"></h2><p class="sub">Short practice on what we are doing in class.</p><div id="week"></div>
+<h2>Big test coming up?</h2><p class="sub">These are built for the lab practical, exam retakes and the final.</p><div id="big"></div>
+</div>
+<div id="handouts" hidden>
+<h2>Your five color sheets</h2><p class="sub">Print them and keep them in your binder. Yellow is the one to print first.</p><div class="sheets" id="sheets"></div>
+<h2>More study help</h2><div id="more"></div>
+</div>
+</main>
+</div>
+<script src="weeks.js?v=2"></script>
+<script src="course.js?v=6"></script>
+<script src="guide.js?v=2"></script>
+<script src="hubgames.js?v=2"></script>
+<script src="chapters.js?v=4"></script>
+<script src="shelf.js?v=1"></script>
+</body>
+</html>
