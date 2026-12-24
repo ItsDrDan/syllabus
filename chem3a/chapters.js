@@ -3,7 +3,7 @@
    sheets = handouts, notes = Dr. Dan's written notes from the mini-lectures. Exam, practical, retake and final guides are in exams.js. */
 var BOOK='https://chem.libretexts.org/Courses/Fresno_City_College/Introductory_Chemistry%2C_Atoms_First_for_FCC/';
 function GAME(g){return 'https://itsdrdan.github.io/'+g+'/?course=3A&class=drdan'}
-var FIN='The file has an old exam number on it. This semester these chapters are on the Final.';
+var FIN='These chapters are on the Final.';
 var CH={
  '1':{t:'Measurement',k:'Chapter 1 · Week 1',m:1418446,
   hook:'In September 1999, NASA lost the <b>Mars Climate Orbiter</b>. One team worked in English units (pound-force seconds). The navigation software expected SI units. Nobody converted, and a multimillion-dollar spacecraft was destroyed.',
@@ -153,7 +153,7 @@ var CH={
   more:['Read about Apollo 13','https://en.wikipedia.org/wiki/Apollo_13'],
   vids:[['0YzvupOX8Is','A clever way to estimate enormous numbers (TED-Ed)']],
   goals:['Use the <b>coefficients</b> in a balanced equation as a mole ratio.','Go from <b>grams of one substance to grams of another</b> in one chain.','Start or finish with <b>particles, gas volume or solution volume</b>.','Find the <b>limiting reactant</b> and the leftovers, from numbers or from a picture.','Calculate the <b>theoretical yield</b> and the <b>percent yield</b>.','Use the <b>heat of reaction (ΔH)</b> as a conversion factor.'],
-  guide:39551952,guideNote:FIN,
+  guide:39551962,guideNote:FIN,
   read:[['Chapter 11',BOOK+'11%3A_Stoichiometry-_Quantities_in_Chemical_Reactions']],
   slides:[['Stoichiometry',39551958,39551954],['Limiting Reactants, Percent Yield and Enthalpy',39551968,39551955]],
   notes:[['What is stoichiometry?',39551951],['What you need to know',39551973],['Limiting reactants',39551696],['Heat and stoichiometry',39551974],['Gas stoichiometry',39551975],['Solution stoichiometry',39551953],['Titrations',39551764],['Theoretical and percent yield',39551976],['Practice with molar maps',39551773]],
