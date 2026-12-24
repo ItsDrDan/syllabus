@@ -122,3 +122,4 @@ h1 .a{color:#c94f42}h1 .b{color:#2178b5}
 @media(max-width:860px){.pics.four,#quick{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.pics,.pics.four{grid-template-columns:1fr 1fr;gap:8px}.pbtn span{padding:7px 9px 9px}.hero.small img.btnart{width:min(72%,230px)}.part img.pic{float:none;display:block;width:100%;max-width:260px;margin:0 auto 12px}.part img.face{max-width:170px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.part p+.goals,.part h2+.goals{margin-top:12px}
