@@ -44,7 +44,7 @@
 <div class="two">
   <div class="card"><h3>🚪 Office hours</h3>
     <p><b>Mon &amp; Wed</b> 11:00 AM–12:00 PM, NS-303</p><p><b>Tue &amp; Thu</b> 12:00–1:00 PM, NS-303</p><p><b>Fri</b> 11:00 AM–1:00 PM, NS-127 (GRASP)</p></div>
-  <div class="card"><h3>💬 Any time</h3><p>Send me a Canvas message or ask in the class Discord. No question is too small.</p><div class="btns" id="ask"></div></div>
+  <div class="card"><h3>💬 Any time</h3><p><b>Discord is the best way to reach me.</b> Send me a direct message, or ask your classmates in the <b>chem-3a-questions</b> forum. You can also send a Canvas message or <a href="mailto:daniel.kwasniewski@fresnocitycollege.edu">email me</a>. No question is too small.</p><div class="btns" id="ask"></div></div>
 </div>
 <p class="foot"><b>Tentative.</b> Weeks can shift with our pace. Due dates are in your Canvas To-Do list, and class announcements have the final word.</p>
 </main>
@@ -65,7 +65,7 @@ $('pics').innerHTML=picBtn(modUrl(1418444),'week0','Start here','Week 0: Orienta
  +picBtn(CANVAS+'pages/orientation-6-getting-help','contact','Contact and help','Office hours, tutoring, tech')+picBtn(CANVAS+'assignments/5039216','discord','Class Discord','Ask questions any time')+picBtn('https://www.youtube.com/@itsdrdan','youtube','My YouTube videos','Watch a topic again');
 $('quick').innerHTML=tile('./?final','course.webp','Syllabus','Rules, grades, policies')+tile(CANVAS+'grades','grades.webp','My grades','Scores and feedback')
  +tile('https://itsdrdan.github.io/games/roadmap.html?course=3A&class=drdan','https://itsdrdan.github.io/games/brand/badges/finish.webp','Study Roadmap','What to do, in order')+tile('https://itsdrdan.github.io/games/?course=3A&class=drdan#/course/3A','https://itsdrdan.github.io/games/assets/logo-180.png','CHEM 3A games','Every game, by chapter')+tile('https://chem.libretexts.org/Courses/Fresno_City_College/Introductory_Chemistry%2C_Atoms_First_for_FCC','materials.webp','Free textbook','Read online')+tile(modUrl(1418445),'checks.webp','Handouts','The colored sheets');
-$('ask').innerHTML=a('https://scccd.instructure.com/conversations','Message me','btn')+a(CANVAS+'assignments/5039216','Join Discord','btn alt');
+$('ask').innerHTML=a(CANVAS+'assignments/5039216','Join Discord','btn')+a('https://scccd.instructure.com/conversations','Canvas message','btn alt');
 function lab(w){if(sec==='33361'&&w.w in MONLAB)return MONLAB[w.w]||'';return w.lab.replace(/^Tue–Thu: /,'').replace(' (Monday students welcome)','')}
 function wk(w,title,now){if(!w)return '';if(w.brk)return '<section class="card'+(now?' now':'')+'"><h3>'+title+'</h3><p>'+w.txt+'</p></section>';
  var h='<section class="card'+(now?' now':'')+'"><h3>'+title+' · Week '+w.w+'</h3><div class="line"><b>Lecture</b><span>'+esc(w.lec)+'</span></div>';
