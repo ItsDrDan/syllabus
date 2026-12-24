@@ -17,7 +17,7 @@ var UNITS=[
   {m:1418453,p:'lewis',n:'Lewis structures and shapes',s:'Chapter 6',w:[6,7]},
   {m:1418454,p:'forces',n:'Forces and first reactions',s:'Chapters 7 and 10',w:[7,8]},
   {m:1418456,p:'reactions',n:'Chemical reactions',s:'Chapter 10',w:[8,9]},
-  {m:1418455,p:'heat',n:'Heat and phase changes',s:'Chapter 7',w:[10]},
+  {m:1418455,p:'heat',n:'Heat and phase changes',s:'Chapter 7',w:[10],o:8},
   {m:1418457,p:'exam2',n:'Exam #2 study module',s:'Chapters 5, 6, 7 and 10',w:[11,12],g:1}]},
  {t:'Unit 3 · builds to the final',c:'#43a89b',b:'#edf9f6',l:[
   {m:1418459,p:'gases',n:'Gases',s:'Chapter 8',w:[10]},
