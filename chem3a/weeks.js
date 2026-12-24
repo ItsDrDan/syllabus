@@ -25,7 +25,7 @@ var WEEKS=[
 /* countdown for each lab section. Skill Checks and exams happen in lab, so a test's day = its week + the section's lab day.
    Schedule changed? Edit the week in WEEKS. If only the Monday lab moves, edit MOVED (tests) and MONLAB (labs):
    w = week, day = 1 Mon to 4 Thu, at = where it happens. */
-var SECTS={'33361':['Mon',1,'12:30–3:35 PM · NS 338','Tue & Thu 2:00–3:15 PM · FH 101'],'33389':['Tue',2,'9:00–11:50 AM · NS 336','Mon & Wed 9:00–10:15 AM · S 200'],'33362':['Wed',3,'12:30–3:20 PM · NS 338','Tue & Thu 2:00–3:15 PM · FH 101'],'33390':['Thu',4,'9:00–11:50 AM · NS 336','Mon & Wed 9:00–10:15 AM · S 200']};
+var SECTS={'33361':['Mon',1,'12:30–3:35 PM · NS 338','Tue & Thu 2:00–3:15 PM · FH 101'],'33389':['Tue',2,'9:00–11:50 AM · NS 338','Mon & Wed 9:00–10:15 AM · S 200'],'33362':['Wed',3,'12:30–3:20 PM · NS 338','Tue & Thu 2:00–3:15 PM · FH 101'],'33390':['Thu',4,'9:00–11:50 AM · NS 338','Mon & Wed 9:00–10:15 AM · S 200']};
 /* What the Monday lab does in the weeks it differs. '' = no lab. */
 var MONLAB={2:'',3:'EXP 1A · Making Measurements',4:'EXP 3z · Found or Forgery: A Case Study',5:'Exam #1, then EXP 4b · Rolling for Compound Initiative',6:''};
 var MOVED={'33361':{'Skill Check #1':{w:2,day:4,at:'lecture'},'Skill Check #4':{w:6,day:4,at:'lecture'}}},DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
