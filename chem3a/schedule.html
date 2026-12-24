@@ -98,8 +98,9 @@ $('pick').onclick=function(e){var b=e.target.closest('button');if(!b)return;sec=
 document.addEventListener('visibilitychange',function(){if(!document.hidden)draw()});
 draw();
 /* Canvas iframe auto-resize (same message as the syllabus) */
-function sendH(){try{parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:document.documentElement.scrollHeight+20}),'*')}catch(e){}}
-if(window.parent!==window){new ResizeObserver(sendH).observe(document.body);sendH()}
+/* Canvas sets this frame's height from the number sent here. Never let the page stretch to fill the frame (min-height) or measure the frame itself, or it grows forever. */
+var lastH=0;function sendH(){var h=Math.ceil(document.body.getBoundingClientRect().height)+24;if(Math.abs(h-lastH)<3)return;lastH=h;try{parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:h}),'*')}catch(e){}}
+if(window.parent!==window){document.body.style.minHeight='0';new ResizeObserver(sendH).observe(document.body);sendH()}
 })();
 </script>
 </body>
